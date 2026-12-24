@@ -1,0 +1,19 @@
+raw_dir: datasets/raw
+processed_dir: datasets/processed
+manifests_dir: datasets/manifests
+seed: 42
+split_ratio:
+  train: 0.80
+  val: 0.10
+  test: 0.10
+
+subsets:
+  sciq_limit: 3200
+  squad_limit: 1800
+  gsm8k_limit: 800
+  ag_news_limit: 400
+  ai2d_limit: 30
+  chartqa_limit: 20
+  docvqa_limit: 20
+  librispeech_limit: 20
+  ms_marco_limit: 150

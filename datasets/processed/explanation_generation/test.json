@@ -1,0 +1,2627 @@
+[
+  {
+    "lm_text": "What is the least dangerous radioactive decay? Answer: alpha decay. The answer is alpha decay. All radioactive decay is dangerous to living things, but alpha decay is the least dangerous.",
+    "source": "allenai/sciq",
+    "group": "1ff98a9728b5"
+  },
+  {
+    "lm_text": "What kind of a reaction occurs when a substance reacts quickly with oxygen? Answer: combustion reaction. The answer is combustion reaction. A combustion reaction occurs when a substance reacts quickly with oxygen (O 2 ).",
+    "source": "allenai/sciq",
+    "group": "45b30dc0b5d8"
+  },
+  {
+    "lm_text": "What type of plate boundaries produce huge mountain ranges in the ocean basin? Answer: divergent. The answer is divergent. Divergent plate boundaries produce huge mountain ranges under water in every ocean basin.",
+    "source": "allenai/sciq",
+    "group": "71d905a9d46d"
+  },
+  {
+    "lm_text": "Gases are most ideal at high temperature and what pressure? Answer: low. The answer is low. Under what conditions then, do gases behave least ideally? When a gas is put under high pressure, its molecules are forced closer together as the.",
+    "source": "allenai/sciq",
+    "group": "656bd0f6c994"
+  },
+  {
+    "lm_text": "Whether the organism is a bacterium, plant, or animal, all living things access energy by breaking down these? Answer: carbohydrate molecules. The answer is carbohydrate molecules. The Energy Cycle Whether the organism is a bacterium, plant, or animal, all living things access energy by breaking down carbohydrate molecules.",
+    "source": "allenai/sciq",
+    "group": "ce7d22da78ab"
+  },
+  {
+    "lm_text": "How do some animals change their depth? Answer: by changing their density. The answer is by changing their density. Some animals change their depth by changing their density.",
+    "source": "allenai/sciq",
+    "group": "a486cf3aaca7"
+  },
+  {
+    "lm_text": "Transform faults are the site of massive what? Answer: earthquakes. The answer is earthquakes. Transform faults are the site of massive earthquakes.",
+    "source": "allenai/sciq",
+    "group": "18430cb85d68"
+  },
+  {
+    "lm_text": "What type of reactions form compounds? Answer: chemical reactions. The answer is chemical reactions. A compound is a unique substance that forms when two or more elements combine chemically.",
+    "source": "allenai/sciq",
+    "group": "a68a7cd627db"
+  },
+  {
+    "lm_text": "What protects a developing flower while it is still a bud? Answer: sepals. The answer is sepals. Sepals protect the developing flower while it is still a bud.",
+    "source": "allenai/sciq",
+    "group": "1648982e912d"
+  },
+  {
+    "lm_text": "Renal plasma flow equals the blood flow per minute times the what? Answer: hematocrit. The answer is hematocrit. Renal plasma flow equals the blood flow per minute times the hematocrit.",
+    "source": "allenai/sciq",
+    "group": "ff1a8a882cc3"
+  },
+  {
+    "lm_text": "What species do humans belong to? Answer: homo sapiens. The answer is homo sapiens. Homo sapiens is our species.",
+    "source": "allenai/sciq",
+    "group": "27784a14a381"
+  },
+  {
+    "lm_text": "What is the lowest layer of the atmosphere? Answer: troposphere. The answer is troposphere. The troposphere is the lowest layer of the atmosphere.",
+    "source": "allenai/sciq",
+    "group": "df9c0ea81329"
+  },
+  {
+    "lm_text": "How many types of surface waves are there? Answer: two. The answer is two. Surface waves travel along the ground outward from an earthquake\u2019s epicenter.",
+    "source": "allenai/sciq",
+    "group": "100418bf2682"
+  },
+  {
+    "lm_text": "What is the rigid layer that is found outside the cell membrane and surrounds the cell? Answer: cell wall. The answer is cell wall. A cell wall is a rigid layer that is found outside the cell membrane and surrounds the cell.",
+    "source": "allenai/sciq",
+    "group": "9343a9375b9e"
+  },
+  {
+    "lm_text": "What supports and protects the soft organs of the body? Answer: skeleton. The answer is skeleton. Protection.",
+    "source": "allenai/sciq",
+    "group": "1e875f3169cb"
+  },
+  {
+    "lm_text": "What organ is subdivided into ascending, descending, transverse and sigmoid parts? Answer: colon. The answer is colon. Colon The cecum blends seamlessly with the colon.",
+    "source": "allenai/sciq",
+    "group": "a1e0c839c85e"
+  },
+  {
+    "lm_text": "What is a measure of the average amount of energy of motion, or kinetic energy, a system contains called? Answer: temperature. The answer is temperature. There are other units in chemistry that are important, and we will cover others in the course of the entire book.",
+    "source": "allenai/sciq",
+    "group": "68de2f224335"
+  },
+  {
+    "lm_text": "What two ways may light be transmitted? Answer: refracted or scattered. The answer is refracted or scattered. Transmitted light may be refracted or scattered.",
+    "source": "allenai/sciq",
+    "group": "c94a5e08dd43"
+  },
+  {
+    "lm_text": "What does the driving of turbines by the heating of water to steam accomplish? Answer: generation of electricity. The answer is generation of electricity. Nuclear reactors heat water to steam to drive a turbine for generation of electricity.",
+    "source": "allenai/sciq",
+    "group": "047313e53ba2"
+  },
+  {
+    "lm_text": "Where does the embryo develop in a plant? Answer: inside the female plant after fertilization. The answer is inside the female plant after fertilization. In plants, the embryo develops inside of the female plant after fertilization.",
+    "source": "allenai/sciq",
+    "group": "4170723c7cdb"
+  },
+  {
+    "lm_text": "In studying energy, what term do scientists use to refer to the matter and its environment involved in energy transfers? Answer: system. The answer is system. 6.",
+    "source": "allenai/sciq",
+    "group": "44efcaa50b90"
+  },
+  {
+    "lm_text": "The rings of what planet can be easily seen from earth? Answer: saturn. The answer is saturn. All of the outer planets have numerous moons.",
+    "source": "allenai/sciq",
+    "group": "912f5e8fb7ce"
+  },
+  {
+    "lm_text": "Diagnosing and treating cancer is a beneficial use of what potentially dangerous energy? Answer: radiation. The answer is radiation. Radiation has several important uses, including diagnosing and treating cancer.",
+    "source": "allenai/sciq",
+    "group": "d34090e2a87d"
+  },
+  {
+    "lm_text": "Three-prong plugs, circuit breakers, and gfci outlets are safety features that recognize the danger of what? Answer: electricity. The answer is electricity. Because electricity can be so dangerous, safety features are built into modern electric circuits and devices.",
+    "source": "allenai/sciq",
+    "group": "b180d5770a4a"
+  },
+  {
+    "lm_text": "What are formed by the attraction between oppositely charged ions? Answer: ionic bonds. The answer is ionic bonds. Ionic bonds are formed by the attraction between oppositely charged ions.",
+    "source": "allenai/sciq",
+    "group": "714b3700ac51"
+  },
+  {
+    "lm_text": "What is the resistance of a liquid to flow called? Answer: viscosity. The answer is viscosity. Viscosity (\u03b7) is the resistance of a liquid to flow.",
+    "source": "allenai/sciq",
+    "group": "e36def0056a4"
+  },
+  {
+    "lm_text": "What are the two major types of seed plants called? Answer: gymnosperms and angiosperms. The answer is gymnosperms and angiosperms. The two major types of seed plants are the gymnosperms (seeds in cones) and angiosperms (seeds in ovaries of flowers).",
+    "source": "allenai/sciq",
+    "group": "2cd5aea5e78c"
+  },
+  {
+    "lm_text": "What is the measure of the change in the velocity of a moving object called? Answer: acceleration. The answer is acceleration. A car\u2019s gas pedal, like the one in Figure below , is sometimes called the accelerator.",
+    "source": "allenai/sciq",
+    "group": "ee0e0a092fd1"
+  },
+  {
+    "lm_text": "What is the usual treatment for acute bronchitis? Answer: antibiotics. The answer is antibiotics. Bronchitis is an inflammation of the bronchi, the air passages that conduct air into the lungs.",
+    "source": "allenai/sciq",
+    "group": "8bbd4b11928f"
+  },
+  {
+    "lm_text": "What is the concept by which two species within the same area to coexist by adapting by developing different specializations? Answer: character displacement. The answer is character displacement. Looking at different types of competition, ecologists developed the competitive exclusion principle.",
+    "source": "allenai/sciq",
+    "group": "2e254d26bcb0"
+  },
+  {
+    "lm_text": "Angiosperms are also known as what? Answer: flowering plants. The answer is flowering plants. Introduction Plants are as essential to human existence as land, water, and air.",
+    "source": "allenai/sciq",
+    "group": "ac6e9ef6d294"
+  },
+  {
+    "lm_text": "What kind of map can show the features of the bottom of a body of water? Answer: bathymetric. The answer is bathymetric. Oceanographers use bathymetric maps to show the features of the bottom of a body of water.",
+    "source": "allenai/sciq",
+    "group": "876b932c8d7f"
+  },
+  {
+    "lm_text": "The process of breaking down food into nutrients is known as __________ Answer: digestion. The answer is digestion. As food is pushed through the GI tract by peristalsis, it undergoes digestion.",
+    "source": "allenai/sciq",
+    "group": "8d488a5ca1b1"
+  },
+  {
+    "lm_text": "What kind of power does not produce any pollutants, but produces waste that can be difficult to dispose of? Answer: nuclear. The answer is nuclear. Nuclear power is a controversial subject in California and most other places.",
+    "source": "allenai/sciq",
+    "group": "789967c441de"
+  },
+  {
+    "lm_text": "What is the long, narrow tube that carries food from the pharynx to the stomach by the mechanism of peristalsis? Answer: esophagus. The answer is esophagus. The esophagus is a long, narrow tube that carries food from the pharynx to the stomach.",
+    "source": "allenai/sciq",
+    "group": "9bae41430336"
+  },
+  {
+    "lm_text": "What are the 2 primary hosts of ebola in central africa? Answer: apes and bats. The answer is apes and bats. Several lethal viruses that cause viral hemorrhagic fever have been discovered, two of which are shown in the Figure below.",
+    "source": "allenai/sciq",
+    "group": "9db638072fbd"
+  },
+  {
+    "lm_text": "Unlike prokaryotic cells, dna and rna synthesis in eukaryotic cells occurs in a separate compartment from synthesis of what? Answer: protein. The answer is protein. In eukaryotic cells, DNA and RNA synthesis occur in a separate compartment from protein synthesis.",
+    "source": "allenai/sciq",
+    "group": "f88336788eba"
+  },
+  {
+    "lm_text": "What is the outer layer of an axon that acts like a layer of insulation, similar to the plastic that encases an electrical cord? Answer: myelin sheath. The answer is myelin sheath. The axon of many neurons has an outer layer called a myelin sheath (see Figure above ).",
+    "source": "allenai/sciq",
+    "group": "f184873bfc49"
+  },
+  {
+    "lm_text": "The shape of a virus is determined by the type and arrangement of proteins in its what? Answer: capsid. The answer is capsid. 22.",
+    "source": "allenai/sciq",
+    "group": "4d84b893ec02"
+  },
+  {
+    "lm_text": "What do scientist's believe mercury's core is mostly made of? Answer: melted iron. The answer is melted iron. Figure below shows a diagram of Mercury\u2019s interior.",
+    "source": "allenai/sciq",
+    "group": "87c20294f527"
+  },
+  {
+    "lm_text": "What material comprises the sun and other stars, as well as lightning and the northern lights? Answer: plasma. The answer is plasma. The sun and other stars consist of plasma.",
+    "source": "allenai/sciq",
+    "group": "93cbaa1097d2"
+  },
+  {
+    "lm_text": "What is the process in which organisms reproduce sexually by joining gametes called? Answer: fertilization. The answer is fertilization. Organisms that reproduce sexually by joining gametes , a process known as fertilization , must have a mechanism to produce haploid gametes.",
+    "source": "allenai/sciq",
+    "group": "517f2dcdffeb"
+  },
+  {
+    "lm_text": "Zinc reacting with hydrochloric acid produces bubbles of which gas? Answer: hydrogen. The answer is hydrogen. Zinc reacting with hydrochloric acid produces bubbles of hydrogen gas.",
+    "source": "allenai/sciq",
+    "group": "f7bdbe834037"
+  },
+  {
+    "lm_text": "What charge do atoms carry? Answer: neutral. The answer is neutral. Atoms, which are always neutral in electric charge, contain electrons as well as protons and neutrons.",
+    "source": "allenai/sciq",
+    "group": "57dd66b5408c"
+  },
+  {
+    "lm_text": "What effect in the atmosphere ensures that the earth maintains the correct temperature to support life? Answer: greenhouse effect. The answer is greenhouse effect. When sunlight heats Earth\u2019s surface, some of the heat radiates back into the atmosphere.",
+    "source": "allenai/sciq",
+    "group": "5a4e0fcb7c6b"
+  },
+  {
+    "lm_text": "Felsic, intermediate, mafic, and ultramafic are types of composition of what rock group? Answer: igneous. The answer is igneous. Igneous rocks are classified by composition and texture.",
+    "source": "allenai/sciq",
+    "group": "02ffba8dc625"
+  },
+  {
+    "lm_text": "In physics, what is defined as the average kinetic energy of the particles of matter? Answer: temperature. The answer is temperature. No doubt you already have a good idea of what temperature is.",
+    "source": "allenai/sciq",
+    "group": "253d89c13d3d"
+  },
+  {
+    "lm_text": "What's the other term for your wind pipe? Answer: trachea. The answer is trachea. The trachea , or wind pipe, is a long tube that leads down to the chest.",
+    "source": "allenai/sciq",
+    "group": "41ae29ba1b69"
+  },
+  {
+    "lm_text": "By shocking ocean water, earthquakes can cause what deadly ocean waves? Answer: tsunamis. The answer is tsunamis. Earthquakes can cause tsunamis.",
+    "source": "allenai/sciq",
+    "group": "d516c115649b"
+  },
+  {
+    "lm_text": "What is the difference between the daily high and the daily low? Answer: tidal change. The answer is tidal change. The difference between the daily high and the daily low is the tidal range.",
+    "source": "allenai/sciq",
+    "group": "122de9f4a55d"
+  },
+  {
+    "lm_text": "The development of a head region is called what? Answer: cephalization. The answer is cephalization. Most flatworms have a distinct head region that includes nerve cells and sensory organs, such as eyespots.",
+    "source": "allenai/sciq",
+    "group": "710f5f71ecd5"
+  },
+  {
+    "lm_text": "What is the number of electrons equal to in every electrically neutral atom? Answer: protons. The answer is protons. Electron Shells and the Bohr Model It should be stressed that there is a connection between the number of protons in an element, the atomic number.",
+    "source": "allenai/sciq",
+    "group": "8289c9db711c"
+  },
+  {
+    "lm_text": "What bodily system is primarily responsible for fighting pathogens in the body? Answer: immune. The answer is immune. 21.",
+    "source": "allenai/sciq",
+    "group": "444fda288dc8"
+  },
+  {
+    "lm_text": "What term is used to describe a chemical released by an animal that affects the behavior or physiology of animals of the same species? Answer: pheromone. The answer is pheromone. The amount of material left over after a certain number of half-lives can be easily calculated.",
+    "source": "allenai/sciq",
+    "group": "12e0eade6378"
+  },
+  {
+    "lm_text": "In physics, _______ is defined as the average kinetic energy of the particles in an object? Answer: temperature. The answer is temperature. No doubt you already have a good idea of what temperature is.",
+    "source": "allenai/sciq",
+    "group": "253d89c13d3d"
+  },
+  {
+    "lm_text": "What does the activity of an organism depend on the totality of? Answer: independent cells. The answer is independent cells. the activity of an organism depends on the total activity of independent cells,.",
+    "source": "allenai/sciq",
+    "group": "02fd3d78ce77"
+  },
+  {
+    "lm_text": "When acellular slime molds swarm, they fuse together to form a single cell with many what? Answer: nuclei. The answer is nuclei. When acellular slime molds swarm, they fuse together to form a single cell with many nuclei.",
+    "source": "allenai/sciq",
+    "group": "64ca61d00309"
+  },
+  {
+    "lm_text": "Where do germline mutations occur in? Answer: in gametes. The answer is in gametes. Germline mutations occur in gametes.",
+    "source": "allenai/sciq",
+    "group": "0dfe407624a7"
+  },
+  {
+    "lm_text": "Gas particles can move randomly in what directions? Answer: all directions. The answer is all directions. Christopher Auyeung.",
+    "source": "allenai/sciq",
+    "group": "31bda01b6dba"
+  },
+  {
+    "lm_text": "What term is used to describe a bond formed by the overlap of orbitals in an end-to-end fashion, with the electron density concentrated between the nuclei of the bonding atoms? Answer: sigma bond. The answer is sigma bond. It is necessary to distinguish between the two types of covalent bonds in a C 2 H 4 molecule.",
+    "source": "allenai/sciq",
+    "group": "4317c47da327"
+  },
+  {
+    "lm_text": "What kind of reaction is needed to prepare amides? Answer: carboxylic acid reaction. The answer is carboxylic acid reaction. Amides are prepared by the reaction of a carboxylic acid with ammonia or an amine.",
+    "source": "allenai/sciq",
+    "group": "e1c8501d40fe"
+  },
+  {
+    "lm_text": "What is the base unit that frequency is typically measured in? Answer: hertz. The answer is hertz. The frequency , , is the number of cycles an object goes through in 1 second.",
+    "source": "allenai/sciq",
+    "group": "507dc7e00b0e"
+  },
+  {
+    "lm_text": "In mammals, four specialized types of what serve to cut, tear, and grind food? Answer: teeth. The answer is teeth. Mammalian teeth are also important for digestion.",
+    "source": "allenai/sciq",
+    "group": "5e814398d90e"
+  },
+  {
+    "lm_text": "Sympathetic stimulation also triggers the release of epinephrine and norepinephrine, which enhance both cardiac output and what else? Answer: vasoconstriction. The answer is vasoconstriction. pressure and maintaining blood flow.",
+    "source": "allenai/sciq",
+    "group": "110acac6690b"
+  },
+  {
+    "lm_text": "When someone falls, the kinetic energy the person has upon reaching the floor is the amount of what energy lost by falling through height? Answer: potential energy. The answer is potential energy. with a minus sign because the displacement while stopping and the force from floor are in opposite directions (cos \u03b8 = cos 180\u00ba = \u2212 1).",
+    "source": "allenai/sciq",
+    "group": "337b5542bde8"
+  },
+  {
+    "lm_text": "Solution nodes and antinodes are both areas of wave interference, but they differ in the presence of what condition? Answer: motion. The answer is motion. Check Your Understanding Define nodes and antinodes.",
+    "source": "allenai/sciq",
+    "group": "f251cc5a67cf"
+  },
+  {
+    "lm_text": "A species is a subdivision of a genus in what classification system? Answer: linnaean system. The answer is linnaean system. Linnaean Classification System: Classification of the Human Species.",
+    "source": "allenai/sciq",
+    "group": "5badf9316ac9"
+  },
+  {
+    "lm_text": "A desmosome is a cell structure that anchors the ends of what fibers together? Answer: cardiac muscle. The answer is cardiac muscle. 30.",
+    "source": "allenai/sciq",
+    "group": "a3f110913e43"
+  },
+  {
+    "lm_text": "Skin color is controlled by genes but also influenced by exposure to what? Answer: sunlight. The answer is sunlight. Genes play an important role in determining an organism's traits.",
+    "source": "allenai/sciq",
+    "group": "ae32e27293ef"
+  },
+  {
+    "lm_text": "Thermodynamics do not give us any insight into what attribute of spontaneous processes? Answer: rate. The answer is rate. It should be noted that just because a process is spontaneous does not mean that it occurs quickly.",
+    "source": "allenai/sciq",
+    "group": "831b0eb2a9f7"
+  },
+  {
+    "lm_text": "In the first beaker, distilled water does not conduct a current because water is a what? Answer: molecular compound. The answer is molecular compound. In the first beaker, distilled water does not conduct a current because water is a molecular compound.",
+    "source": "allenai/sciq",
+    "group": "eb45ae5aed45"
+  },
+  {
+    "lm_text": "According to law, what must packaged foods carry? Answer: nutrition facts label. The answer is nutrition facts label. Packaged foods are required by law to carry a nutrition facts label, like the one in Figure below.",
+    "source": "allenai/sciq",
+    "group": "752e69697e5c"
+  },
+  {
+    "lm_text": "What should you let liquid waste do before placing the container in the trash? Answer: evaporate. The answer is evaporate. Always properly dispose of hazardous waste.",
+    "source": "allenai/sciq",
+    "group": "aef3a55f6594"
+  },
+  {
+    "lm_text": "Which organ system defends the body from pathogens and other causes of disease? Answer: immune system. The answer is immune system. Vertebrates have an adaptive immune system.",
+    "source": "allenai/sciq",
+    "group": "e7dcc72ffd89"
+  },
+  {
+    "lm_text": "Synovial and ball-and-socket are both types of what? Answer: joints. The answer is joints. 9.",
+    "source": "allenai/sciq",
+    "group": "fc71e67aba08"
+  },
+  {
+    "lm_text": "What do ocean mollusks use to absorb oxygen from the water? Answer: gills. The answer is gills. Most ocean mollusks have a gill or gills to absorb oxygen from the water.",
+    "source": "allenai/sciq",
+    "group": "399e51ac454b"
+  },
+  {
+    "lm_text": "What term is used to describe a compound that does not conduct an electric current in either aqueous solution or in the molten state? Answer: nonelectrolyte. The answer is nonelectrolyte. A nonelectrolyte is a compound that does not conduct an electric current in either aqueous solution or in the molten state.",
+    "source": "allenai/sciq",
+    "group": "224b33080326"
+  },
+  {
+    "lm_text": "What is the time since the beginning of the ice ages? Answer: quaternary period. The answer is quaternary period. The Quaternary Period is the time since the beginning of the ice ages.",
+    "source": "allenai/sciq",
+    "group": "d4e56b6ddf76"
+  },
+  {
+    "lm_text": "What type of weathering causes the minerals in a rock to change? Answer: chemical. The answer is chemical. Chemical weathering is different than mechanical weathering.",
+    "source": "allenai/sciq",
+    "group": "1377a2eb4b8c"
+  },
+  {
+    "lm_text": "What is the first digestive organ that food enters? Answer: mouth. The answer is mouth. The mouth is the first organ that food enters.",
+    "source": "allenai/sciq",
+    "group": "cb5140ad3911"
+  },
+  {
+    "lm_text": "Combining the voltages of the oxidation and reduction half reactions helps to determine what? Answer: voltage. The answer is voltage. To determine the overall voltage of a particular voltaic cell, simply combine the voltages of the oxidation and reduction half reactions.",
+    "source": "allenai/sciq",
+    "group": "a5e5cee10cd9"
+  },
+  {
+    "lm_text": "Which competition leads to one species going extinct or both becoming more specialized? Answer: interspecific. The answer is interspecific. Interspecific competition occurs between members of different species.",
+    "source": "allenai/sciq",
+    "group": "d581d03c9fdb"
+  },
+  {
+    "lm_text": "Which forests are found throughout the ocean in temperate and arctic climates? Answer: kelp. The answer is kelp. Multicellular seaweeds called kelp may grow as large as trees.",
+    "source": "allenai/sciq",
+    "group": "372ddaafef54"
+  },
+  {
+    "lm_text": "Sodium and chloride ions have equal but what charges? Answer: opposite. The answer is opposite. Sodium and chloride ions have equal but opposite charges.",
+    "source": "allenai/sciq",
+    "group": "f8e3b00bc3cb"
+  },
+  {
+    "lm_text": "Where do the cells in your body get oxygen from? Answer: red blood cells. The answer is red blood cells. All the cells of your body need oxygen, which they get from red blood cells.",
+    "source": "allenai/sciq",
+    "group": "7cc96fe3c5b1"
+  },
+  {
+    "lm_text": "Genetic diversity in a population comes from two main sources - sexual reproduction and what else? Answer: mutation. The answer is mutation. Variation and Adaptation Natural selection can only take place if there is variation, or differences, among individuals in a population.",
+    "source": "allenai/sciq",
+    "group": "a80760a2aa6c"
+  },
+  {
+    "lm_text": "What kind of reactions are involved in processes ranging from the contraction of muscles to the digestion of food? Answer: chemical. The answer is chemical. The rates at which chemical reactions take place in organisms are very important.",
+    "source": "allenai/sciq",
+    "group": "0204e51d03d7"
+  },
+  {
+    "lm_text": "What part of the heart receives the blood is pumped from veins of the systemic circuit? Answer: right atrium. The answer is right atrium. Figure 40.",
+    "source": "allenai/sciq",
+    "group": "af9c403392f3"
+  },
+  {
+    "lm_text": "Animals that molt their exoskeletons belong to which clade? Answer: ecdysozoa. The answer is ecdysozoa. Figure 27.",
+    "source": "allenai/sciq",
+    "group": "b3ece38f7487"
+  },
+  {
+    "lm_text": "What are the rolling motions during an earthquake called? Answer: surface waves. The answer is surface waves. There are two major types of seismic waves.",
+    "source": "allenai/sciq",
+    "group": "4380a3db2001"
+  },
+  {
+    "lm_text": "In a single-celled organism such as chlamydomonas, there is no what after fertilization? Answer: mitosis. The answer is mitosis. Reproduction of Green Algae Green algae reproduce both asexually, by fragmentation or dispersal of spores, or sexually, by producing gametes that.",
+    "source": "allenai/sciq",
+    "group": "0d12e086e526"
+  },
+  {
+    "lm_text": "Supersaturated solutions of most solids in water are prepared by cooling what? Answer: saturated solutions. The answer is saturated solutions. (b) Write a balanced chemical equation showing the products of the dissolution of Fe(NO3)3.",
+    "source": "allenai/sciq",
+    "group": "0d7fdc587551"
+  },
+  {
+    "lm_text": "What is the amide bond that occurs between the amino nitrogen of one amino acid and the carboxyl carbon of another amino acid? Answer: a peptide bond. The answer is a peptide bond. A peptide bond is the amide bond that occurs between the amino nitrogen of one amino acid and the carboxyl carbon of another amino acid.",
+    "source": "allenai/sciq",
+    "group": "543561f07104"
+  },
+  {
+    "lm_text": "Physical and chemical properties of geometric isomers are generally what? Answer: different. The answer is different. Physical and chemical properties of geometric isomers are generally different.",
+    "source": "allenai/sciq",
+    "group": "b3f765eee139"
+  },
+  {
+    "lm_text": "What organ creates bile? Answer: liver. The answer is liver. The liver is an organ of both digestion and excretion.",
+    "source": "allenai/sciq",
+    "group": "f49cf169cbf8"
+  },
+  {
+    "lm_text": "The vagina starts at the vulva and ends where? Answer: the uterus. The answer is the uterus. The vagina is a tube-like structure about 9 centimeters (3.",
+    "source": "allenai/sciq",
+    "group": "6e4c3b3edb84"
+  },
+  {
+    "lm_text": "What is biomass made into fuel called? Answer: bio fuel. The answer is bio fuel. More recently, people have learned to process biomass to make fuel.",
+    "source": "allenai/sciq",
+    "group": "6784b6ad8681"
+  },
+  {
+    "lm_text": "The genes that code for the positive cell cycle regulators are called what? Answer: proto-oncogenes. The answer is proto-oncogenes. Proto-oncogenes The genes that code for the positive cell cycle regulators are called proto-oncogenes.",
+    "source": "allenai/sciq",
+    "group": "71319d7d76b8"
+  },
+  {
+    "lm_text": "Metalloids, metals, and nonmetals are all classes of what? Answer: elements. The answer is elements. Metalloids are the smallest class of elements.",
+    "source": "allenai/sciq",
+    "group": "fd66e84fd21b"
+  },
+  {
+    "lm_text": "What do you call the physical environment in which a species lives and to which it is adapted? Answer: habitat. The answer is habitat. An ecosystem consists of all the biotic and abiotic factors in an area and their interactions.",
+    "source": "allenai/sciq",
+    "group": "5dcc856387e8"
+  },
+  {
+    "lm_text": "Bog destruction in scotland is an example of the widespread loss of what kind of habitat? Answer: wetland. The answer is wetland. A habitat that is quickly being destroyed is the wetland.",
+    "source": "allenai/sciq",
+    "group": "d00baee60158"
+  },
+  {
+    "lm_text": "What takes place when water on earth\u2019s surface changes to water vapor? Answer: evaporation. The answer is evaporation. Evaporation takes place when water on Earth\u2019s surface changes to water vapor.",
+    "source": "allenai/sciq",
+    "group": "98dc1b03cf96"
+  },
+  {
+    "lm_text": "How is carbon dioxide and water vapor that is produced by cellular respiration released? Answer: exhalation. The answer is exhalation. A: Breathing consists of inhaling and exhaling, and its purpose is to move gases into and out of the body.",
+    "source": "allenai/sciq",
+    "group": "d7097b9d663d"
+  },
+  {
+    "lm_text": "What is the hardest of all minerals? Answer: diamonds. The answer is diamonds. Diamonds like the one pictured in the Figure below are the hardest of all minerals.",
+    "source": "allenai/sciq",
+    "group": "f2e27278c31e"
+  },
+  {
+    "lm_text": "What are the building blocks of peptides? Answer: amino acids. The answer is amino acids. A peptide is composed of two or more amino acids.",
+    "source": "allenai/sciq",
+    "group": "f520fb66dab0"
+  },
+  {
+    "lm_text": "What is the only known planet with large amounts of water? Answer: earth. The answer is earth. Earth is the third planet from the Sun.",
+    "source": "allenai/sciq",
+    "group": "49af3cd08ea0"
+  },
+  {
+    "lm_text": "In how many states does water exist on earth? Answer: three matter states. The answer is three matter states. If water is so simple, why is it special? Water is one of the few substances that exists on Earth in all three states of matter.",
+    "source": "allenai/sciq",
+    "group": "dcb225545c71"
+  },
+  {
+    "lm_text": "Elemental carbon is a black, dull-looking solid that conducts heat and this? Answer: electricity. The answer is electricity. Elemental carbon is a black, dull-looking solid that conducts heat and electricity well.",
+    "source": "allenai/sciq",
+    "group": "6e03bf2a6cc0"
+  },
+  {
+    "lm_text": "What are chemical bonds between atoms of nonmetals that share valence electrons called? Answer: covalent bonds. The answer is covalent bonds. Covalent bonds are chemical bonds between atoms of nonmetals that share valence electrons.",
+    "source": "allenai/sciq",
+    "group": "0c59820e5e5e"
+  },
+  {
+    "lm_text": "What part of a cell do proteins travel to to be modified for the specific job they will do? Answer: golgi apparatus. The answer is golgi apparatus. After a polypeptide chain is synthesized, it may undergo additional processes.",
+    "source": "allenai/sciq",
+    "group": "ffc8dee79c43"
+  },
+  {
+    "lm_text": "What are the special mating behaviors in birds called? Answer: courtship. The answer is courtship. Birds reproduce sexually and have separates sexes.",
+    "source": "allenai/sciq",
+    "group": "66cc6f88280e"
+  },
+  {
+    "lm_text": "What nerves attached to the brain are mainly responsible for motor and sensory functions? Answer: cranial nerves. The answer is cranial nerves. Cranial Nerves The nerves attached to the brain are the cranial nerves, which are primarily responsible for the sensory and motor functions of the.",
+    "source": "allenai/sciq",
+    "group": "b6832dd9f632"
+  },
+  {
+    "lm_text": "What would you need to see most cells? Answer: microscope. The answer is microscope. Most cells are so small that you cannot see them without the help of a microscope.",
+    "source": "allenai/sciq",
+    "group": "cd36b0b11997"
+  },
+  {
+    "lm_text": "Dinitrophenol (dnp) is an uncoupler that makes the inner mitochondrial membrane leaky to protons. it was used until 1938 as a what? Answer: weight loss drug. The answer is weight loss drug. ART CONNECTION QUESTIONS 1.",
+    "source": "allenai/sciq",
+    "group": "f1284d3b171b"
+  },
+  {
+    "lm_text": "Are valence electrons attracted more or less strongly when they are farther from the nucleus? Answer: less strongly. The answer is less strongly. The reactivity of alkaline Earth metals increases from the top to the bottom of the group.",
+    "source": "allenai/sciq",
+    "group": "8a256eb1df32"
+  },
+  {
+    "lm_text": "What is the term for protists that produce spores, such as the toxoplasm? Answer: sporozoans. The answer is sporozoans. The sporozoans are protists that produce spores, such as the toxoplasma.",
+    "source": "allenai/sciq",
+    "group": "8edc17394391"
+  },
+  {
+    "lm_text": "Opposite charges attract and like charges do what? Answer: repulse. The answer is repulse. Opposite charges attract and like charges repulse.",
+    "source": "allenai/sciq",
+    "group": "09f2e862ecec"
+  },
+  {
+    "lm_text": "Which theory describes the benzene molecule and other planar aromatic hydrocarbon molecules as hexagonal rings of sp2-hybridized carbon atoms with the unhybridized p orbital of each carbon atom perpendicular to the plane of the ring? Answer: valence bond theory. The answer is valence bond theory. Valence bond theory describes the benzene molecule and other planar aromatic hydrocarbon molecules as hexagonal rings of sp2-hybridized carbon atoms.",
+    "source": "allenai/sciq",
+    "group": "4855988027b2"
+  },
+  {
+    "lm_text": "What are in leaves that function as solar collectors and food factories? Answer: chloroplasts. The answer is chloroplasts. Leaves are rich in chloroplasts that function as solar collectors and food factories.",
+    "source": "allenai/sciq",
+    "group": "76d34f10de3d"
+  },
+  {
+    "lm_text": "What is the diffusion of water through a semipermeable membrane according to the concentration gradient of water across the membrane Answer: osmosis. The answer is osmosis. Osmosis Osmosis is the diffusion of water through a semipermeable membrane according to the concentration gradient of water across the membrane.",
+    "source": "allenai/sciq",
+    "group": "074571aa1ce5"
+  },
+  {
+    "lm_text": "Darwin found that, since all species are related to each other and some of them evolve together, so they develop similar what? Answer: adaptations. The answer is adaptations. It's rare for a biologist to predict the discovery of a new species.",
+    "source": "allenai/sciq",
+    "group": "406ae7de2eba"
+  },
+  {
+    "lm_text": "What rigid layer surrounds the cell membrane of a plant cell? Answer: cell wall. The answer is cell wall. The cell wall is a rigid layer that surrounds the cell membrane of a plant cell.",
+    "source": "allenai/sciq",
+    "group": "55efbad0a8ba"
+  },
+  {
+    "lm_text": "Which region of dna consists of one or more genes that encode the proteins needed for a specific function? Answer: operon. The answer is operon. Regulation of transcription in prokaryotes typically involves operons.",
+    "source": "allenai/sciq",
+    "group": "f0cfcfcbd656"
+  },
+  {
+    "lm_text": "Which group of species is defined as having moist skin without scales? Answer: amphibians. The answer is amphibians. Amphibians have moist skin without scales.",
+    "source": "allenai/sciq",
+    "group": "4cabda28c483"
+  },
+  {
+    "lm_text": "When thinking of the rate at which two gases mix, it is inverse proportional to the density of what? Answer: gas. The answer is gas. The rate at which two gases mix.",
+    "source": "allenai/sciq",
+    "group": "ea0cd981221a"
+  },
+  {
+    "lm_text": "Migration and hibernation are examples of behaviors that occur on what temporal basis? Answer: annual. The answer is annual. Many animal behaviors occur in repeated cycles.",
+    "source": "allenai/sciq",
+    "group": "b9e95e5cd974"
+  },
+  {
+    "lm_text": "What can demonstrate the decrease in energy, biomass or numbers within an ecosystem? Answer: ecological pyramids. The answer is ecological pyramids. Ecological pyramids can demonstrate the decrease in energy, biomass or numbers within an ecosystem.",
+    "source": "allenai/sciq",
+    "group": "593f21d5134e"
+  },
+  {
+    "lm_text": "What determines the unique sequence for every protein? Answer: gene encoding. The answer is gene encoding. The unique sequence for every protein is ultimately determined by the gene encoding the protein.",
+    "source": "allenai/sciq",
+    "group": "f5b20c98ef6c"
+  },
+  {
+    "lm_text": "If you find dna floating in a cell's cytoplasm, what kind of organism is it? Answer: prokaryotic. The answer is prokaryotic. Prokaryotic versus Eukaryotic Gene Expression To understand how gene expression is regulated, we must first understand how a gene codes for a.",
+    "source": "allenai/sciq",
+    "group": "c0222fa90ddb"
+  },
+  {
+    "lm_text": "What gas comprises about three-fourths of earth's atmosphere? Answer: nitrogen. The answer is nitrogen. Nitrogen is another common element found in living things.",
+    "source": "allenai/sciq",
+    "group": "e0abbb316c7d"
+  },
+  {
+    "lm_text": "Chlorine and bromine gases released into the atmosphere have helped damage what layer of the atmosphere? Answer: ozone layer. The answer is ozone layer. Unfortunately, the layer of good ozone is being destroyed by air pollution.",
+    "source": "allenai/sciq",
+    "group": "3afd3c759aed"
+  },
+  {
+    "lm_text": "Which kind of vertebrates are amphibians? Answer: ectothermic vertebrates. The answer is ectothermic vertebrates. Like fish, amphibians are ectothermic vertebrates.",
+    "source": "allenai/sciq",
+    "group": "0d0004156c36"
+  },
+  {
+    "lm_text": "Microevolution occuring and taking place over many generations results in? Answer: macroevolution. The answer is macroevolution. Macroevolution occurs over geologic time above the level of the species.",
+    "source": "allenai/sciq",
+    "group": "4971b30c0a2a"
+  },
+  {
+    "lm_text": "What happens to meteors as they fall through the mesosphere? Answer: they burn. The answer is they burn. Did you ever see a meteor shower, like the one in Figure below ? Meteors burn as they fall through the mesosphere.",
+    "source": "allenai/sciq",
+    "group": "48fdda4e1ca3"
+  },
+  {
+    "lm_text": "What occurs where the water motion slows? Answer: deposition. The answer is deposition. Longshore drift continually moves sand along the shore.",
+    "source": "allenai/sciq",
+    "group": "c2d246e34925"
+  },
+  {
+    "lm_text": "The force on a charged particle in a magnetic field is always perpendicular to both its velocity vector and the? Answer: field vector. The answer is field vector. Since the force on a charged particle in a magnetic field is always perpendicular to both its velocity vector and the field vector (check this using.",
+    "source": "allenai/sciq",
+    "group": "dfb8f3bd3cc7"
+  },
+  {
+    "lm_text": "The different types of what systems work together to carry out all the life functions of the individual? Answer: organ systems. The answer is organ systems. Organ systems are organized into the organism.",
+    "source": "allenai/sciq",
+    "group": "d183a8366a5a"
+  },
+  {
+    "lm_text": "In seed plants, after fertilization, what will the ovule eventually develop into? Answer: seed. The answer is seed. An ovule is a female reproductive structure in seed plants that contains a tiny female gametophyte.",
+    "source": "allenai/sciq",
+    "group": "fea6bf437126"
+  },
+  {
+    "lm_text": "What makes organic compounds ubiquitous is the chemistry of their what? Answer: carbon core. The answer is carbon core. The Chemistry of Carbon What makes organic compounds ubiquitous is the chemistry of their carbon core.",
+    "source": "allenai/sciq",
+    "group": "4d79a38a03bf"
+  },
+  {
+    "lm_text": "What is the most common type of cancer developed in children? Answer: leukemia. The answer is leukemia. Childhood cancer is rare.",
+    "source": "allenai/sciq",
+    "group": "59bb7f9065bf"
+  },
+  {
+    "lm_text": "In the small intestine, chyme mixes with bile, which emulsifies what substances? Answer: fats. The answer is fats. ART CONNECTION QUESTIONS 1.",
+    "source": "allenai/sciq",
+    "group": "ba188bf3e0fd"
+  },
+  {
+    "lm_text": "Diseases of this system include epilepsy, strokes, and alzheimer\u2019s disease Answer: nervous system. The answer is nervous system. Diseases of the nervous system include infections, epilepsy, strokes, and Alzheimer\u2019s disease.",
+    "source": "allenai/sciq",
+    "group": "9be35515692f"
+  },
+  {
+    "lm_text": "What is the brightest star in the orion constellation? Answer: rigel. The answer is rigel. 7.",
+    "source": "allenai/sciq",
+    "group": "907fa235e82f"
+  },
+  {
+    "lm_text": "Roots grow in length and width from the primary and secondary what? Answer: meristem. The answer is meristem. Roots grow in length and width from primary and secondary meristem.",
+    "source": "allenai/sciq",
+    "group": "056d5aaaf0f8"
+  },
+  {
+    "lm_text": "Plants not only contribute food but what else for organisms? Answer: oxygen. The answer is oxygen. The oxygen atoms, however, form oxygen gas, which is a waste product of photosynthesis.",
+    "source": "allenai/sciq",
+    "group": "8642844a82cf"
+  },
+  {
+    "lm_text": "What are the outer-shell electrons of an atom called? Answer: valence electrons. The answer is valence electrons. Valence electrons are the outer-shell electrons of an atom.",
+    "source": "allenai/sciq",
+    "group": "775ce9239578"
+  },
+  {
+    "lm_text": "What kind of reproduction is vegetative reproduction? Answer: asexual. The answer is asexual. Vegetative reproduction is a type of asexual reproduction found in plants.",
+    "source": "allenai/sciq",
+    "group": "01f83ec1275b"
+  },
+  {
+    "lm_text": "What does fiber help keep at normal levels in the body? Answer: sugar and lipids. The answer is sugar and lipids. Fiber is a complex carbohydrate that consists mainly of cellulose and comes only from plants.",
+    "source": "allenai/sciq",
+    "group": "fd402b4a7a27"
+  },
+  {
+    "lm_text": "What works through chemical reactions that change the rock? Answer: chemical weathering. The answer is chemical weathering. Chemical weathering is different than mechanical weathering.",
+    "source": "allenai/sciq",
+    "group": "1377a2eb4b8c"
+  },
+  {
+    "lm_text": "What astronomical phenomenon is often comprised of remnants of the earliest material that formed in the solar system? Answer: meteorites. The answer is meteorites. Many meteorites are remnants of the earliest material that formed in the solar system.",
+    "source": "allenai/sciq",
+    "group": "fd3f6cc03878"
+  },
+  {
+    "lm_text": "What is the term for the average number of individuals in a population for a given area? Answer: population density. The answer is population density. Another sign of a species\u2019 state of health is the density of its populations.",
+    "source": "allenai/sciq",
+    "group": "46b1307f6e11"
+  },
+  {
+    "lm_text": "What do you call chemical reactions that take place inside living things? Answer: biochemical reactions. The answer is biochemical reactions. Chemical reactions that take place inside living things are called biochemical reactions.",
+    "source": "allenai/sciq",
+    "group": "60681bd344d8"
+  },
+  {
+    "lm_text": "What is the fracture called when rocks on both sides move? Answer: a fault. The answer is a fault. If the rocks on one or both sides of a fracture move, the fracture is called a fault ( Figure below ).",
+    "source": "allenai/sciq",
+    "group": "66da0c4551b9"
+  },
+  {
+    "lm_text": "The measure of a substances entropy at 25 degrees celsius is known as it's? Answer: standard entropy. The answer is standard entropy. As the temperature of a perfect crystal increases, its particles start to vibrate slightly around their optimal positions, thus increasing the.",
+    "source": "allenai/sciq",
+    "group": "293eb50b174a"
+  },
+  {
+    "lm_text": "What is the type of cell division where the number of chromosomes is reduced in half? Answer: meiosis. The answer is meiosis. The process that produces haploid gametes is meiosis.",
+    "source": "allenai/sciq",
+    "group": "8fa92d508195"
+  },
+  {
+    "lm_text": "Ocean ridges formed by marine invertebrates living in warm shallow waters within the photic zone of the ocean are called what? Answer: coral reefs. The answer is coral reefs. In which of the following regions would you expect to find photosynthetic organisms? a.",
+    "source": "allenai/sciq",
+    "group": "4bf53f1f778f"
+  },
+  {
+    "lm_text": "More than half the compounds produced by the chemical industry are what? Answer: synthetic polymers. The answer is synthetic polymers. fibers, films, plastics, semisolid resins, and rubbers are also polymers.",
+    "source": "allenai/sciq",
+    "group": "98493f982df9"
+  },
+  {
+    "lm_text": "What is it called when electrons are shared equally? Answer: nonpolar bonds. The answer is nonpolar bonds. In other covalent bonds, electrons are shared equally.",
+    "source": "allenai/sciq",
+    "group": "5cbce58376f2"
+  },
+  {
+    "lm_text": "What do you call an animal in which the embryo, often termed a joey, is born immature and must complete its development outside the mother's body? Answer: marsupial. The answer is marsupial. All other mammals give birth to live young and belong to one of two different categories, the marsupials and the placental mammals.",
+    "source": "allenai/sciq",
+    "group": "659729b481c9"
+  },
+  {
+    "lm_text": "Sickle cell disease is caused by production of an abnormal type of what? Answer: hemoglobin. The answer is hemoglobin. down into three major groups: those caused by blood loss, those caused by faulty or decreased RBC production, and those caused by excessive.",
+    "source": "allenai/sciq",
+    "group": "a236c940b0b8"
+  },
+  {
+    "lm_text": "What is it called when breaks in bone occur that is usually caused by excessive stress on the bone? Answer: fractures. The answer is fractures. Fractures are breaks in bone, usually caused by excessive stress on bone.",
+    "source": "allenai/sciq",
+    "group": "8c68ba8ad8c3"
+  },
+  {
+    "lm_text": "What crystals consist of molecules at the lattice points of the crystal, held together by relatively weak intermolecular forces? Answer: molecular crystals. The answer is molecular crystals. 4.",
+    "source": "allenai/sciq",
+    "group": "6862010c4b3f"
+  },
+  {
+    "lm_text": "When leaves wilt, what plant process ceases? Answer: photosynthesis. The answer is photosynthesis. Photosynthesis ceases when leaves wilt, mainly because.",
+    "source": "allenai/sciq",
+    "group": "365a621c3549"
+  },
+  {
+    "lm_text": "What is the acid that is released by the stomach that kills most pathogens that enter the stomach? Answer: hydrochloric acid. The answer is hydrochloric acid. The stomach also releases a very strong acid, called hydrochloric acid.",
+    "source": "allenai/sciq",
+    "group": "99ffb5255669"
+  },
+  {
+    "lm_text": "Smooth, cardiac, and skeletal are all types of what? Answer: muscle. The answer is muscle. The three types of muscles in the body include skeletal muscle, smooth muscle, and cardiac muscle.",
+    "source": "allenai/sciq",
+    "group": "c51eabebf45b"
+  },
+  {
+    "lm_text": "What kind of oily substance is secreted from sebaceous glands? Answer: sebum. The answer is sebum. Sebaceous glands produce an oily substance called sebum.",
+    "source": "allenai/sciq",
+    "group": "c7010f2a9e7f"
+  },
+  {
+    "lm_text": "Some reactions need extra help to occur quickly. they need another substance called what? Answer: a catalyst. The answer is a catalyst. Some reactions need extra help to occur quickly.",
+    "source": "allenai/sciq",
+    "group": "7526c16a2bec"
+  },
+  {
+    "lm_text": "How many bones make up an adult human skeleton? Answer: 206. The answer is 206. The adult human skeleton includes 206 bones and other tissues.",
+    "source": "allenai/sciq",
+    "group": "f77c9f52601e"
+  },
+  {
+    "lm_text": "What does subduction of a plate lead to? Answer: melting and volcanism. The answer is melting and volcanism. Subduction of a plate leads to melting and volcanism.",
+    "source": "allenai/sciq",
+    "group": "aa8d5ae89c54"
+  },
+  {
+    "lm_text": "Reversing the orientation of a chromosomal segment is called what? Answer: inversions. The answer is inversions. Inversions are reversing the orientation of a chromosomal segment.",
+    "source": "allenai/sciq",
+    "group": "06e7fafeb6c1"
+  },
+  {
+    "lm_text": "Sebaceous glands produce an oily substance called what? Answer: sebum. The answer is sebum. Sebaceous glands produce an oily substance called sebum.",
+    "source": "allenai/sciq",
+    "group": "c7010f2a9e7f"
+  },
+  {
+    "lm_text": "Muscles that move what long bone originate on the pelvic girdle? Answer: femur. The answer is femur. Gluteal Region Muscles That Move the Femur Most muscles that insert on the femur (the thigh bone) and move it, originate on the pelvic girdle.",
+    "source": "allenai/sciq",
+    "group": "21a0b4b4aba4"
+  },
+  {
+    "lm_text": "Virtually all of the effects of pregnancy can be attributed in some way to the influence of what? Answer: hormones. The answer is hormones. Effects of Hormones Virtually all of the effects of pregnancy can be attributed in some way to the influence of hormones\u2014particularly estrogens,.",
+    "source": "allenai/sciq",
+    "group": "0b09e1ef4320"
+  },
+  {
+    "lm_text": "Radiotherapy is effective against cancer because cancer cells reproduce rapidly and, consequently, are more sensitive to this? Answer: radiation. The answer is radiation. Radiotherapy is effective against cancer because cancer cells reproduce rapidly and, consequently, are more sensitive to radiation.",
+    "source": "allenai/sciq",
+    "group": "5d3a5ba5f220"
+  },
+  {
+    "lm_text": "The majority of solids are what in nature? Answer: crystalline. The answer is crystalline. The majority of solids are crystalline in nature.",
+    "source": "allenai/sciq",
+    "group": "786917c06622"
+  },
+  {
+    "lm_text": "What term is used to describe the cellular structures responsible for protein synthesis? Answer: ribosomes. The answer is ribosomes. Ribosomes Ribosomes are the cellular structures responsible for protein synthesis.",
+    "source": "allenai/sciq",
+    "group": "1369979d99af"
+  },
+  {
+    "lm_text": "What type of winds are created when more solar energy strikes the equator than the polar regions? Answer: global winds. The answer is global winds. Winds on Earth are either global or local.",
+    "source": "allenai/sciq",
+    "group": "c0599789ec05"
+  },
+  {
+    "lm_text": "Organism's changing over time is called? Answer: evolution. The answer is evolution. Evolution means change over time.",
+    "source": "allenai/sciq",
+    "group": "e78a49e97001"
+  },
+  {
+    "lm_text": "The law of conservation mass states that matter cannot be created or what? Answer: destroyed. The answer is destroyed. The law of conservation of mass states that matter cannot be created or destroyed.",
+    "source": "allenai/sciq",
+    "group": "4fd315244cd0"
+  },
+  {
+    "lm_text": "Although surface waves are slowest, they do most of the damage of what event? Answer: earthquake. The answer is earthquake. Surface waves are the slowest, but they do the most damage in an earthquake.",
+    "source": "allenai/sciq",
+    "group": "53f967511bd3"
+  },
+  {
+    "lm_text": "What are bacteria and archaea examples of? Answer: prokaryotes. The answer is prokaryotes. Prokaryotes include Bacteria and Archaea.",
+    "source": "allenai/sciq",
+    "group": "eaf175e873d2"
+  },
+  {
+    "lm_text": "What is a random change in an organism's genes? Answer: mutation. The answer is mutation. At some time in the past, a variation probably came from a mutation.",
+    "source": "allenai/sciq",
+    "group": "4657eb13a654"
+  },
+  {
+    "lm_text": "What is the condition called where pimples form on the skin? Answer: acne. The answer is acne. About 85 percent of teens develop acne, like the boy in Figure below.",
+    "source": "allenai/sciq",
+    "group": "897ecc618b0a"
+  },
+  {
+    "lm_text": "Whose laws of motion are the foundation of dynamics? Answer: newton. The answer is newton. Introduction to Dynamics: Newton\u2019s Laws of Motion Motion draws our attention.",
+    "source": "allenai/sciq",
+    "group": "18cf2d3d5ae4"
+  },
+  {
+    "lm_text": "What are two types of frozen percipitation? Answer: snow and hail. The answer is snow and hail. Snow falls when water vapor condenses as ice crystals.",
+    "source": "allenai/sciq",
+    "group": "180a63cb6466"
+  },
+  {
+    "lm_text": "As an erythrocyte matures in the red bone marrow, it extrudes its nucleus and most of its other what? Answer: organelles. The answer is organelles. Shape and Structure of Erythrocytes As an erythrocyte matures in the red bone marrow, it extrudes its nucleus and most of its other organelles.",
+    "source": "allenai/sciq",
+    "group": "bf12f10f19a8"
+  },
+  {
+    "lm_text": "What is the tube-like device used to reliably measure lower levels of radiation? Answer: geiger counter. The answer is geiger counter. These devices are not very sensitive to low levels of radiation, but more sensitive devices are also available that reliably measure the frequency of.",
+    "source": "allenai/sciq",
+    "group": "5c1228922a28"
+  },
+  {
+    "lm_text": "Aflatoxins are toxic, carcinogenic compounds released by fungi of this? Answer: genus aspergillus. The answer is genus aspergillus. Aflatoxins are toxic, carcinogenic compounds released by fungi of the genus Aspergillus.",
+    "source": "allenai/sciq",
+    "group": "5039340b3c64"
+  },
+  {
+    "lm_text": "The earliest vertebrates were jawless what? Answer: fish. The answer is fish. The earliest vertebrates were jawless fish.",
+    "source": "allenai/sciq",
+    "group": "5f327a79272d"
+  },
+  {
+    "lm_text": "What does the coefficient in front of an element in a formula indicate? Answer: how much is involved in the reaction. The answer is how much is involved in the reaction. In chemical equations, reactants and products are represented by chemical symbols and formulas.",
+    "source": "allenai/sciq",
+    "group": "1f281b5f0cb5"
+  },
+  {
+    "lm_text": "What is the name for the process where data in the genes is transferred to amino acids? Answer: translation. The answer is translation. Remember that proteins are made out of amino acids.",
+    "source": "allenai/sciq",
+    "group": "bde2904f1229"
+  },
+  {
+    "lm_text": "What play an important role in the modulation of the nuclear chain reaction? Answer: control rods. The answer is control rods. The control rods play an important role in the modulation of the nuclear chain reaction (usually a collision of a neutron with uranium).",
+    "source": "allenai/sciq",
+    "group": "5d705f827dd2"
+  },
+  {
+    "lm_text": "From observations as simple as blowing up a balloon, it is clear that increasing the amount of gas increases what else? Answer: the volume. The answer is the volume. The combined gas law, , is true for a particular sample of gas.",
+    "source": "allenai/sciq",
+    "group": "88ebf7253563"
+  },
+  {
+    "lm_text": "Involved in balance, the semicircular canals are parts of what organs? Answer: ears. The answer is ears. The parts of the ears involved in balance are the semicircular canals.",
+    "source": "allenai/sciq",
+    "group": "0e6830506fce"
+  },
+  {
+    "lm_text": "When a fluorine atom gains an electron, it becomes a negative what? Answer: fluoride ion. The answer is fluoride ion. When a fluorine atom gains an electron, it becomes a negative fluoride ion.",
+    "source": "allenai/sciq",
+    "group": "f41cd8eb9f60"
+  },
+  {
+    "lm_text": "What percentage of all species that ever lived on earth have gone extinct? Answer: 99%. The answer is 99%. Over 99 percent of all species that ever lived on Earth have gone extinct.",
+    "source": "allenai/sciq",
+    "group": "69562923489f"
+  },
+  {
+    "lm_text": "Intrusive igneous rocks cool from magma slowly in the crust and have large what? Answer: crystals. The answer is crystals. Intrusive igneous rocks cool from magma slowly in the crust.",
+    "source": "allenai/sciq",
+    "group": "b50fd9ad0c36"
+  },
+  {
+    "lm_text": "What is the term used for the ability of salamanders to grow back lost limbs and other body parts? Answer: regeneration. The answer is regeneration. Salamanders are carnivorous , eating only other animals, not plants.",
+    "source": "allenai/sciq",
+    "group": "3f5c38d33f12"
+  },
+  {
+    "lm_text": "What is the conversion of metals from their ores to more useful forms called? Answer: metallurgy. The answer is metallurgy. Summary The conversion of metals from their ores to more useful forms is calledmetallurgy, which consists of three general steps: mining, separation.",
+    "source": "allenai/sciq",
+    "group": "78ba0f7bdad5"
+  },
+  {
+    "lm_text": "Atoms with the same atomic number but different mass numbers are called what? Answer: isotopes. The answer is isotopes. Nuclear chemistry is the study of reactions that involve changes in nuclear structure.",
+    "source": "allenai/sciq",
+    "group": "9a4d1179a1f0"
+  },
+  {
+    "lm_text": "What do you call pure substances with unique properties? Answer: elements. The answer is elements. Elements are pure substances with unique properties.",
+    "source": "allenai/sciq",
+    "group": "d21e41152c23"
+  },
+  {
+    "lm_text": "What is a branded polymer that serves as energy storage in animal? Answer: glycogen. The answer is glycogen. Glycogen is a branched polymer of glucose and serves as energy storage in animals.",
+    "source": "allenai/sciq",
+    "group": "66c495003426"
+  },
+  {
+    "lm_text": "What type of gases are the least reactive of all elements? Answer: noble. The answer is noble. Noble gases are the least reactive of all elements.",
+    "source": "allenai/sciq",
+    "group": "bfc275bd0d36"
+  },
+  {
+    "lm_text": "What is the term for something in the environment that causes a reaction in an organism? Answer: stimulus. The answer is stimulus. When a living thing responds to its environment, it is responding to a stimulus.",
+    "source": "allenai/sciq",
+    "group": "ef034ba11cfa"
+  },
+  {
+    "lm_text": "What is the term for the process of exposing a person to a pathogen on purpose in order to develop immunity? Answer: vaccination. The answer is vaccination. Immunity can also be caused by vaccination.",
+    "source": "allenai/sciq",
+    "group": "d746c9820851"
+  },
+  {
+    "lm_text": "The uterus has an external opening known as what? Answer: vulva. The answer is vulva. Nervous system Most nematodes possess four longitudinal nerve cords that run along the length of the body in dorsal, ventral, and lateral positions.",
+    "source": "allenai/sciq",
+    "group": "3317d8d3d5a8"
+  },
+  {
+    "lm_text": "The strength of what depends on the concentration of hydrogen ions it produces when dissolved in water? Answer: acid. The answer is acid. The strength of an acid depends on the concentration of hydrogen ions it produces when dissolved in water.",
+    "source": "allenai/sciq",
+    "group": "79e94d763c40"
+  },
+  {
+    "lm_text": "What is the purpose of utilizing careful farming practices such as rotating crops or planting nutrient rich crops? Answer: improve soil quality. The answer is improve soil quality. Careful farming helps to keep up soil quality each season.",
+    "source": "allenai/sciq",
+    "group": "bef5a9b88267"
+  },
+  {
+    "lm_text": "What do you call a small whole number placed in front of a formula in an equation in order to balance it? Answer: coefficient. The answer is coefficient. A coefficient is a small whole number placed in front of a formula in an equation in order to balance it.",
+    "source": "allenai/sciq",
+    "group": "1fc6cee4ed14"
+  },
+  {
+    "lm_text": "What is the term for movement toward light? Answer: phototaxis. The answer is phototaxis. Motility The majority of protists are motile, but different types of protists have evolved varied modes of movement (Figure 23.",
+    "source": "allenai/sciq",
+    "group": "30101403c164"
+  },
+  {
+    "lm_text": "What is the world\u2019s most serious resource problem? Answer: water scarcity. The answer is water scarcity. Most Americans have plenty of fresh, clean water.",
+    "source": "allenai/sciq",
+    "group": "7cc3e3bb20fe"
+  },
+  {
+    "lm_text": "Quarks also have a different type of charge, called what? Answer: color charge. The answer is color charge. There are six types of quarks.",
+    "source": "allenai/sciq",
+    "group": "450d11f9a531"
+  },
+  {
+    "lm_text": "What are the mineral deposits that fill in underground cracks called? Answer: veins. The answer is veins. Underground water can be heated by magma.",
+    "source": "allenai/sciq",
+    "group": "39d15c9138d8"
+  },
+  {
+    "lm_text": "Sound, like all waves, travels at a certain speed and has the properties of frequency and this? Answer: wavelength. The answer is wavelength. Sound, like all waves, travels at a certain speed and has the properties of frequency and wavelength.",
+    "source": "allenai/sciq",
+    "group": "ca07f22404c1"
+  },
+  {
+    "lm_text": "The light-sensing cells in the retina are called rods and what else? Answer: cones. The answer is cones. The back of the eye is covered by a thin layer called the retina.",
+    "source": "allenai/sciq",
+    "group": "a79fd77e5ef1"
+  },
+  {
+    "lm_text": "Groundwater dissolves minerals and carries the ions in a what? Answer: solution. The answer is solution. Groundwater dissolves minerals and carries the ions in solution.",
+    "source": "allenai/sciq",
+    "group": "6f986e3a984d"
+  },
+  {
+    "lm_text": "Water is formed from oxygen and what other element? Answer: hydrogen. The answer is hydrogen. When hydrogen gas is reacted with oxygen gas, water is formed as the product.",
+    "source": "allenai/sciq",
+    "group": "95ccba64c40c"
+  },
+  {
+    "lm_text": "What is the period from earth's origin to the beginning of the phanerozoic eon? Answer: precambrian. The answer is precambrian. For the first 4 billion years of Earth history there is only a little evidence of life.",
+    "source": "allenai/sciq",
+    "group": "732b5de0e5e7"
+  },
+  {
+    "lm_text": "Which country is formed by a hotspot along the mid-atlantic ridge? Answer: iceland. The answer is iceland. Hotspots may also be active at plate boundaries.",
+    "source": "allenai/sciq",
+    "group": "157281666d15"
+  },
+  {
+    "lm_text": "What type of reproduction produces offspring from a single parent that share the exact same genetic material as the parent? Answer: asexual reproduction. The answer is asexual reproduction. When humans reproduce, there are two parents involved.",
+    "source": "allenai/sciq",
+    "group": "95d3211c25fa"
+  },
+  {
+    "lm_text": "What term is used to describe the organism that is invaded and often harmed by a pathogen? Answer: host. The answer is host. Introduction The environment consists of numerous pathogens, which are agents, usually microorganisms, that cause diseases in their hosts.",
+    "source": "allenai/sciq",
+    "group": "f29c9b7d4c16"
+  },
+  {
+    "lm_text": "In humans, pharyngeal slits later develop into what? Answer: middle ear. The answer is middle ear. In some chordates, all four traits persist throughout life and serve important functions.",
+    "source": "allenai/sciq",
+    "group": "5fd73efdeab2"
+  },
+  {
+    "lm_text": "With logistic growth, how does population growth start out? Answer: slowly. The answer is slowly. With logistic growth, the population starts out growing slowly, and then the rate of growth increases\u2014but only to a point.",
+    "source": "allenai/sciq",
+    "group": "a5bb18a035dc"
+  },
+  {
+    "lm_text": "What do eukaryotic cells have that compartmentalize their functions? Answer: internal membranes. The answer is internal membranes. 6.",
+    "source": "allenai/sciq",
+    "group": "a0edf09ff0d0"
+  },
+  {
+    "lm_text": "Lipids are available to the body from how many sources? Answer: three. The answer is three. 24.",
+    "source": "allenai/sciq",
+    "group": "75531e36a4f2"
+  },
+  {
+    "lm_text": "Where does cellular respiration occur? Answer: mitochondria. The answer is mitochondria. Yes.",
+    "source": "allenai/sciq",
+    "group": "54d55e55699c"
+  },
+  {
+    "lm_text": "What body system gets rid of waste? Answer: excretory system. The answer is excretory system. So what happens to your body's wastes? Obviously, you must get rid of them.",
+    "source": "allenai/sciq",
+    "group": "c6c23de27abb"
+  },
+  {
+    "lm_text": "Enzymes are a type of what, and as such, they are not reactants in the reactions they control? Answer: catalyst. The answer is catalyst. Like other catalysts, enzymes are not reactants in the reactions they control.",
+    "source": "allenai/sciq",
+    "group": "a9cf2a90c958"
+  },
+  {
+    "lm_text": "The entire volume of what is filtered through the kidneys about 300 times per day? Answer: blood. The answer is blood. 25.",
+    "source": "allenai/sciq",
+    "group": "7bc2ae24c4ad"
+  },
+  {
+    "lm_text": "What term decribes the amount of time required for half of the original material to decay in an isotope? Answer: half-life. The answer is half-life. 11.",
+    "source": "allenai/sciq",
+    "group": "3e449d4088d8"
+  },
+  {
+    "lm_text": "What is the gas that gives rotten eggs and sewage their distinctive smell? Answer: hydrogen sulfide. The answer is hydrogen sulfide. Prokaryotes have a wide range of metabolisms, and this determines where they live.",
+    "source": "allenai/sciq",
+    "group": "d6b38ca9ff17"
+  },
+  {
+    "lm_text": "What is produced when haploid gametes fuse in sexual reproduction? Answer: diploid zygote. The answer is diploid zygote. Fertilization of an egg cell by a sperm cell.",
+    "source": "allenai/sciq",
+    "group": "beb6bd5d9b19"
+  },
+  {
+    "lm_text": "What celestial events are the source of elements heavier than iron? Answer: supernovas. The answer is supernovas. Figure 32.",
+    "source": "allenai/sciq",
+    "group": "93ad20271c40"
+  },
+  {
+    "lm_text": "A diver's air bubbles increase in size as he approaches the surface because what decreases? Answer: water pressure. The answer is water pressure. A scuba diver, like the one in Figure below , releases air bubbles when he breathes under water.",
+    "source": "allenai/sciq",
+    "group": "bb49015fc816"
+  },
+  {
+    "lm_text": "The golgi apparatus works like a mail room by receiving and sending what? Answer: proteins. The answer is proteins. The Golgi apparatus works like a mail room.",
+    "source": "allenai/sciq",
+    "group": "8cdf748d1896"
+  },
+  {
+    "lm_text": "What developmental stage do alligators lack that most other amphibians have? Answer: larval stage. The answer is larval stage. Young reptiles, like the baby alligator in Figure below , look like smaller versions of the adults.",
+    "source": "allenai/sciq",
+    "group": "ae56b3074b48"
+  },
+  {
+    "lm_text": "What was once believed to be the smallest of all particles, as dalton's theory proposed? Answer: atom. The answer is atom. Dalton\u2019s theory was soon widely accepted.",
+    "source": "allenai/sciq",
+    "group": "101b95924289"
+  },
+  {
+    "lm_text": "The important equation pv = nrt holds true for substances in what state of matter? Answer: gas. The answer is gas. PV = nRT This equation is known as the ideal gas law.",
+    "source": "allenai/sciq",
+    "group": "221f3c3109c9"
+  },
+  {
+    "lm_text": "What is the name for an area that is covered in water, or at least has soggy soil, during all or part of the year? Answer: a wetland. The answer is a wetland. Some of Earth\u2019s freshwater is found in wetlands.",
+    "source": "allenai/sciq",
+    "group": "0c0517d1a386"
+  },
+  {
+    "lm_text": "What occurs when organisms acquire and pass on new traits from one generation to the next generation? Answer: evolution. The answer is evolution. Evolution occurs as organisms acquire and pass on new traits from one generation to the next generation.",
+    "source": "allenai/sciq",
+    "group": "cddb924113d7"
+  },
+  {
+    "lm_text": "What is the common name for the midpoint between high and low tide? Answer: sea level. The answer is sea level. Sea level is the midpoint between high and low tide.",
+    "source": "allenai/sciq",
+    "group": "14aa7dfd1bbf"
+  },
+  {
+    "lm_text": "What is formed when humid air near the ground cools below its dew point? Answer: fog. The answer is fog. Fog ( Figure below ) is a cloud on the ground.",
+    "source": "allenai/sciq",
+    "group": "d260b617b739"
+  },
+  {
+    "lm_text": "What type of organism was the only able to live in the anoxic atmosphere of the first 2 billion years? Answer: anaerobic. The answer is anaerobic. CHAPTER SUMMARY 22.",
+    "source": "allenai/sciq",
+    "group": "d6894c4ae823"
+  },
+  {
+    "lm_text": "What is the bulb called in the frontal lobe that processes smells? Answer: olfactory bulb. The answer is olfactory bulb. The frontal lobe is located at the front of the brain, over the eyes.",
+    "source": "allenai/sciq",
+    "group": "00035760dcc4"
+  },
+  {
+    "lm_text": "What connects the fetus to the placenta? Answer: umbilical cord. The answer is umbilical cord. The fetus is connected to the placenta through the umbilical cord.",
+    "source": "allenai/sciq",
+    "group": "64e30261af24"
+  },
+  {
+    "lm_text": "How thick is the earth's continental crust, on average? Answer: 35 kilometers. The answer is 35 kilometers. Continental crust is much thicker than oceanic crust.",
+    "source": "allenai/sciq",
+    "group": "0f0bd2cb9292"
+  },
+  {
+    "lm_text": "What is the main difference between eukaryotic and prokaryotic cells? Answer: eukaryotic cells have a nucleus. The answer is eukaryotic cells have a nucleus. There are two basic types of cells, prokaryotic cells and eukaryotic cells.",
+    "source": "allenai/sciq",
+    "group": "513f346d176e"
+  },
+  {
+    "lm_text": "Duplicated chromosomes are composed of two sister what? Answer: chromatids. The answer is chromatids. Duplicated chromosomes are composed of two sister chromatids.",
+    "source": "allenai/sciq",
+    "group": "64598385297a"
+  },
+  {
+    "lm_text": "Many glasses eventually crystallize, rendering them brittle and this? Answer: opaque. The answer is opaque. Many glasses eventually crystallize, rendering them brittle and opaque.",
+    "source": "allenai/sciq",
+    "group": "c07877e3ef4c"
+  },
+  {
+    "lm_text": "What is the arrangement of a t-tubule with the membranes of sr on either side called? Answer: triad. The answer is triad. As the membrane depolarizes, another set of ion channels called voltage-gated sodium channels are triggered to open.",
+    "source": "allenai/sciq",
+    "group": "e84cb855185f"
+  },
+  {
+    "lm_text": "Where does most geological activity take place? Answer: plate boundaries. The answer is plate boundaries. Most geological activity takes place at plate boundaries.",
+    "source": "allenai/sciq",
+    "group": "215988b151ca"
+  },
+  {
+    "lm_text": "What connects the two hemispheres of the brain? Answer: corpus callosum. The answer is corpus callosum. The Brain The brain is the part of the central nervous system that is contained in the cranial cavity of the skull.",
+    "source": "allenai/sciq",
+    "group": "16474f2ae4cd"
+  },
+  {
+    "lm_text": "What is an area that is saturated with water or covered by water for at least one season of the year? Answer: a wetland. The answer is a wetland. A wetland is an area that is saturated with water or covered by water for at least one season of the year.",
+    "source": "allenai/sciq",
+    "group": "53f0feae1b67"
+  },
+  {
+    "lm_text": "What are the active transport mechanisms by which molecules enter and leave the cell inside vesicles? Answer: endocytosis and exocytosis. The answer is endocytosis and exocytosis. Endocytosis and exocytosis are active transport mechanisms in which large molecules enter and leave the cell inside vesicles.",
+    "source": "allenai/sciq",
+    "group": "dec07ae47681"
+  },
+  {
+    "lm_text": "What process changes a liquid to a gas without boiling? Answer: evaporation. The answer is evaporation. Vaporization is easily confused with evaporation, but the two processes are not the same.",
+    "source": "allenai/sciq",
+    "group": "5f825ab7b229"
+  },
+  {
+    "lm_text": "What is the term for the movement of substances due to random thermal molecular motion? Answer: diffusion. The answer is diffusion. 12.",
+    "source": "allenai/sciq",
+    "group": "885e88454627"
+  },
+  {
+    "lm_text": "What is formed when plant bodies are lithified? Answer: coal. The answer is coal. The bodies of organisms can make a sedimentary rock.",
+    "source": "allenai/sciq",
+    "group": "11a4cb2008af"
+  },
+  {
+    "lm_text": "What covers the body of a fish to help the move their body to swim? Answer: scales. The answer is scales. Fish are covered with scales.",
+    "source": "allenai/sciq",
+    "group": "332dd76ac2b9"
+  },
+  {
+    "lm_text": "Who invented the taxonomic classification system? Answer: carl linnaeus. The answer is carl linnaeus. The Levels of Classification Taxonomy (which literally means \u201carrangement law\u201d) is the science of naming and grouping species to construct an.",
+    "source": "allenai/sciq",
+    "group": "12ff5eae39b2"
+  },
+  {
+    "lm_text": "Because the nuclei of each h atom contain protons, the electrons in the bond are attracted to the nuclei (opposite charges attract). but because the two atoms involved in the covalent bond are both h atoms, each nucleus attracts the electrons by the same amount. thus the electron pair is equally shared by these? Answer: two atoms. The answer is two atoms. Because the nuclei of each H atom contain protons, the electrons in the bond are attracted to the nuclei (opposite charges attract).",
+    "source": "allenai/sciq",
+    "group": "a6c2ab93d55b"
+  },
+  {
+    "lm_text": "Natural methods of asexual reproduction, such as cuttings or budding, include strategies that plants have developed to perform what? Answer: self-propagation. The answer is self-propagation. Natural Methods of Asexual Reproduction Natural methods of asexual reproduction include strategies that plants have developed to self-propagate.",
+    "source": "allenai/sciq",
+    "group": "8bc07323d8d8"
+  },
+  {
+    "lm_text": "What is the term for a very rapid motor response that is not directed by the brain? Answer: reflex. The answer is reflex. The somatic nervous system also controls some unconscious movements called reflexes.",
+    "source": "allenai/sciq",
+    "group": "ec37de9f3c42"
+  },
+  {
+    "lm_text": "What term is used to describe the parts of the brain involved in the reception and interpretation of sensory stimuli collectively? Answer: sensorium. The answer is sensorium. Sensorium Those parts of the brain involved in the reception and interpretation of sensory stimuli are referred to collectively as the sensorium.",
+    "source": "allenai/sciq",
+    "group": "4bc2cf227355"
+  },
+  {
+    "lm_text": "The rate of what process depends on how many of an organism\u2019s genes have changed over a period of time and on the generation time of a particular species? Answer: evolution. The answer is evolution. The rate of evolution depends on how many of an organism\u2019s genes have changed over a period of time.",
+    "source": "allenai/sciq",
+    "group": "26bc96f9c443"
+  },
+  {
+    "lm_text": "Diabetes is a non-infectious disease in which the body is unable to control the amount of what in the blood? Answer: sugar. The answer is sugar. Diabetes is a non-infectious disease in which the body is unable to control the amount of sugar in the blood.",
+    "source": "allenai/sciq",
+    "group": "a808dfed4491"
+  },
+  {
+    "lm_text": "Sperm propel themselves through secretions in the uterus and enter what tube? Answer: fallopian. The answer is fallopian. A day or two after an ovary releases an egg, the egg may unite with a sperm.",
+    "source": "allenai/sciq",
+    "group": "f564d9a0b839"
+  },
+  {
+    "lm_text": "Water can be a solid, liquid, and what other form? Answer: gas. The answer is gas. Water can be a solid, liquid, or a gas.",
+    "source": "allenai/sciq",
+    "group": "0f0c667f4382"
+  },
+  {
+    "lm_text": "Circular water waves decrease in what property as they move away from where a rock is dropped? Answer: amplitude. The answer is amplitude. 16.",
+    "source": "allenai/sciq",
+    "group": "89953312d5a2"
+  },
+  {
+    "lm_text": "In the forward reaction, hydrogen and iodine combine to form what? Answer: hydrogen iodide. The answer is hydrogen iodide. In the forward reaction, hydrogen and iodine combine to form hydrogen iodide.",
+    "source": "allenai/sciq",
+    "group": "644a404b0fb8"
+  },
+  {
+    "lm_text": "Represented in equations by the letter \"g\", what pulls objects down to the earth's surface? Answer: gravity. The answer is gravity. Gravity near the Earth pulls an object downwards toward the surface of the Earth with an acceleration of.",
+    "source": "allenai/sciq",
+    "group": "58b368dfb6a9"
+  },
+  {
+    "lm_text": "Which hormone is secreted by the pancreas in a human body? Answer: insulin. The answer is insulin. The pancreas is a large gland located near the stomach.",
+    "source": "allenai/sciq",
+    "group": "367b9161d496"
+  },
+  {
+    "lm_text": "What are the gas giants mostly made of . Answer: hydrogen and helium. The answer is hydrogen and helium. The gas giants are mostly made of hydrogen and helium.",
+    "source": "allenai/sciq",
+    "group": "e55b3a59bb52"
+  },
+  {
+    "lm_text": "In how many basic was can substances cross the plasma membrane? Answer: two. The answer is two. If a cell were a house, the plasma membrane would be walls with windows and doors.",
+    "source": "allenai/sciq",
+    "group": "512c2b3306fe"
+  },
+  {
+    "lm_text": "What to tadpoles develop into? Answer: frogs. The answer is frogs. Frogs typically lay their eggs in puddles, ponds, or lakes.",
+    "source": "allenai/sciq",
+    "group": "49af7e4b4054"
+  },
+  {
+    "lm_text": "What does the ovule develop into after fertilization? Answer: seed. The answer is seed. An ovule is a female reproductive structure in seed plants.",
+    "source": "allenai/sciq",
+    "group": "fea6bf437126"
+  },
+  {
+    "lm_text": "What kind of waves are electromagnetic waves? Answer: transverse. The answer is transverse. In this lesson, you learned that electromagnetic waves are transverse waves.",
+    "source": "allenai/sciq",
+    "group": "179a9d59aeff"
+  },
+  {
+    "lm_text": "What is made from the minerals in rocks known as bauxite? Answer: aluminum. The answer is aluminum. Aluminum is made from the minerals in rocks known as bauxite.",
+    "source": "allenai/sciq",
+    "group": "fb9992d4d249"
+  },
+  {
+    "lm_text": "The conservation of momentum principle can be applied to systems as different as a comet striking earth and a gas containing huge numbers of atoms and these? Answer: molecules. The answer is molecules. The conservation of momentum principle can be applied to systems as different as a comet striking Earth and a gas containing huge numbers of atoms.",
+    "source": "allenai/sciq",
+    "group": "8f10e585c21d"
+  },
+  {
+    "lm_text": "Minerals that are not pure elements are made of what? Answer: chemical compounds. The answer is chemical compounds. Minerals that are not pure elements are made of chemical compounds.",
+    "source": "allenai/sciq",
+    "group": "de6dff736b1c"
+  },
+  {
+    "lm_text": "Where on earth do bacteria live? Answer: all environments. The answer is all environments. Prokaryotes include Bacteria and Archaea.",
+    "source": "allenai/sciq",
+    "group": "eaf175e873d2"
+  },
+  {
+    "lm_text": "What is critical for the formation of hemoglobin? Answer: iron ions. The answer is iron ions. Minerals Minerals in food are inorganic compounds that work with other nutrients to ensure the body functions properly.",
+    "source": "allenai/sciq",
+    "group": "b113502517b9"
+  },
+  {
+    "lm_text": "What is the distance something travels in a given amount of time called? Answer: speed. The answer is speed. A snail might travel 2 centimeters in a minute.",
+    "source": "allenai/sciq",
+    "group": "ad352d4136b6"
+  },
+  {
+    "lm_text": "Red algae and green algae are the closest relatives of what? Answer: land plants. The answer is land plants. 28.",
+    "source": "allenai/sciq",
+    "group": "7d2af25675d6"
+  },
+  {
+    "lm_text": "A plane mirror has a flat reflective surface and forms only which kind of images? Answer: virtual. The answer is virtual. Most mirrors are plane mirrors.",
+    "source": "allenai/sciq",
+    "group": "9654f130f090"
+  },
+  {
+    "lm_text": "What are liverworts with a flattened, ribbon-like body called? Answer: thallose liverworts. The answer is thallose liverworts. Jason Hollinger.",
+    "source": "allenai/sciq",
+    "group": "98a50d55d068"
+  },
+  {
+    "lm_text": "Air flows into the lungs largely due to a difference in what? Answer: pressure. The answer is pressure. Pulmonary Ventilation The difference in pressures drives pulmonary ventilation because air flows down a pressure gradient, that is, air flows from an.",
+    "source": "allenai/sciq",
+    "group": "ff6f8ae988dd"
+  },
+  {
+    "lm_text": "What is a process in which some substances change into different substances? Answer: a chemical reaction. The answer is a chemical reaction. A chemical reaction is a process in which some substances change into different substances.",
+    "source": "allenai/sciq",
+    "group": "01165b185693"
+  },
+  {
+    "lm_text": "Light moving from air into water is bent ___________ the normal? Answer: more. The answer is more. Light moving from air into water is bent ___________ the normal.",
+    "source": "allenai/sciq",
+    "group": "2745a81753dd"
+  },
+  {
+    "lm_text": "Carbon, hydrogen, nitrogen, oxygen, phosphorus and sulfur are basic elements that form what type of compounds, which are vital to life? Answer: organic compounds. The answer is organic compounds. In just the right combinations, you get life.",
+    "source": "allenai/sciq",
+    "group": "de5439a3f7ea"
+  },
+  {
+    "lm_text": "Where does the energy from an atomic bomb come from? Answer: nucleus of atom. The answer is nucleus of atom. An atomic bomb explodes and generates a huge mushroom cloud.",
+    "source": "allenai/sciq",
+    "group": "448396927836"
+  },
+  {
+    "lm_text": "Where did U.S. News & World Report rank Notre Dame in its 2015-2016 university rankings? Answer: 18th overall. The answer is 18th overall. In 2015-2016, Notre Dame ranked 18th overall among \"national universities\" in the United States in U.",
+    "source": "rajpurkar/squad",
+    "group": "03ab8d541145"
+  },
+  {
+    "lm_text": "Forbes.com placed Notre Dame at what position compared to other US research universities? Answer: 8th. The answer is 8th. In 2015-2016, Notre Dame ranked 18th overall among \"national universities\" in the United States in U.",
+    "source": "rajpurkar/squad",
+    "group": "03ab8d541145"
+  },
+  {
+    "lm_text": "The undergrad school at the Mendoza College of Business was ranked where according to BusinessWeek? Answer: 1st overall. The answer is 1st overall. In 2015-2016, Notre Dame ranked 18th overall among \"national universities\" in the United States in U.",
+    "source": "rajpurkar/squad",
+    "group": "03ab8d541145"
+  },
+  {
+    "lm_text": "In 2014 what entity named Notre Dame 10th best of all American universities? Answer: USA Today. The answer is USA Today. In 2015-2016, Notre Dame ranked 18th overall among \"national universities\" in the United States in U.",
+    "source": "rajpurkar/squad",
+    "group": "03ab8d541145"
+  },
+  {
+    "lm_text": "What percentage of Notre Dame students decide to study abroad? Answer: 57.6%. The answer is 57.6%. In 2015-2016, Notre Dame ranked 18th overall among \"national universities\" in the United States in U.",
+    "source": "rajpurkar/squad",
+    "group": "03ab8d541145"
+  },
+  {
+    "lm_text": "During what years was Edward Malloy president of Notre Dame? Answer: 1987\u20132005. The answer is 1987\u20132005. In the 18 years under the presidency of Edward Malloy, C.",
+    "source": "rajpurkar/squad",
+    "group": "103d1cc739d3"
+  },
+  {
+    "lm_text": "What was the SAT score, on average, at Notre Dame when Edward Malloy became president? Answer: 1240. The answer is 1240. In the 18 years under the presidency of Edward Malloy, C.",
+    "source": "rajpurkar/squad",
+    "group": "103d1cc739d3"
+  },
+  {
+    "lm_text": "When Malloy became president of Notre Dame what was the size of the endowment? Answer: $350 million. The answer is $350 million. In the 18 years under the presidency of Edward Malloy, C.",
+    "source": "rajpurkar/squad",
+    "group": "103d1cc739d3"
+  },
+  {
+    "lm_text": "When Malloy reached the end of his time as president how much annuals funding for research did Notre Dame have? Answer: more than $70 million. The answer is more than $70 million. In the 18 years under the presidency of Edward Malloy, C.",
+    "source": "rajpurkar/squad",
+    "group": "103d1cc739d3"
+  },
+  {
+    "lm_text": "The amount of professors at Notre Dame increased by what amount under Malloy? Answer: 500. The answer is 500. In the 18 years under the presidency of Edward Malloy, C.",
+    "source": "rajpurkar/squad",
+    "group": "103d1cc739d3"
+  },
+  {
+    "lm_text": "When did Beyonce start becoming popular? Answer: in the late 1990s. The answer is in the late 1990s. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What areas did Beyonce compete in when she was growing up? Answer: singing and dancing. The answer is singing and dancing. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "When did Beyonce leave Destiny's Child and become a solo singer? Answer: 2003. The answer is 2003. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "In what city and state did Beyonce grow up? Answer: Houston, Texas. The answer is Houston, Texas. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "In which decade did Beyonce become famous? Answer: late 1990s. The answer is late 1990s. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "In what R&B group was she the lead singer? Answer: Destiny's Child. The answer is Destiny's Child. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What album made her a worldwide known artist? Answer: Dangerously in Love. The answer is Dangerously in Love. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "Who managed the Destiny's Child group? Answer: Mathew Knowles. The answer is Mathew Knowles. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "In what city did Beyonce grow up? Answer: Houston. The answer is Houston. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What was the name of Beyonce's first solo album? Answer: Dangerously in Love. The answer is Dangerously in Love. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "On what date was Beyonce born? Answer: September 4, 1981. The answer is September 4, 1981. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What is Beyonce's full name? Answer: Beyonc\u00e9 Giselle Knowles-Carter. The answer is Beyonc\u00e9 Giselle Knowles-Carter. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "When did Beyonc\u00e9 rise to fame? Answer: late 1990s. The answer is late 1990s. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What role did Beyonc\u00e9 have in Destiny's Child? Answer: lead singer. The answer is lead singer. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What was the first album Beyonc\u00e9 released as a solo artist? Answer: Dangerously in Love. The answer is Dangerously in Love. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "When did Beyonc\u00e9 release Dangerously in Love? Answer: 2003. The answer is 2003. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "How many Grammy awards did Beyonc\u00e9 win for her first solo album? Answer: five. The answer is five. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What was Beyonc\u00e9's role in Destiny's Child? Answer: lead singer. The answer is lead singer. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "What was the name of Beyonc\u00e9's first solo album? Answer: Dangerously in Love. The answer is Dangerously in Love. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "When did Beyonc\u00e9 release her first solo album? Answer: 2003. The answer is 2003. Beyonc\u00e9 Giselle Knowles-Carter (/bi\u02d0\u02c8j\u0252nse\u026a/ bee-YON-say) (born September 4, 1981) is an American singer, songwriter, record producer and actress.",
+    "source": "rajpurkar/squad",
+    "group": "ec1a6f0d0b0c"
+  },
+  {
+    "lm_text": "Which film featured Destiny's Child's first major single? Answer: Men in Black. The answer is Men in Black. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "For which song, did Destiny's Child take home the grammy award for best R&B performance? Answer: \"Say My Name\". The answer is \"Say My Name\". The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "Who did Beyonce record with for the movie \"The Best Man?\" Answer: Marc Nelson. The answer is Marc Nelson. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "Beyonce's group changed their name to Destiny's Child in what year? Answer: 1996. The answer is 1996. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "The name Destiny's Child was based on a quote in which book of the Bible? Answer: Book of Isaiah. The answer is Book of Isaiah. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "Debut song, \"Killing Time\" was featured on what movie's sound track? Answer: Men in Black. The answer is Men in Black. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "What song won Best R&B Performance in the 43 Annual Grammy Awards? Answer: Say My Name. The answer is Say My Name. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "What singer did Beyonce record a song with for the movie, ''The Best Man\"? Answer: Marc Nelson. The answer is Marc Nelson. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "Where did Destiny's Child get their name from? Answer: Book of Isaiah.. The answer is Book of Isaiah.. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "Destiny's Child song, Killing Time, was included in which film's soundtrack? Answer: Men in Black.. The answer is Men in Black.. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "What was Destiny's Child's first major song hit? Answer: No, No, No. The answer is No, No, No. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "When did Destiny's Child release their second album? Answer: 1999. The answer is 1999. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "Who did Beyonc\u00e9 sing a duet with for \"The Best Man\" film? Answer: Marc Nelson. The answer is Marc Nelson. The group changed their name to Destiny's Child in 1996, based upon a passage in the Book of Isaiah.",
+    "source": "rajpurkar/squad",
+    "group": "44cb9730a487"
+  },
+  {
+    "lm_text": "Destiny's Child released a compilation album about which topic? Answer: romance. The answer is romance. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "Beyonce's documentary movie was called what? Answer: Life Is But a Dream. The answer is Life Is But a Dream. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "What did Beyonce sign in 2013? Answer: global publishing agreement. The answer is global publishing agreement. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "When did Destiny's Child release its album \"Love Songs\"? Answer: January 2013. The answer is January 2013. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "What was the title of the added track in Love Songs? Answer: Nuclear. The answer is Nuclear. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "At whose inauguration did she perform the National Anthem? Answer: President Obama. The answer is President Obama. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "How many Tweets per minute did the half time show get? Answer: 268,000 tweets per minute. The answer is 268,000 tweets per minute. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "When did Destiny's Child release Love Songs? Answer: January 2013. The answer is January 2013. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "What was the new track for Love Songs? Answer: Nuclear. The answer is Nuclear. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "What did Beyonc\u00e9 sing at President Obama's second inauguration? Answer: the American national anthem. The answer is the American national anthem. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "What event did Beyonc\u00e9 perform at one month after Obama's inauguration? Answer: Super Bowl XLVII halftime show. The answer is Super Bowl XLVII halftime show. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "What is the name of Beyonc\u00e9's documentary film? Answer: Life Is But a Dream. The answer is Life Is But a Dream. In January 2013, Destiny's Child released Love Songs, a compilation album of the romance-themed songs from their previous albums and a newly recorded.",
+    "source": "rajpurkar/squad",
+    "group": "7f67c29f59bf"
+  },
+  {
+    "lm_text": "Music from Beyonce is generally categorized as what genre? Answer: R&B. The answer is R&B. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "Besides R&B, which genres does Beyonce dabble in? Answer: pop, soul and funk. The answer is pop, soul and funk. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "Beyonce mostly releases English songs, but what other language did she release songs? Answer: Spanish. The answer is Spanish. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "Spanish songs Beyonce released were for what? Answer: re-release of B'Day. The answer is re-release of B'Day. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "Beyonce was coached for her Spanish songs by which American? Answer: Rudy Perez. The answer is Rudy Perez. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "What kind of music does Beyonce do? Answer: R&B. The answer is R&B. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "What language does she mainly sing? Answer: English. The answer is English. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "What other language has she sung? Answer: Spanish. The answer is Spanish. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "What album did she re-release in Spanish? Answer: B'Day. The answer is B'Day. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "What style of music does Beyonc\u00e9 usually perform? Answer: R&B. The answer is R&B. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "What language did Beyonc\u00e9 release several songs in? Answer: Spanish. The answer is Spanish. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "Who coached Beyonc\u00e9 for her Spanish recordings? Answer: Rudy Perez.. The answer is Rudy Perez.. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "What album did the Spanish songs come from? Answer: B'Day.. The answer is B'Day.. Beyonc\u00e9's music is generally R&B, but she also incorporates pop, soul and funk into her songs.",
+    "source": "rajpurkar/squad",
+    "group": "d57f1bef4b5f"
+  },
+  {
+    "lm_text": "Which rock band cited Beyonce on their third album? Answer: White Rabbits. The answer is White Rabbits. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "Which friend learned from Beyonce while preparing for the film, \"Country Strong?\" Answer: Gwyneth Paltrow. The answer is Gwyneth Paltrow. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "Nicky Minaj became a spokesperson for which brand of soda after seeing Beyonce involved with it? Answer: Pepsi. The answer is Pepsi. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "What influenced Nicki Minaj to join the Pepsi global campaign? Answer: Beyonc\u00e9's Pepsi commercial. The answer is Beyonc\u00e9's Pepsi commercial. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "Which band listed Beyonce as an inspiration on their latest album? Answer: White Rabbits. The answer is White Rabbits. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "What about Beyonce has influenced many entertainers? Answer: work. The answer is work. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "For what film was Paltrow studying Beyonce ? Answer: Country Strong. The answer is Country Strong. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "Which Indie band said Beyonc\u00e9 was an inspiration for one of hteir albums? Answer: White Rabbits. The answer is White Rabbits. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "What was the name of the White Rabbits' album? Answer: Milk Famous. The answer is Milk Famous. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "Who studied Beyonc\u00e9 during live concerts for research for a film's music role? Answer: Gwyneth Paltrow. The answer is Gwyneth Paltrow. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "What was the name of the film that Gwyneth Paltrow starred in as a musician? Answer: Country Strong.. The answer is Country Strong.. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "Beyonc\u00e9's Pepsi commercial inspired which star to join Pepsi's global campaign in 2012? Answer: Nicki Minaj. The answer is Nicki Minaj. Beyonc\u00e9's work has influenced numerous artists including Adele, Ariana Grande, Lady Gaga, Bridgit Mendler, Rihanna, Kelly Rowland, Sam Smith, Meghan.",
+    "source": "rajpurkar/squad",
+    "group": "becaef820028"
+  },
+  {
+    "lm_text": "How young was Beyonce when she acquired deals from American Express and L'Oreal? Answer: 18. The answer is 18. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "What was the name of the video game that was cancelled for Beyonce? Answer: Starpower: Beyonc\u00e9. The answer is Starpower: Beyonc\u00e9. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "When did Beyonce begin her deals with name brands? Answer: since the age of 18. The answer is since the age of 18. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "How many people lost jobs when Beyonce left the video game deal? Answer: 70 staff. The answer is 70 staff. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "How was the suit settled? Answer: out of court. The answer is out of court. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "What was the name of the video game? Answer: Starpower: Beyonc\u00e9. The answer is Starpower: Beyonc\u00e9. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "What video game did Beyonc\u00e9 back out of? Answer: Starpower: Beyonc\u00e9. The answer is Starpower: Beyonc\u00e9. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "What company was producing the video game? Answer: GateFive. The answer is GateFive. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "How many people lost their jobs over Beyonc\u00e9 backing out of the deal? Answer: 70. The answer is 70. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "When was the disagreement settled out of court? Answer: June 2013. The answer is June 2013. The release of a video-game Starpower: Beyonc\u00e9 was cancelled after Beyonc\u00e9 pulled out of a $100 million with GateFive who alleged the cancellation.",
+    "source": "rajpurkar/squad",
+    "group": "d73667be24a0"
+  },
+  {
+    "lm_text": "House of Dereon became known through Beyonce and which of Beyonce's relatives? Answer: her mother. The answer is her mother. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "Beyonce's grandma's name was? Answer: Agn\u00e8z Der\u00e9on. The answer is Agn\u00e8z Der\u00e9on. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "Beyonce's family's company name is what? Answer: Beyond Productions. The answer is Beyond Productions. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "What types of garments are sold by Beyonce's clothing line? Answer: sportswear, denim offerings with fur, outerwear and accessories that include handbags and footwear. The answer is sportswear, denim offerings with fur, outerwear and accessories that include handbags and footwear. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "Which two countries can you purchase Beyonce's clothing line? Answer: US and Canada. The answer is US and Canada. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "Who partnered with Beyonce to start the clothing line, Dereon? Answer: her mother. The answer is her mother. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "When did Beyonce and her mother start Dereon? Answer: 2005. The answer is 2005. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "Who was the business named for in Beyonce's family? Answer: grandmother, Agn\u00e8z Der\u00e9on. The answer is grandmother, Agn\u00e8z Der\u00e9on. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "Where were items from the clothing line displayed? Answer: in Destiny's Child's shows and tours. The answer is in Destiny's Child's shows and tours. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "Who shares in the House of Der\u00e9on fashion line introduction with Beyonc\u00e9? Answer: her mother. The answer is her mother. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "What is the name of the House of Der\u00e9on junior collection? Answer: Der\u00e9on.. The answer is Der\u00e9on.. Beyonc\u00e9 and her mother introduced House of Der\u00e9on, a contemporary women's fashion line, in 2005.",
+    "source": "rajpurkar/squad",
+    "group": "cdcfd233d3e9"
+  },
+  {
+    "lm_text": "How many counties does Montana have? Answer: 56. The answer is 56. Montana has 56 counties with the United States Census Bureau stating Montana's contains 364 \"places\", broken down into 129 incorporated places and.",
+    "source": "rajpurkar/squad",
+    "group": "4e1d88771e81"
+  },
+  {
+    "lm_text": "What city in Montana has over 100,000 people? Answer: Billings. The answer is Billings. Montana has 56 counties with the United States Census Bureau stating Montana's contains 364 \"places\", broken down into 129 incorporated places and.",
+    "source": "rajpurkar/squad",
+    "group": "4e1d88771e81"
+  },
+  {
+    "lm_text": "What two cities have a population over 50,000? Answer: Missoula and Great Falls. The answer is Missoula and Great Falls. Montana has 56 counties with the United States Census Bureau stating Montana's contains 364 \"places\", broken down into 129 incorporated places and.",
+    "source": "rajpurkar/squad",
+    "group": "4e1d88771e81"
+  },
+  {
+    "lm_text": "What is the name of the big game hunting foundation in Montana? Answer: Rocky Mountain Elk Foundation. The answer is Rocky Mountain Elk Foundation. Montana is home to the Rocky Mountain Elk Foundation and has a historic big game hunting tradition.",
+    "source": "rajpurkar/squad",
+    "group": "3508fd992899"
+  },
+  {
+    "lm_text": "What season is black bear hunting allowed? Answer: spring. The answer is spring. Montana is home to the Rocky Mountain Elk Foundation and has a historic big game hunting tradition.",
+    "source": "rajpurkar/squad",
+    "group": "3508fd992899"
+  },
+  {
+    "lm_text": "What two predators can be hunted in specific numbers? Answer: wolves and mountain lions. The answer is wolves and mountain lions. Montana is home to the Rocky Mountain Elk Foundation and has a historic big game hunting tradition.",
+    "source": "rajpurkar/squad",
+    "group": "3508fd992899"
+  },
+  {
+    "lm_text": "What is the official language of Montana? Answer: English. The answer is English. English is the official language in the state of Montana, as it is in many U.",
+    "source": "rajpurkar/squad",
+    "group": "152a3a93e944"
+  },
+  {
+    "lm_text": "What percentage of the population in Montana speak English? Answer: 94.8 percent. The answer is 94.8 percent. English is the official language in the state of Montana, as it is in many U.",
+    "source": "rajpurkar/squad",
+    "group": "152a3a93e944"
+  },
+  {
+    "lm_text": "What is the second most common language spoken in Montana? Answer: Spanish. The answer is Spanish. English is the official language in the state of Montana, as it is in many U.",
+    "source": "rajpurkar/squad",
+    "group": "152a3a93e944"
+  },
+  {
+    "lm_text": "How about many Spanish speakers are there in the state? Answer: 13,040. The answer is 13,040. English is the official language in the state of Montana, as it is in many U.",
+    "source": "rajpurkar/squad",
+    "group": "152a3a93e944"
+  },
+  {
+    "lm_text": "ABout how many people in the state of Montana speak Cheyenne? Answer: about 1,700. The answer is about 1,700. English is the official language in the state of Montana, as it is in many U.",
+    "source": "rajpurkar/squad",
+    "group": "152a3a93e944"
+  },
+  {
+    "lm_text": "What was the population of the state in 2015? Answer: 1,032,949. The answer is 1,032,949. The United States Census Bureau estimates that the population of Montana was 1,032,949 on July 1, 2015, a 4.",
+    "source": "rajpurkar/squad",
+    "group": "a28c076a61ff"
+  },
+  {
+    "lm_text": "How much did the population increase since 2010? Answer: 4.40%. The answer is 4.40%. The United States Census Bureau estimates that the population of Montana was 1,032,949 on July 1, 2015, a 4.",
+    "source": "rajpurkar/squad",
+    "group": "a28c076a61ff"
+  },
+  {
+    "lm_text": "What county saw the largest growth? Answer: Gallatin County. The answer is Gallatin County. The United States Census Bureau estimates that the population of Montana was 1,032,949 on July 1, 2015, a 4.",
+    "source": "rajpurkar/squad",
+    "group": "a28c076a61ff"
+  },
+  {
+    "lm_text": "What city saw the largest growth? Answer: Kalispell. The answer is Kalispell. The United States Census Bureau estimates that the population of Montana was 1,032,949 on July 1, 2015, a 4.",
+    "source": "rajpurkar/squad",
+    "group": "a28c076a61ff"
+  },
+  {
+    "lm_text": "Who promoted settlement in Montana in the early 1900s Answer: James J. Hill. The answer is James J. Hill. In the early 1900s, James J.",
+    "source": "rajpurkar/squad",
+    "group": "0cc5c5387b3e"
+  },
+  {
+    "lm_text": "In what year was the Reclamation Act passed? Answer: 1902. The answer is 1902. In the early 1900s, James J.",
+    "source": "rajpurkar/squad",
+    "group": "0cc5c5387b3e"
+  },
+  {
+    "lm_text": "What year was the Enlarged Homestead Act passed? Answer: 1909. The answer is 1909. In the early 1900s, James J.",
+    "source": "rajpurkar/squad",
+    "group": "0cc5c5387b3e"
+  },
+  {
+    "lm_text": "How much land was alloted in the new Enlarged Homestead Act? Answer: 320 acres. The answer is 320 acres. In the early 1900s, James J.",
+    "source": "rajpurkar/squad",
+    "group": "0cc5c5387b3e"
+  },
+  {
+    "lm_text": "In 1998 it was written that the CPPCG was a legal entity resulting in which type of compromise? Answer: a diplomatic compromise. The answer is a diplomatic compromise. Writing in 1998 Kurt Jonassohn and Karin Bj\u00f6rnson stated that the CPPCG was a legal instrument resulting from a diplomatic compromise.",
+    "source": "rajpurkar/squad",
+    "group": "1b79e2740e97"
+  },
+  {
+    "lm_text": "Rather than a definition, the text of the treaty is considered as what type of tool? Answer: a research tool. The answer is a research tool. Writing in 1998 Kurt Jonassohn and Karin Bj\u00f6rnson stated that the CPPCG was a legal instrument resulting from a diplomatic compromise.",
+    "source": "rajpurkar/squad",
+    "group": "1b79e2740e97"
+  },
+  {
+    "lm_text": "What does the treaty possess that others lack? Answer: international legal credibility. The answer is international legal credibility. Writing in 1998 Kurt Jonassohn and Karin Bj\u00f6rnson stated that the CPPCG was a legal instrument resulting from a diplomatic compromise.",
+    "source": "rajpurkar/squad",
+    "group": "1b79e2740e97"
+  },
+  {
+    "lm_text": "The writers Jonassohn and Bjornson cite various reasons for the lack of widespread support of what? Answer: alternative definitions. The answer is alternative definitions. Writing in 1998 Kurt Jonassohn and Karin Bj\u00f6rnson stated that the CPPCG was a legal instrument resulting from a diplomatic compromise.",
+    "source": "rajpurkar/squad",
+    "group": "1b79e2740e97"
+  },
+  {
+    "lm_text": "What besides sick people are antibiotics used for? Answer: animal husbandry. The answer is animal husbandry. There has been extensive use of antibiotics in animal husbandry.",
+    "source": "rajpurkar/squad",
+    "group": "627ea83068f2"
+  },
+  {
+    "lm_text": "When was resistance first discussed as a problem in the raising of farm animals? Answer: 1977. The answer is 1977. There has been extensive use of antibiotics in animal husbandry.",
+    "source": "rajpurkar/squad",
+    "group": "627ea83068f2"
+  },
+  {
+    "lm_text": "When did a district court order the FDA to stop approving antibiotics in animals? Answer: March 2012. The answer is March 2012. There has been extensive use of antibiotics in animal husbandry.",
+    "source": "rajpurkar/squad",
+    "group": "627ea83068f2"
+  },
+  {
+    "lm_text": "What type of organism has been reported to have worked on infections? Answer: mold. The answer is mold. The effects of some types of mold on infection had been noticed many times over the course of history (see: History of penicillin).",
+    "source": "rajpurkar/squad",
+    "group": "295d03efd9ee"
+  },
+  {
+    "lm_text": "Who noticed in a lab the antibacterial characteristics of mold? Answer: Alexander Fleming. The answer is Alexander Fleming. The effects of some types of mold on infection had been noticed many times over the course of history (see: History of penicillin).",
+    "source": "rajpurkar/squad",
+    "group": "295d03efd9ee"
+  },
+  {
+    "lm_text": "What mold did Fleming notice had antibacterial properties? Answer: penicillin. The answer is penicillin. The effects of some types of mold on infection had been noticed many times over the course of history (see: History of penicillin).",
+    "source": "rajpurkar/squad",
+    "group": "295d03efd9ee"
+  },
+  {
+    "lm_text": "What did Fleming initially think a good use would be for it? Answer: chemotherapy. The answer is chemotherapy. The effects of some types of mold on infection had been noticed many times over the course of history (see: History of penicillin).",
+    "source": "rajpurkar/squad",
+    "group": "295d03efd9ee"
+  },
+  {
+    "lm_text": "What was the first antibiotic developed from nature? Answer: tyrothricin. The answer is tyrothricin. In 1939, coinciding with the start of World War II, Rene Dubos reported the discovery of the first naturally derived antibiotic, tyrothricin, a.",
+    "source": "rajpurkar/squad",
+    "group": "1af9ba26fb69"
+  },
+  {
+    "lm_text": "When was tyrothricin created? Answer: 1939. The answer is 1939. In 1939, coinciding with the start of World War II, Rene Dubos reported the discovery of the first naturally derived antibiotic, tyrothricin, a.",
+    "source": "rajpurkar/squad",
+    "group": "1af9ba26fb69"
+  },
+  {
+    "lm_text": "What also happened in 1939 besides tyrothricin? Answer: start of World War II,. The answer is start of World War II,. In 1939, coinciding with the start of World War II, Rene Dubos reported the discovery of the first naturally derived antibiotic, tyrothricin, a.",
+    "source": "rajpurkar/squad",
+    "group": "1af9ba26fb69"
+  },
+  {
+    "lm_text": "Who discovered tyrothricin? Answer: Rene Dubos. The answer is Rene Dubos. In 1939, coinciding with the start of World War II, Rene Dubos reported the discovery of the first naturally derived antibiotic, tyrothricin, a.",
+    "source": "rajpurkar/squad",
+    "group": "1af9ba26fb69"
+  },
+  {
+    "lm_text": "What was tyrothricin used for during the war? Answer: wounds and ulcers. The answer is wounds and ulcers. In 1939, coinciding with the start of World War II, Rene Dubos reported the discovery of the first naturally derived antibiotic, tyrothricin, a.",
+    "source": "rajpurkar/squad",
+    "group": "1af9ba26fb69"
+  },
+  {
+    "lm_text": "How many antibiotics have been created in the last 7 years? Answer: 2. The answer is 2. In April 2013, the Infectious Disease Society of America (IDSA) reported that the weak antibiotic pipeline does not match bacteria's increasing.",
+    "source": "rajpurkar/squad",
+    "group": "9891ddb04fe0"
+  },
+  {
+    "lm_text": "How many are in the pipelin to fight GNB? Answer: seven. The answer is seven. In April 2013, the Infectious Disease Society of America (IDSA) reported that the weak antibiotic pipeline does not match bacteria's increasing.",
+    "source": "rajpurkar/squad",
+    "group": "9891ddb04fe0"
+  },
+  {
+    "lm_text": "What year did the Infectious Disease Society of America say that production of new antibiotics does not keep up with resistance? Answer: 2013. The answer is 2013. In April 2013, the Infectious Disease Society of America (IDSA) reported that the weak antibiotic pipeline does not match bacteria's increasing.",
+    "source": "rajpurkar/squad",
+    "group": "9891ddb04fe0"
+  },
+  {
+    "lm_text": "What did Fr\u00e9d\u00e9ric compose after hearing Niccol\u00f2 Paganini perform on the violin? Answer: Souvenir de Paganini. The answer is Souvenir de Paganini. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "During what month did Fr\u00e9d\u00e9ric make his first appearance in Vienna? Answer: August. The answer is August. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "How many piano concerts did Fr\u00e9d\u00e9ric perform in Vienna during this time? Answer: two. The answer is two. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "On what date did Fr\u00e9d\u00e9ric give his first performance of Piano Concerto No. 2 in F minor, Op. 21? Answer: 17 March 1830. The answer is 17 March 1830. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "What did Chopin compose after hearing Niccolo Paganini? Answer: Souvenir de Paganini. The answer is Souvenir de Paganini. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "Where did Chopin debut after completing his studies? Answer: Vienna. The answer is Vienna. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "What piece did Chopin debut after returning to Warsaw? Answer: Piano Concerto No. 2 in F minor, Op. 21. The answer is Piano Concerto No. 2 in F minor, Op. 21. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "When did Chopin return to Warsaw? Answer: September 1829. The answer is September 1829. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "Why did some critics say that Chopin was too delicate? Answer: accustomed to the piano-bashing of local artists. The answer is accustomed to the piano-bashing of local artists. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "Who did Chopin hear play violin in 1829 that prompted him to write a composisition? Answer: Niccol\u00f2 Paganini. The answer is Niccol\u00f2 Paganini. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "Where did Chopin make his debut after completing his education? Answer: Vienna. The answer is Vienna. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "How many public performances did Chopin do where he made his debut after completing his education? Answer: two. The answer is two. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "How many weeks after completing school was it before Chopin made his public debut? Answer: three. The answer is three. Back in Warsaw that year, Chopin heard Niccol\u00f2 Paganini play the violin, and composed a set of variations, Souvenir de Paganini.",
+    "source": "rajpurkar/squad",
+    "group": "68322094f564"
+  },
+  {
+    "lm_text": "Ralph is going to practice playing tennis with a tennis ball machine that shoots out tennis balls for Ralph to hit. He loads up the machine with 175 tennis balls to start with. Out of the first 100 balls, he manages to hit 2/5 of them. Of the next 75 tennis balls, he manages to hit 1/3 of them. Out of all the tennis balls, how many did Ralph not hit? Answer: 110. The answer is 110. Out of the first 100 balls, Ralph was able to hit 2/5 of them and not able to hit 3/5 of them, 3/5 x 100 = 60 tennis balls Ralph didn't hit.",
+    "source": "openai/gsm8k",
+    "group": "d68e2eca8139"
+  },
+  {
+    "lm_text": "Rachel and Sara want to attend a beauty and modeling contest. They both want to buy new pairs of shoes and dresses. Sara buys a pair of shoes which costs $50 and a dress which costs $200. How much should Rachel budget if she wants to spend twice as much as what Sara spent on the pair of shoes and dress? Answer: 500. The answer is 500. The cost Rachel should budget for her pair of shoes is $50 * 2 = $<<50*2=100>>100.",
+    "source": "openai/gsm8k",
+    "group": "b0582cb7f469"
+  },
+  {
+    "lm_text": "On a school trip to the seashore, Alan and his friends collected shells. Alan collected four times as many shells as Ben did. Ben got a late start and only collected a third of what Laurie did. If Laurie collected 36 shells how many did Alan collect? Answer: 48. The answer is 48. Ben collected 36/3=<<36/3=12>>12 shells Alan collected 12*4=<<12*4=48>>48 shells.",
+    "source": "openai/gsm8k",
+    "group": "8860a945f62b"
+  },
+  {
+    "lm_text": "There are 25 roses in a garden. There are 40 tulips. There are 35 daisies. What percentage of flowers are not roses? Answer: 75. The answer is 75. There are 25+40+35=<<25+40+35=100>>100 flowers total.",
+    "source": "openai/gsm8k",
+    "group": "27008db29663"
+  },
+  {
+    "lm_text": "A bear is preparing to hibernate for the winter and needs to gain 1000 pounds. At the end of summer, the bear feasts on berries and small woodland animals. During autumn, it devours acorns and salmon. It gained a fifth of the weight it needed from berries during summer, and during autumn, it gained twice that amount from acorns. Salmon made up half of the remaining weight it had needed to gain. How many pounds did it gain eating small animals? Answer: 200. The answer is 200. The bear gained 1 / 5 * 1000 = <<1/5*1000=200>>200 pounds from berries.",
+    "source": "openai/gsm8k",
+    "group": "994abf6634f2"
+  },
+  {
+    "lm_text": "Lee mows one lawn and charges $33. Last week he mowed 16 lawns and three customers each gave him a $10 tip. How many dollars did Lee earn mowing lawns last week? Answer: 558. The answer is 558. 33 * 16 = $<<33*16=528>>528 3 * 10 = $<<3*10=30>>30 528 + 30 = $<<528+30=558>>558 Lee earned $558 mowing lawns last week.",
+    "source": "openai/gsm8k",
+    "group": "ecd6598ba1ce"
+  },
+  {
+    "lm_text": "Paddington has 40 more goats than Washington. If Washington has 140 goats, how many goats do they have in total? Answer: 320. The answer is 320. If Washington has 140 goats, Washington has 140+40 = <<140+40=180>>180 goats.",
+    "source": "openai/gsm8k",
+    "group": "2c6144d3cff0"
+  },
+  {
+    "lm_text": "In a conference room, 40 chairs with a capacity of 2 people each were arranged in rows in preparation for the board meeting of a company, whose number of members was the same as the chairs' capacity. If 2/5 of the chairs were not occupied, and the rest each had two people, calculate the number of board members who did attend the meeting. Answer: 48. The answer is 48. The total capacity of the 40 chairs was 40*2=<<40*2=80>>80 people.",
+    "source": "openai/gsm8k",
+    "group": "65f62f813e2c"
+  },
+  {
+    "lm_text": "Three cats sat on a fence, meowing at the moon. The first cat meowed 3 times per minute. The second cat meowed twice as frequently as the first cat. And the third cat meowed at one-third the frequency of the second cat. What is the combined total number of meows the three cats make in 5 minutes? Answer: 55. The answer is 55. The second cat meowed twice as frequently as the three meows per minute from the first cat, for a total of 2*3=<<2*3=6>>6 meows per minute.",
+    "source": "openai/gsm8k",
+    "group": "098d95720922"
+  },
+  {
+    "lm_text": "Ali had a collection of seashells. He started with 180 seashells. He then gave away 40 seashells to his friends. He also gave 30 seashells to his brothers. If he sold half of the remaining seashells, how many seashells did he have left? Answer: 55. The answer is 55. When he gave 40 seashells to his friends, Ali had 180-40= <<180-40=140>>140 seashells.",
+    "source": "openai/gsm8k",
+    "group": "0a2f1aa71694"
+  },
+  {
+    "lm_text": "George bought some food for his trip: a bottle of juice, a sandwich, and a bottle of milk. The sandwich was for $4, and the juice was two times more expensive. The bottle of milk cost was 75% of the total cost of the sandwich and juice. How much did George pay for his food? Answer: 21. The answer is 21. The juice was two times more expensive than the sandwich, so it was 4 * 2 = $<<2*4=8>>8.",
+    "source": "openai/gsm8k",
+    "group": "12856b056197"
+  },
+  {
+    "lm_text": "Movie tickets cost $5 each on a Monday, twice as much on a Wednesday, and five times as much as Monday on a Saturday. If Glenn goes to the movie theater on Wednesday and Saturday, how much does he spend? Answer: 35. The answer is 35. He spends 5*2=$<<5*2=10>>10 on Wednesday to pay for a movie ticket.",
+    "source": "openai/gsm8k",
+    "group": "7f4fff5dd1e1"
+  },
+  {
+    "lm_text": "Conner has a dune buggy that he rides in the desert. On flat sand, it can ride at a speed of 60 miles per hour. When traveling on downhill slopes, it can race at 12 miles per hour faster than it can when it is on flat sand. And when riding on an uphill inclined slow, it travels at a speed 18 miles per hour slower than when it is riding on flat sand. If Conner rides his dune buggy one-third of the time on flat sand, one-third of the time on uphill slopes, and one-third of the time on downhill slopes, what is his average speed in miles per hour? Answer: 58. The answer is 58. 12 mph faster than 60mph is 60+12=<<60+12=72>>72 mph.",
+    "source": "openai/gsm8k",
+    "group": "a23b6f82ce73"
+  },
+  {
+    "lm_text": "James decides to replace his car. He sold his $20,000 car for 80% of its value and then was able to haggle to buy a $30,000 sticker price car for 90% of its value. How much was he out of pocket? Answer: 11000. The answer is 11000. He sold his car for 20000*.",
+    "source": "openai/gsm8k",
+    "group": "adaffc696636"
+  },
+  {
+    "lm_text": "Caleb and his dad went fishing at the lake. Caleb caught 2 trouts and his dad caught three times as much as Caleb. How many more trouts did his dad catch compared to Caleb? Answer: 4. The answer is 4. Caleb\u2019s dad caught 2 x 3 = <<2*3=6>>6 trouts.",
+    "source": "openai/gsm8k",
+    "group": "e40267b3cf1d"
+  },
+  {
+    "lm_text": "Melody planted sunflowers from two different seed packets. She found that the sunflowers from Packet A were 20% taller than the sunflowers from Packet B. If the sunflowers from Packet A were 192 inches tall, how tall were the sunflowers from Packet B? Answer: 160. The answer is 160. The height of the sunflowers from Packet A is the same as the height of the sunflowers from Packet B + 20%.",
+    "source": "openai/gsm8k",
+    "group": "144bff09dd92"
+  },
+  {
+    "lm_text": "Susie has $200 in her piggy bank. If she puts 20% more money into her piggy bank, how much money she will have? Answer: 240. The answer is 240. If Susie puts 20% more money into her piggy bank, she'll have 20/100*200 = $<<20/100*200=40>>40 more in her piggy bank.",
+    "source": "openai/gsm8k",
+    "group": "d418d2d4648d"
+  },
+  {
+    "lm_text": "Wickham is throwing a huge Christmas party. He invites 30 people. Everyone attends the party, and half of the guests bring a plus one (one other person). He plans to serve a 3-course meal for the guests. If he uses a new plate for every course, how many plates does he need in total for his guests? Answer: 135. The answer is 135. The number of guests that bring a plus one is 30 / 2 = <<30/2=15>>15 guests The total number of guests at the party, including the plus ones, is 30 +.",
+    "source": "openai/gsm8k",
+    "group": "c811eba219af"
+  },
+  {
+    "lm_text": "Five coaster vans are used to transport students for their field trip. Each van carries 28 students, 60 of which are boys. How many are girls? Answer: 80. The answer is 80. There are a total of 5 vans x 28 students = <<5*28=140>>140 students.",
+    "source": "openai/gsm8k",
+    "group": "e898e0684601"
+  },
+  {
+    "lm_text": "Mark buys a loaf of bread for $4.20 and some cheese for $2.05. He gives the cashier $7.00. If the cashier only has 1 quarter and 1 dime in his till, plus a bunch of nickels, how many nickels does Mark get in his change? Answer: 8. The answer is 8. First subtract the cost of Mark's groceries from the amount he gives the cashier to find how much he gets in change: $7.",
+    "source": "openai/gsm8k",
+    "group": "26e1b6490b62"
+  },
+  {
+    "lm_text": "On a road map, 1/4 inch represents 8 miles of actual road distance. The towns of Pence and Hillcrest are represented by points 3 3/8 inches apart on the map. What is the actual distance, in miles, between the towns? Answer: 108. The answer is 108. If 1/4 inch on the map represents 8 miles on real land, 1 inch represents 4 * 8 = 32 miles.",
+    "source": "openai/gsm8k",
+    "group": "cb747004929d"
+  },
+  {
+    "lm_text": "Every hour past noon shadows from a building stretch an extra 5 feet, starting at zero at noon. How long are the shadows from the building 6 hours past noon in inches? Answer: 360. The answer is 360. If the shadows lengthen by 5 feet per hour, this means that in 6 hours the shadows would have lengthened from zero to 5*6=<<5*6=30>>30 feet.",
+    "source": "openai/gsm8k",
+    "group": "86ac6e78e00e"
+  },
+  {
+    "lm_text": "Arven bought five puppies for a total cost of $800. Three puppies are on sale for $150 each. How much does each of those two other puppies cost if they cost the same? Answer: 175. The answer is 175. Three puppies on sale cost $150 x 3 = $<<150*3=450>>450.",
+    "source": "openai/gsm8k",
+    "group": "ce8798853b87"
+  },
+  {
+    "lm_text": "A family has three adults and children, both girls and boys. They went out for a family trip and prepared 3 dozen boiled eggs for the trip. Every adult got 3 eggs, and the boys each received 1 more egg than each girl since the girls had some snacks. How many boys went on the trip if the number of girls was 7 and each girl received an egg? Answer: 10. The answer is 10. The total number of eggs the family had is 3 * 12 = <<3*12=36>>36 eggs If each adult received 3 eggs, the total number of eggs they got is 3 * 3 =.",
+    "source": "openai/gsm8k",
+    "group": "a5be2c74d3a7"
+  },
+  {
+    "lm_text": "Chelsea has 24 kilos of sugar. She divides them into 4 bags equally. Then one of the bags gets torn and half of the sugar falls to the ground. How many kilos of sugar remain? Answer: 21. The answer is 21. Each bag has 24/4=<<24/4=6>>6 kilos of sugar.",
+    "source": "openai/gsm8k",
+    "group": "926c05cafa17"
+  },
+  {
+    "lm_text": "There were sweets on the table. Jack came and took half of all the candies and 4 more candies. Then Paul came and took the remaining 7 sweets. How many sweets were on the table at first? Answer: 22. The answer is 22. Jack took 4 more candies than the half, and Paul took the rest, which means 7 + 4 = 11 candies were half of all candies.",
+    "source": "openai/gsm8k",
+    "group": "ae4b669dc582"
+  },
+  {
+    "lm_text": "Carl types at a speed of 50 words per minute. If he types continuously for 4 hours per day, how many words can he type in 7 days? Answer: 84000. The answer is 84000. The number of words that Carl can type per hour is 50 * 60 = <<50*60=3000>>3000 words.",
+    "source": "openai/gsm8k",
+    "group": "fbcd83bd9ed7"
+  },
+  {
+    "lm_text": "Roselyn gives Mara three times as many books as she gives Rebecca and remains with 60 books. If Rebecca received 40 books, how many books did Roselyn have before? Answer: 220. The answer is 220. If Roselyn gave Rebecca 40 books, and Mara was given three times as many books, Mara has 3*40 = 120 books.",
+    "source": "openai/gsm8k",
+    "group": "6bdf0523cb6d"
+  },
+  {
+    "lm_text": "Bob was creating a math test for an online platform. He created 13 questions in the first hour. Bob then doubled his rate for the second hour, and doubled his second hour rate for the third hour. How many questions did Bob create in the three hours? Answer: 91. The answer is 91. First hour: <<13=13>>13 Second hour:13(2)=26 Third hour: 26(2)=52 Total:13+26+52=<<13+26+52=91>>91 questions.",
+    "source": "openai/gsm8k",
+    "group": "7ce47662c47e"
+  },
+  {
+    "lm_text": "Laura is planning her wedding. She expects 220 people to attend the wedding, but she has been told that approximately 5% typically don't show. How many people will go to her wedding? Answer: 209. The answer is 209. Laura expects 100 - 5 = <<100-5=95>>95% to show up.",
+    "source": "openai/gsm8k",
+    "group": "443ce9369306"
+  },
+  {
+    "lm_text": "Terez has 44 cows on his farm. 50 percent of the cows are female, and 50 percent of the females are pregnant. How many pregnant female cows does Terez have? Answer: 11. The answer is 11. Female:44(.",
+    "source": "openai/gsm8k",
+    "group": "6b2701504abf"
+  },
+  {
+    "lm_text": "Lucille is painting her room. Two of her walls are 3 meters wide and 2 meters tall. The third wall is 5 meters wide and 2 meters tall. The final wall is 4 meters wide and 2 meters tall. If each can of paint covers 2 square meters, how many cans of paint does Lucille need? Answer: 15. The answer is 15. For the first set of walls, each wall covers 3 meters wide * 2 meters tall = <<3*2=6>>6 square meters.",
+    "source": "openai/gsm8k",
+    "group": "601ef343110b"
+  },
+  {
+    "lm_text": "Jackson\u2019s mom packs him a peanut butter and jelly sandwich for his school lunch on Wednesdays and Fridays. There are 36 weeks of school and Jackson has only missed 1 Wednesday and 2 Fridays. How many peanut butter and jelly sandwiches did he eat for lunch this school year? Answer: 69. The answer is 69. 36 weeks of school x 2 days of the week = <<36*2=72>>72 days of school 1 Wednesday + 2 Fridays = <<1+2=3>>3 days of school missed 72 days of school \u2013.",
+    "source": "openai/gsm8k",
+    "group": "9b2ff09ddc0f"
+  },
+  {
+    "lm_text": "Linda bought two coloring books at $4 each, 4 packs of peanuts at $1.50 each pack, and one stuffed animal. She gave the cashier $25 and got no change. How much does a stuffed animal cost? Answer: 11. The answer is 11. The two coloring books amount to 2 x $4 = $<<2*4=8>>8.",
+    "source": "openai/gsm8k",
+    "group": "3c7f598986ae"
+  },
+  {
+    "lm_text": "There are 40 more buyers in the grocery store today than yesterday. There were half the number of buyers yesterday as there were the day before, and the day before had 50 buyers. Nobody visited the store on more than one day. What's the total number of buyers who've visited the store in the three days? Answer: 140. The answer is 140. If yesterday the number of buyers was half the number of buyers the day before, then yesterday there were 1/2*50 = <<1/2*50=25>>25 buyers.",
+    "source": "openai/gsm8k",
+    "group": "6745e2f533b4"
+  },
+  {
+    "lm_text": "Uki owns a bakery. She sells cupcakes at $1.50 each, cookies at $2 per packet, and biscuits at $1 per packet. In a day, she can bake an average of twenty cupcakes, ten packets of cookies, and twenty packets of biscuits. How much will be her total earnings for five days? Answer: 350. The answer is 350. Uki earns 20 x $1.",
+    "source": "openai/gsm8k",
+    "group": "91afa2d44bd9"
+  },
+  {
+    "lm_text": "In a northwestern town, it rained 4 inches per day during the first 15 days of November. For the remainder of the month, the average daily rainfall was twice the amount observed during the first 15 days. What is the total amount of rainfall for this town in November, in inches? Answer: 180. The answer is 180. Since November has 30 days, the town received 4 inches of rain for the first half of the month for 30/2 = 15 days.",
+    "source": "openai/gsm8k",
+    "group": "e08ca7b20901"
+  },
+  {
+    "lm_text": "Tony decided he wanted to be an astronaut. He went to college for 4 years to get a degree in science. He then went on to get 2 more degrees in other fields for the same period of time. He also got a graduate degree in physics, which took another 2 years. How many years in total did Tony go to school to be an astronaut? Answer: 14. The answer is 14. Tony got 3 degrees which each took 4 years, for 3*4=<<3*4=12>>12 years spent.",
+    "source": "openai/gsm8k",
+    "group": "1493d19179d4"
+  },
+  {
+    "lm_text": "Kimberley, Ela, and Houston all are sent to collect firewood by their grammy. Kimberley collects ten pounds of firewood, and Houston collects 12 pounds of firewood. If the three of them managed to collect a total of 35 pounds of firewood, how many pounds were collected by Ela? Answer: 13. The answer is 13. Kimberley and Houston collected 10+12 = <<10+12=22>>22 pounds of firewood.",
+    "source": "openai/gsm8k",
+    "group": "86e13115e351"
+  },
+  {
+    "lm_text": "Lao is farming chickens. He can sell each chicken for $1.50. A bag of chicken feed weighs 20 pounds and costs $2. Each chicken will need 2 pounds of feed from the time it hatches to the time he sells it. If he makes $65 profit from selling chickens, how many did he sell? Answer: 50. The answer is 50. A bag of feed is enough for 10 chickens because 20 / 2 = <<20/2=10>>10 Each chicken costs $.",
+    "source": "openai/gsm8k",
+    "group": "22a422351f46"
+  },
+  {
+    "lm_text": "Cori is 3 years old today. In 5 years, she will be one-third the age of her aunt. How old is her aunt today? Answer: 19. The answer is 19. In 5 years, Cori will be 3 + 5 = <<3+5=8>>8 years old.",
+    "source": "openai/gsm8k",
+    "group": "27bc80277a84"
+  },
+  {
+    "lm_text": "Jillian, Savannah, and Clayton were collecting shells on the beach. Jillian collected 29, Savannah collected 17, and Clayton collected 8. They decided that they wanted to give the shells to two of their friends who had just arrived. They put their shells together and distributed them evenly to each friend. How many shells did each friend get? Answer: 27. The answer is 27. The kids collected 29 + 17 + 8 = <<29+17+8=54>>54 shells.",
+    "source": "openai/gsm8k",
+    "group": "6b8fbf2a99e2"
+  },
+  {
+    "lm_text": "An amoeba reproduces by fission, splitting itself into two separate amoebae. An amoeba reproduces every two days. How many days will it take one amoeba to divide into 16 amoebae? Answer: 8. The answer is 8. The amoeba will divide into 1 * 2 = <<1*2=2>>2 amoebae after 2 days.",
+    "source": "openai/gsm8k",
+    "group": "df701ad317da"
+  },
+  {
+    "lm_text": "A man is returning home from work and trying to decide which route to take. His first route option includes 3 stoplights. This route will take him 10 minutes if all three lights are green, but each light that is red will add 3 minutes to the trip. The second route does not include any stoplights and takes 14 minutes. If the man chooses the first route, how much longer will his trip be if all 3 stoplights are red? Answer: 5. The answer is 5. If all 3 stoplights are red, the first route will take 10 + 3*3 = <<10+3*3=19>>19 minutes.",
+    "source": "openai/gsm8k",
+    "group": "b935aadad225"
+  },
+  {
+    "lm_text": "It takes 7 years for an apple tree to bear fruit. If Lydia planted a tree when she was 4 years old and is now 9 years old, how old would she be when she gets to eat an apple from her tree for the first time? Answer: 11. The answer is 11. The tree has been planted for 9 - 4 = <<9-4=5>>5 years It will take another 7 - 5 = <<7-5=2>>2 years for it to bear fruit Lydia will be 9 + 2 =.",
+    "source": "openai/gsm8k",
+    "group": "ca5be9cf8ffa"
+  },
+  {
+    "lm_text": "Andy started out the year weighing 156 pounds. He then grew 3 inches and gained 36 pounds. Andy wasn't happy with his weight and decided to exercise. Over the next 3 months, he lost an eighth of his weight every month. How much less does Andy weigh now than at the beginning of the year? Answer: 36. The answer is 36. Andy weighed 156 + 36 = <<156+36=192>>192 pounds after growing taller.",
+    "source": "openai/gsm8k",
+    "group": "784137b06013"
+  },
+  {
+    "lm_text": "Mrs. Smith wanted to buy wears worth $500. She went to a boutique with the $500 but by the time she had picked out everything she liked, she realized that she would need two-fifths more money than she had. If the shop owner gave her a discount of 15%, how much more money will she still need? Answer: 95. The answer is 95. Two fifths of $500 is (2/5)*$500 = $<<(2/5)*500=200>>200 She needed $200 more than $500 which is $200+ $500 = $<<200+500=700>>700 15% of $700 is.",
+    "source": "openai/gsm8k",
+    "group": "809b1310e306"
+  },
+  {
+    "lm_text": "There are 40 Judges in the state of Rhode Island. 10 percent of Judges are under 30 years old. 60 percent of Judges are 30-50 years old. The rest of the Judges are over 50 years old. How many Judges are over 50 years old? Answer: 12. The answer is 12. Under 30: 40(.",
+    "source": "openai/gsm8k",
+    "group": "14d744584a8d"
+  },
+  {
+    "lm_text": "Michael has a lot of matchsticks at home and decides to use them to make miniature models. As he is about to start crafting, he has second thoughts and decides to only use half of his pile of matchsticks. He creates 30 matchsticks houses. If he has now used all of the matchsticks he intended to and each matchstick house uses 10 matchsticks, how many matchsticks did Michael have originally? Answer: 600. The answer is 600. Michael has used a total of 30 matchstick houses * 10 matchsticks per matchstick house = <<30*10=300>>300 matchsticks.",
+    "source": "openai/gsm8k",
+    "group": "ca91abeb4925"
+  },
+  {
+    "lm_text": "Joe played catch with Derek and Tammy. He caught the ball 23 times. Derek made four less than double the catches Joe did. Tammy caught the ball sixteen more than a third of the times Derek did. How many times did Tammy catch the ball? Answer: 30. The answer is 30. Derek caught the ball 2 * 23 - 4 = 46 - 4 = <<2*23-4=42>>42 times.",
+    "source": "openai/gsm8k",
+    "group": "1cd615973153"
+  },
+  {
+    "lm_text": "A fruit and vegetable merchant installed 15 kg of carrots, 13 kg of zucchini and 8 kg of broccoli. He sold only half of them. What mass of vegetables did he sell? Answer: 18. The answer is 18. You first need to know the total weight of the vegetables, so you add each quantity: 15 + 13 + 8 = <<15+13+8=36>>36 kg Then you have to find half of.",
+    "source": "openai/gsm8k",
+    "group": "1dcce175c64a"
+  },
+  {
+    "lm_text": "There were 100 jelly beans in a bag to be given away on Halloween. Out of the 40 children taking part in the Halloween celebration, 80% were allowed to draw jelly beans from the bag. Each child drew two jelly beans out of the bag. How many jelly beans remained in the bag after the children took their share? Answer: 36. The answer is 36. Out of the 40 children taking part in the Halloween celebration, 80% were allowed to draw jelly beans from the bag, a total of.",
+    "source": "openai/gsm8k",
+    "group": "1eab01158b28"
+  },
+  {
+    "lm_text": "A paper company decides to operate their business more sustainably. They decide that for every tree they chop down, they want to plant three more. If the company chops down 200 trees in the first half of the year and 300 more trees in the second half of the year, how many more trees does the company need to plant? Answer: 1500. The answer is 1500. The company has chopped down a total of 200 + 300 = <<200+300=500>>500 trees throughout the year.",
+    "source": "openai/gsm8k",
+    "group": "de28c76b71b6"
+  },
+  {
+    "lm_text": "Every day, Sara bakes 10 cakes and puts them in his refrigerator. He does this for 5 days. Carol then comes over and eats 12 of his cakes. If it takes 2 cans of frosting to frost a single cake, how many cans of frosting does Bob need to frost the remaining cakes? Answer: 76. The answer is 76. After 5 days, Sara has baked 5 days * 10 cakes/day = <<5*10=50>>50 cakes.",
+    "source": "openai/gsm8k",
+    "group": "d239a1d93552"
+  },
+  {
+    "lm_text": "There are 18 green leaves on each of the 3 tea leaf plants. One-third of them turn yellow and fall off on each of the tea leaf plants. How many green leaves are left on the tea leaf plants? Answer: 36. The answer is 36. In total, the 3 tea leaf plants have 18 x 3 = <<18*3=54>>54 green leaves.",
+    "source": "openai/gsm8k",
+    "group": "f597bddac1db"
+  },
+  {
+    "lm_text": "In his company, Kenzo has 80 office chairs with five legs each and 20 round tables with three legs each. If after a month 40% of the chairs are damaged and have to be disposed of, calculate the total number of legs of furniture Kenzo has remaining in his company. Answer: 300. The answer is 300. The number of chairs that are disposed of after they're found to be damaged is 40/100*80 = <<40/100*80=32>>32.",
+    "source": "openai/gsm8k",
+    "group": "5cf6b7c1e3fe"
+  },
+  {
+    "lm_text": "Andy harvests all the tomatoes from 18 plants that have 7 tomatoes each. If he dries half the tomatoes and turns a third of the remainder into marinara sauce, how many tomatoes are left? Answer: 42. The answer is 42. First find the total number of tomatoes harvested: 18 plants * 7 tomatoes/plant = <<18*7=126>>126 tomatoes Then divide that number by 2 to find how.",
+    "source": "openai/gsm8k",
+    "group": "d0c6c8f3deb1"
+  },
+  {
+    "lm_text": "Anthony and his friend Leonel read about the importance of keeping pets at home and decided to start adopting cats and dogs from the local rescue center. Anthony has 12 cats and dogs, 2/3 of which are cats. Leonel has half times as many cats as Anthony and seven more dogs than Anthony. How many animals in total do the two have? Answer: 27. The answer is 27. If Anthony has 12 pets, the number of cats is 2/3 * 12 pets = <<12*2/3=8>>8 cats The number of dogs that Anthony have is 12 pets - 8 cats =.",
+    "source": "openai/gsm8k",
+    "group": "0f364fc57244"
+  },
+  {
+    "lm_text": "Federal guidelines recommend eating at least 2 cups of vegetables per day. From breakfast on Sunday to the end of the day on Thursday, Sarah has eaten 8 cups. How many cups per day does Sarah need to eat of her vegetables in order to meet her daily minimum requirement for the week? Answer: 3. The answer is 3. There are 7 days in a week and 2 cups are recommended per day, bringing the total to 7 days * 2 cups/day =<<7*2=14>>14 cups for the week.",
+    "source": "openai/gsm8k",
+    "group": "14ed467bb846"
+  },
+  {
+    "lm_text": "In a big box, there are marbles in 4 colors. Inside, there are 20 red marbles. There are three times more green marbles than red. Yellow marbles make up 20% of the green marbles. How many marbles are of a different color if the total of all marbles in the box is three times more than the number of green marbles? Answer: 88. The answer is 88. There are 3 * 20 = <<3*20=60>>60 green marbles.",
+    "source": "openai/gsm8k",
+    "group": "13d715483c3c"
+  },
+  {
+    "lm_text": "John ends up damaging his hearing aids. He needs to replace both of them. They cost $2500 each. Insurance covers 80% of the cost. How much does he personally have to pay? Answer: 1000. The answer is 1000. The cost of the hearing aids is $2500 * 2 = $<<2500*2=5000>>5000 So insurance covers $5000 *.",
+    "source": "openai/gsm8k",
+    "group": "57d5cc1ee86f"
+  },
+  {
+    "lm_text": "If seven more rabbits are added to the thirteen in the cage, the number of rabbits in the cage will be 1/3 the number of rabbits Jasper saw in the park today. How many rabbits did Jasper see in the park today? Answer: 60. The answer is 60. If seven more rabbits are added to the thirteen in the cage, the total number becomes 7+13 = <<7+13=20>>20 Triple the number of rabbits in the cage.",
+    "source": "openai/gsm8k",
+    "group": "47077b61dffc"
+  },
+  {
+    "lm_text": "There are 36 seagulls on the roof of the Taco Bell. Kids scare 1/4 of them away by throwing stones, and 1/3 of the remaining birds decide to fly to McDonald's parking lot. How many seagulls are left? Answer: 18. The answer is 18. First find how many birds get scared away by kids: 36 seagulls / 4 = <<36/4=9>>9 seagulls Then subtract that number from the starting total: 36.",
+    "source": "openai/gsm8k",
+    "group": "07bdabd38db0"
+  },
+  {
+    "lm_text": "Gracie was 7 inches shorter than Grayson. Grayson was 2 inches taller than Griffin. Griffin is 61 inches tall. How many inches tall is Gracie? Answer: 56. The answer is 56. Grayson = 61 + 2 = <<61+2=63>>63 inches Gracie = 63 - 7 = <<63-7=56>>56 inches Gracie is 56 inches tall.",
+    "source": "openai/gsm8k",
+    "group": "75df6cde9ad7"
+  },
+  {
+    "lm_text": "Edric's monthly salary is $576. If he works 8 hours a day for 6 days a week, how much is his hourly rate? Answer: 3. The answer is 3. In a week, Edric's salary is $576/4 = $<<576/4=144>>144.",
+    "source": "openai/gsm8k",
+    "group": "62857c3ee857"
+  },
+  {
+    "lm_text": "There are 3 meatballs on each spaghetti plate. If Theresa's 3 sons each eat two-thirds of the meatballs on their respective plates, how many meatballs are still left on their plates altogether? Answer: 3. The answer is 3. Total meatballs on the plates 3 x 3 = <<3*3=9>>9.",
+    "source": "openai/gsm8k",
+    "group": "f2f4eb113e99"
+  },
+  {
+    "lm_text": "Coral is reading a book that is 600 pages long. She reads half of it in the first week, and 30 percent of the remaining pages the second week. How many pages must she read the third week in order to finish the book? Answer: 210. The answer is 210. Week 1:600/2=300 600-300=<<600-300=300>>300 pages remain Week 2:300(.",
+    "source": "openai/gsm8k",
+    "group": "4867c38ea0f8"
+  },
+  {
+    "lm_text": "Marcos has to get across a 5 mile lake in his speedboat in 10 minutes so he can make it to work on time. How fast does he need to go in miles per hour to make it? Answer: 30. The answer is 30. 10 minutes for 5 miles means 10 minutes / 5 miles = <<10/5=2>>2 minutes/mile 1 hour is 60 minutes so 60 minutes/hour / 2 minutes/mile = 30 miles/hour.",
+    "source": "openai/gsm8k",
+    "group": "58cdf0c9571b"
+  },
+  {
+    "lm_text": "Brendan can cut 8 yards of grass per day, he bought a lawnmower and it helped him to cut more yards by Fifty percent per day. How many yards will Brendan be able to cut after a week? Answer: 84. The answer is 84. The additional yard Brendan can cut after buying the lawnmower is 8 x 0.",
+    "source": "openai/gsm8k",
+    "group": "65968dd96532"
+  },
+  {
+    "lm_text": "Lenny bought 20 boxes of pens. Each box contained 5 pens. She gave 40% of the pens to her close friends and one-fourth of what's left to her classmates. How many pens were left for Lenny? Answer: 45. The answer is 45. Lenny has 20 x 5 = <<20*5=100>>100 pens.",
+    "source": "openai/gsm8k",
+    "group": "f3e64f133d83"
+  },
+  {
+    "lm_text": "There were 40 kids on Lake Pleasant. A fourth of the kids went tubing, but only half of the tubers went rafting. How many of the kids who joined the rafting excursion were also on the tubing excursion? Answer: 5. The answer is 5. 40/4 = <<40/4=10>>10 kids went tubing.",
+    "source": "openai/gsm8k",
+    "group": "4e01b2fed785"
+  },
+  {
+    "lm_text": "I went to the music shop and there were CDs of The Life Journey for $100, A Day a Life for $50, and When You Rescind for $85 on display. If I bought 3 of each CD to share with my friends, what's the total amount of money I spent in the shop? Answer: 705. The answer is 705. The total cost of The Life Journey is 3 \u00d7 $100 = $<<3*100=300>>300.",
+    "source": "openai/gsm8k",
+    "group": "343a9a4185a6"
+  },
+  {
+    "lm_text": "Melissa wants to make some dresses to sell at the upcoming festival. She has 56 square meters of fabric to make them. She knows that each dress takes 4 square meters of fabric and 3 hours to make. How many hours does she have to work? Answer: 42. The answer is 42. Each dress takes 4 square meters of fabric to make, so the number of dresses she can make will be 56/4 = <<56/4=14>>14 dresses.",
+    "source": "openai/gsm8k",
+    "group": "ca19be50f386"
+  },
+  {
+    "lm_text": "With one mighty blow, Maria cracked open the pinata, and candies spilled all over the floor. There were 40 red candies, 20 less than three times as many yellow candies as red candies, and half as many blue candies as yellow candies. If Carlos ate all of the yellow candies, how many candies remained? Answer: 90. The answer is 90. Three times the number of red candies is 40*3=<<40*3=120>>120.",
+    "source": "openai/gsm8k",
+    "group": "12311c460ae1"
+  },
+  {
+    "lm_text": "On Monday Samson ate 3 sandwiches at lunch and ate twice as many at dinner. The next morning, he felt sick from eating all those sandwiches, so he only ate one sandwich for breakfast. How many more sandwiches in total did Samson eat on Monday than Tuesday? Answer: 8. The answer is 8. Samson ate 3 sandwiches x 2 = <<3*2=6>>6 sandwiches at dinner on Monday He ate 3 sandwiches + 6 sandwiches = <<3+6=9>>9 sandwiches total on Monday.",
+    "source": "openai/gsm8k",
+    "group": "613ffcbe9ebc"
+  },
+  {
+    "lm_text": "What is the derivative of x squared with respect to x? Answer: 2x. The answer is 2x. By the power rule in calculus, the derivative of x to the power n is n times x to the power n minus 1, so the derivative of x squared is 2x.",
+    "source": "voicemate_curated",
+    "group": "467a652afafc"
+  },
+  {
+    "lm_text": "How do you solve a quadratic equation using the quadratic formula? Answer: x = (-b +/- sqrt(b^2 - 4ac)) / 2a. The answer is x = (-b +/- sqrt(b^2 - 4ac)) / 2a. To solve a x squared plus b x plus c equals zero, substitute coefficients a, b, and c into minus b plus or minus the square root of b squared minus.",
+    "source": "voicemate_curated",
+    "group": "373d44c20a4d"
+  },
+  {
+    "lm_text": "What is the Pythagorean theorem for right triangles? Answer: a^2 + b^2 = c^2. The answer is a^2 + b^2 = c^2. In any right-angled triangle, the square of the hypotenuse c equals the sum of the squares of the two legs a and b.",
+    "source": "voicemate_curated",
+    "group": "6aee60810785"
+  },
+  {
+    "lm_text": "How does TCP ensure reliable packet delivery over IP networks? Answer: Three-way handshake, ACKs, and retransmissions. The answer is Three-way handshake, ACKs, and retransmissions. TCP establishes a connection using a SYN, SYN-ACK, ACK handshake, numbers every byte, and retransmits any packet that is not acknowledged.",
+    "source": "voicemate_curated",
+    "group": "f48c53108a32"
+  },
+  {
+    "lm_text": "What is a RESTful API and how does it use HTTP methods? Answer: Stateless resource operations via GET, POST, PUT, DELETE. The answer is Stateless resource operations via GET, POST, PUT, DELETE. REST organizes data as resources identified by URLs and manipulates them statelessly using standard HTTP verbs like GET to read and POST to create.",
+    "source": "voicemate_curated",
+    "group": "0a9866f510a6"
+  },
+  {
+    "lm_text": "How does Docker isolate microservice containers? Answer: Linux namespaces and cgroups. The answer is Linux namespaces and cgroups. Docker uses kernel namespaces to isolate processes and networks, and control groups (cgroups) to limit CPU and memory usage.",
+    "source": "voicemate_curated",
+    "group": "30b63d24d91a"
+  },
+  {
+    "lm_text": "Describe the step-by-step procedure for Gram staining bacteria. Answer: Crystal violet -> Iodine -> Alcohol -> Safranin. The answer is Crystal violet -> Iodine -> Alcohol -> Safranin. Apply crystal violet stain, fix with iodine, decolorize briefly with alcohol, and counterstain with safranin to distinguish Gram-positive purple from.",
+    "source": "voicemate_curated",
+    "group": "5c90349f36f7"
+  },
+  {
+    "lm_text": "What is the Pomodoro technique for focused study sessions? Answer: 25 minutes focus + 5 minutes break. The answer is 25 minutes focus + 5 minutes break. Study with full focus for twenty-five minutes, then take a five-minute break to prevent mental fatigue.",
+    "source": "voicemate_curated",
+    "group": "394e0f61d800"
+  }
+]

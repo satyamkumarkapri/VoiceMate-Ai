@@ -1,0 +1,45 @@
+{
+  "version": "3.0",
+  "licences": {
+    "allenai/sciq": "CC BY-NC 3.0",
+    "rajpurkar/squad": "CC BY-SA 4.0",
+    "openai/gsm8k": "MIT",
+    "fancyzhx/ag_news": "Academic / Research",
+    "lmms-lab/ai2d": "Research",
+    "HuggingFaceM4/ChartQA": "GPL-3.0",
+    "lmms-lab/DocVQA": "Research",
+    "hf-internal-testing/librispeech_asr_dummy": "CC BY 4.0",
+    "microsoft/ms_marco": "Research / Non-Commercial"
+  },
+  "module1": {
+    "diagram_images_valid": 70,
+    "speech_wavs_valid": 20
+  },
+  "module2": {
+    "classification": {
+      "total": 5882,
+      "train": 4636,
+      "val": 608,
+      "test": 638
+    },
+    "explanation_generation": {
+      "total": 5482,
+      "train": 4368,
+      "val": 589,
+      "test": 525
+    },
+    "text_simplification": {
+      "total": 5482,
+      "train": 4368,
+      "val": 589,
+      "test": 525
+    }
+  },
+  "module3": {
+    "ms_marco_queries": 150
+  },
+  "module4": {
+    "train_instructions": 106,
+    "heldout_instructions": 25
+  }
+}

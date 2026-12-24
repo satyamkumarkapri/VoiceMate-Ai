@@ -36,6 +36,8 @@ def check_hardware_guard() -> dict:
     }
     if disk_free < 1.0:
         raise RuntimeError("Insufficient disk space (< 1 GB free) for safe checkpointing.")
+    if ram_avail < 0.75:
+        raise RuntimeError("Insufficient available RAM (< 0.75 GB) to safely start training.")
     return info
 
 
@@ -61,6 +63,8 @@ def main():
     parser.add_argument("--model", choices=["encoder", "decoder", "encoder_decoder", "offline", "all"], default="all")
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--resume", action="store_true", help="Resume interrupted training from resume checkpoint")
+    parser.add_argument("--dataset-limit", type=int, default=5000, help="Maximum records per dataset")
     args = parser.parse_args()
 
     set_seed(args.seed)

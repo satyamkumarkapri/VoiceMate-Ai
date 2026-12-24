@@ -1,0 +1,61 @@
+{
+  "model": "encoder_only",
+  "train_size": 4636,
+  "val_size": 608,
+  "test_size": 638,
+  "best_val_loss": 0.1583,
+  "test_accuracy": 0.9671,
+  "inference_latency_ms": 0.2162,
+  "peak_memory_mb": 523.05,
+  "training_time_sec": 1.06,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.774,
+      "val_loss": 0.3866,
+      "val_acc": 0.9161
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3519,
+      "val_loss": 0.3015,
+      "val_acc": 0.9359
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2322,
+      "val_loss": 0.2656,
+      "val_acc": 0.9441
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1592,
+      "val_loss": 0.2322,
+      "val_acc": 0.949
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1014,
+      "val_loss": 0.1678,
+      "val_acc": 0.9638
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.07,
+      "val_loss": 0.1583,
+      "val_acc": 0.9671
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0466,
+      "val_loss": 0.1607,
+      "val_acc": 0.9638
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0417,
+      "val_loss": 0.1744,
+      "val_acc": 0.9655
+    }
+  ]
+}

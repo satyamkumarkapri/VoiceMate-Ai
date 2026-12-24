@@ -40,3 +40,30 @@ def test_model_registry_admin_analytics_and_forgot_password():
         fb_res = m2_client.get("/api/v1/module2/feedback", headers=headers)
         assert fb_res.status_code == 200
         assert "items" in fb_res.json()
+
+
+def test_vector_store_interface_and_api_ai_routes():
+    from services.module3_service.vector_store import ChromaVectorStore, SupabasePgVectorStore
+    import pytest
+
+    chroma = ChromaVectorStore()
+    assert chroma.count() >= 0
+
+    supa = SupabasePgVectorStore()
+    with pytest.raises(NotImplementedError):
+        supa.query([0.1, 0.2], 5)
+
+    with open("services/api_gateway/main.py", "r", encoding="utf-8") as f:
+        gw = f.read()
+    for ep in [
+        "/api/ai/classify",
+        "/api/ai/explain",
+        "/api/ai/simplify",
+        "/api/ai/diagram",
+        "/api/ai/transcribe",
+        "/api/ai/summarize",
+        "/api/rag/upload",
+        "/api/rag/query",
+        "/api/ai/offline",
+    ]:
+        assert ep in gw, f"Missing gateway route {ep}"

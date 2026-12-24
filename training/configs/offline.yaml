@@ -1,0 +1,14 @@
+model_id: Qwen/Qwen2.5-0.5B-Instruct
+local_dir: data/models/qwen2.5-0.5b-instruct
+adapter_dir: checkpoints/offline_lora_best
+instruction_data_path: datasets/processed/offline_instructions/train.json
+heldout_path: datasets/processed/offline_instructions/heldout.json
+output_metrics_path: evaluation/offline_eval_report.json
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+epochs: 2
+batch_size: 4
+lr: 0.0002
+max_len: 128
+seed: 42

@@ -176,3 +176,49 @@ async def proxy_module3(path: str, request: Request) -> Response:
 @app.api_route("/api/v1/module4/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
 async def proxy_module4(path: str, request: Request) -> Response:
     return await _proxy_request(request, settings.MODULE4_SERVICE_URL, f"/api/v1/module4/{path}")
+
+
+# Unified /api/ai/* and /api/rag/* endpoints
+@app.post("/api/ai/classify")
+async def ai_classify(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE2_SERVICE_URL, "/api/v1/module2/classify")
+
+
+@app.post("/api/ai/explain")
+async def ai_explain(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE1_SERVICE_URL, "/api/v1/module1/text")
+
+
+@app.post("/api/ai/simplify")
+async def ai_simplify(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE2_SERVICE_URL, "/api/v1/module2/simplify")
+
+
+@app.post("/api/ai/diagram")
+async def ai_diagram(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE1_SERVICE_URL, "/api/v1/module1/image")
+
+
+@app.post("/api/ai/transcribe")
+async def ai_transcribe(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE1_SERVICE_URL, "/api/v1/module1/audio")
+
+
+@app.post("/api/ai/summarize")
+async def ai_summarize(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE1_SERVICE_URL, "/api/v1/module1/video")
+
+
+@app.post("/api/rag/upload")
+async def rag_upload(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE3_SERVICE_URL, "/api/v1/module3/upload")
+
+
+@app.post("/api/rag/query")
+async def rag_query(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE3_SERVICE_URL, "/api/v1/module3/query")
+
+
+@app.post("/api/ai/offline")
+async def ai_offline(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE4_SERVICE_URL, "/api/v1/module4/explain")

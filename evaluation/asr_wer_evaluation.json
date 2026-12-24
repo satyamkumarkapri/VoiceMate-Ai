@@ -1,0 +1,39 @@
+{
+  "model": "openai/whisper-tiny",
+  "samples": 20,
+  "avg_wer": 0.0996,
+  "avg_latency_ms": 3278.3,
+  "peak_memory_mb": 970.91,
+  "details": [
+    {
+      "file": "librispeech_0.wav",
+      "ref": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+      "hyp": "Mr. Quilter is the apostle of the middle classes and we are glad to welcome his gospel.",
+      "wer": 0.0588
+    },
+    {
+      "file": "librispeech_1.wav",
+      "ref": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+      "hyp": "Nor is Mr. Quilter's manner less interesting than his matter.",
+      "wer": 0.1
+    },
+    {
+      "file": "librispeech_2.wav",
+      "ref": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+      "hyp": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similarly drawn from eating and its results occur most readily to the mind.",
+      "wer": 0.0312
+    },
+    {
+      "file": "librispeech_3.wav",
+      "ref": "HE HAS GRAVE DOUBTS WHETHER SIR FREDERICK LEIGHTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA",
+      "hyp": "He has grave doubts whether Sir Frederick Layton's work is really Greek after all and can discover in it but little of Rocky Ithaca.",
+      "wer": 0.0417
+    },
+    {
+      "file": "librispeech_4.wav",
+      "ref": "LINNELL'S PICTURES ARE A SORT OF UP GUARDS AND AT EM PAINTINGS AND MASON'S EXQUISITE IDYLLS ARE AS NATIONAL AS A JINGO POEM MISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A SHAMPOOER IN A TURKISH BATH NEXT MAN",
+      "hyp": "Linel's pictures are a sort of upguards and atom paintings, and Mason's exquisite Idols are as national as a jingo poem. Mr. Berkett Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back before he says, like a shampoo or a turkish bath. Next man,",
+      "wer": 0.1765
+    }
+  ]
+}

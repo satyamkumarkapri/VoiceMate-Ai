@@ -1,0 +1,7 @@
+{
+  "dataset": "rajpurkar/squad_validation",
+  "samples": 30,
+  "exact_match": 0.7667,
+  "f1_score": 0.8789,
+  "avg_latency_ms": 216.13
+}

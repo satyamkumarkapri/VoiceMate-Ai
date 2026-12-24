@@ -1,0 +1,44 @@
+{
+  "splits": {
+    "classification": {
+      "train": 4636,
+      "val": 608,
+      "test": 638,
+      "leakage_train_val": 0,
+      "leakage_train_test": 0,
+      "leakage_val_test": 0,
+      "passed": true
+    },
+    "explanation_generation": {
+      "train": 4368,
+      "val": 589,
+      "test": 525,
+      "leakage_train_val": 0,
+      "leakage_train_test": 0,
+      "leakage_val_test": 0,
+      "passed": true
+    },
+    "text_simplification": {
+      "train": 4368,
+      "val": 589,
+      "test": 525,
+      "leakage_train_val": 0,
+      "leakage_train_test": 0,
+      "leakage_val_test": 0,
+      "passed": true
+    }
+  },
+  "media": {
+    "images": {
+      "total": 70,
+      "missing": 0,
+      "passed": true
+    },
+    "audio": {
+      "total": 20,
+      "missing": 0,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}
