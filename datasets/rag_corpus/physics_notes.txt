@@ -1,0 +1,17 @@
+Newton's first law states that an object maintains constant velocity unless acted on by a net force.
+Newton's second law defines net force as mass times acceleration, F equals m a.
+Newton's third law states that every action force has an equal and opposite reaction force.
+Ohm's law relates voltage V, current I, and resistance R as V equals I times R.
+Kinetic energy is calculated as one-half times mass times velocity squared.
+Potential energy near Earth's surface equals mass times gravity times height.
+Sound waves are longitudinal mechanical waves requiring a material medium.
+Light waves are transverse electromagnetic waves that can propagate through vacuum.
+The first law of thermodynamics states that energy is conserved in an isolated system.
+Entropy measures disorder and increases in spontaneous processes per the second law of thermodynamics.
+Refraction bends light when it crosses a boundary between media of different refractive indices.
+Snell's law relates angles of incidence and refraction to refractive indices.
+Magnetic flux change induces electromotive force according to Faraday's law.
+Escape velocity is the minimum speed needed to break free from a planet's gravitational field.
+Momentum is the product of mass and velocity and is conserved in closed collisions.
+Electric power dissipated in a resistor equals current squared times resistance.
+The Doppler effect shifts observed wave frequency due to relative source-observer motion.

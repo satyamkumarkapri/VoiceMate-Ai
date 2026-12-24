@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "category": "diagram_description",
+    "prompt": "Describe the water cycle diagram from evaporation to precipitation.",
+    "expected_order": [
+      "Evaporation",
+      "Condensation",
+      "Precipitation",
+      "Collection"
+    ],
+    "forbidden_visual_phrases": [
+      "as you can see",
+      "look at the picture",
+      "red arrow on the left"
+    ]
+  },
+  {
+    "id": 2,
+    "category": "diagram_description",
+    "prompt": "Explain the human heart blood flow diagram in logical order.",
+    "expected_order": [
+      "Right atrium",
+      "Right ventricle",
+      "Lungs",
+      "Left atrium",
+      "Left ventricle"
+    ],
+    "forbidden_visual_phrases": [
+      "as you can see",
+      "shown in blue"
+    ]
+  },
+  {
+    "id": 3,
+    "category": "mathematical_clarity",
+    "prompt": "What is the derivative of x squared with respect to x?",
+    "expected_answer_keywords": [
+      "2x",
+      "power rule"
+    ],
+    "forbidden_visual_phrases": [
+      "see the graph"
+    ]
+  },
+  {
+    "id": 4,
+    "category": "spoken_simplification",
+    "prompt": "Mitochondria synthesize adenosine triphosphate via oxidative phosphorylation across the cristae.",
+    "expected_answer_keywords": [
+      "energy",
+      "atp",
+      "mitochondria"
+    ],
+    "forbidden_visual_phrases": [
+      "as shown"
+    ]
+  },
+  {
+    "id": 5,
+    "category": "long_document_reading",
+    "prompt": "Summarize the key steps of the scientific method.",
+    "expected_answer_keywords": [
+      "observe",
+      "hypothesis",
+      "experiment"
+    ],
+    "forbidden_visual_phrases": [
+      "below"
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "architecture": "DecoderLMTransformer",
+  "epochs": 5,
+  "final_train_loss": 4.181496180320273,
+  "final_val_loss": 4.320529635293143,
+  "test_loss": 4.287149423871721,
+  "test_perplexity": 72.75876819976523,
+  "sample_generation": "what is photosynthesis that cause in the earth to describe the body? answer: gas. the answer is chemical reactions. the human beings is",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.936954289261176,
+      "val_loss": 4.90977118900844
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.918050356105883,
+      "val_loss": 4.638278575170608
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.6131434327728895,
+      "val_loss": 4.477296477726528
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.3790757903274224,
+      "val_loss": 4.400734362829299
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.181496180320273,
+      "val_loss": 4.320529635293143
+    }
+  ]
+}

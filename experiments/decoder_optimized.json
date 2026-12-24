@@ -1,0 +1,94 @@
+{
+  "run_name": "optimized",
+  "architecture": "DecoderLMTransformer",
+  "parameters": 1524127,
+  "note": "Lightweight custom educational GPT-style causal LM (1,524,127 params); not equivalent to commercial LLMs.",
+  "training_time_sec": 69.27,
+  "peak_memory_mb": 711.19,
+  "best_val_loss": 4.8622,
+  "test_loss": 4.8832,
+  "test_perplexity": 132.05,
+  "decoding_comparison": [
+    {
+      "strategy": "greedy",
+      "text": "what is photosynthesis the term for the term for the answer: the answer is the answer is the answer is the answer is the answer is",
+      "latency_ms": 53.35,
+      "repetition_rate": 0.6923
+    },
+    {
+      "strategy": "beam",
+      "text": "what is photosynthesis the term for the term for the answer: the answer is the answer is human. the answer is the answer is the",
+      "latency_ms": 121.79,
+      "repetition_rate": 0.64
+    },
+    {
+      "strategy": "temperature",
+      "text": "what is photosynthesis mercury the angle of a units system a change to all of the bladder capillaries that occurs is called? answer: significant.",
+      "latency_ms": 41.29,
+      "repetition_rate": 0.1667
+    },
+    {
+      "strategy": "top_k",
+      "text": "what is photosynthesis of the body that does of a given called? answer: human is human biology. the answer is the amount of an",
+      "latency_ms": 38.76,
+      "repetition_rate": 0.2917
+    },
+    {
+      "strategy": "top_p",
+      "text": "what is photosynthesis the term for the world of the process of an example that? answer: water. the answer is nuclear. the process",
+      "latency_ms": 37.69,
+      "repetition_rate": 0.3043
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.6791,
+      "val_loss": 6.433,
+      "val_perplexity": 622.06,
+      "lr": 0.001062
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.6464,
+      "val_loss": 5.3194,
+      "val_perplexity": 204.26,
+      "lr": 0.001274
+    },
+    {
+      "epoch": 3,
+      "train_loss": 5.0131,
+      "val_loss": 5.0532,
+      "val_perplexity": 156.53,
+      "lr": 0.001029
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.7002,
+      "val_loss": 4.9416,
+      "val_perplexity": 139.99,
+      "lr": 0.000664
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.5042,
+      "val_loss": 4.8907,
+      "val_perplexity": 133.05,
+      "lr": 0.000298
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.4096,
+      "val_loss": 4.8749,
+      "val_perplexity": 130.97,
+      "lr": 0.000133
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.3704,
+      "val_loss": 4.8622,
+      "val_perplexity": 129.31,
+      "lr": 0.000133
+    }
+  ]
+}

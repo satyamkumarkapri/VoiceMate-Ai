@@ -1,0 +1,61 @@
+{
+  "run_name": "optuna_s2s_t2",
+  "architecture": "EncoderDecoderSimplifier",
+  "parameters": 2108208,
+  "training_time_sec": 117.72,
+  "peak_memory_mb": 819.14,
+  "inference_latency_ms_per_sample": 13.2632,
+  "best_val_loss": 4.7996,
+  "test_metrics": {
+    "rouge1_f1": 0.3307,
+    "rougeL_f1": 0.3036,
+    "bleu1": 0.7721,
+    "semantic_similarity": 0.2642,
+    "avg_predicted_words": 11.37,
+    "avg_source_words": 45.68,
+    "compression_ratio": 0.2488
+  },
+  "samples": [
+    {
+      "source": "Mesophiles grow best in moderate temperature, typically between 25\u00b0C and 40\u00b0C (77\u00b0F and 104\u00b0F). Mesophiles are often fou",
+      "reference": "The answer is mesophilic organisms. Mesophiles grow best in moderate temperature, typically between 25\u00b0C and 40\u00b0C (77\u00b0F and 104\u00b0F).",
+      "predicted": "the answer is the. the answer is a is a, and, and, and the first."
+    },
+    {
+      "source": "The stored food in a seed is called endosperm . It nourishes the embryo until it can start making food on its own.",
+      "reference": "The answer is endosperm. The stored food in a seed is called endosperm.",
+      "predicted": "the answer is the. the answer is the answer is a."
+    },
+    {
+      "source": "42.1 Circulatory systems link exchange surfaces with cells throughout the body.",
+      "reference": "The answer is circulatory. 42.",
+      "predicted": "the answer is the. the answer is the answer is a."
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.3581,
+      "val_loss": 5.4187,
+      "lr": 0.001028
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.1572,
+      "val_loss": 4.9257,
+      "lr": 0.00069
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.8169,
+      "val_loss": 4.8256,
+      "lr": 0.000217
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.6888,
+      "val_loss": 4.7996,
+      "lr": 0.000105
+    }
+  ]
+}

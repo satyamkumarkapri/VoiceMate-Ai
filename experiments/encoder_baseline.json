@@ -1,0 +1,264 @@
+{
+  "run_name": "baseline",
+  "architecture": "EncoderClassifierTransformer",
+  "parameters": 223626,
+  "training_time_sec": 2.42,
+  "peak_memory_mb": 505.62,
+  "inference_latency_ms_per_sample": 0.0646,
+  "config": {
+    "vocab_size": 2959,
+    "num_classes": 10,
+    "d_model": 64,
+    "n_layers": 1,
+    "n_heads": 2,
+    "d_ff": 128,
+    "max_len": 64,
+    "dropout": 0.0
+  },
+  "hyperparameters": {
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_steps": 30,
+    "batch_size": 32,
+    "use_class_weights": false
+  },
+  "best_val_loss": 1.1126,
+  "best_val_acc": 0.7037,
+  "test_accuracy": 0.7547,
+  "test_precision_weighted": 0.7423,
+  "test_recall_weighted": 0.7547,
+  "test_f1_weighted": 0.7165,
+  "test_f1_macro": 0.1836,
+  "overfitting_warnings": 0,
+  "confusion_matrix": [
+    [
+      63,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      33,
+      179,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      5,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "per_class_metrics": {
+    "Definition": {
+      "precision": 0.5478260869565217,
+      "recall": 0.9130434782608695,
+      "f1-score": 0.6847826086956522,
+      "support": 69.0
+    },
+    "Explanation": {
+      "precision": 0.8689320388349514,
+      "recall": 0.8443396226415094,
+      "f1-score": 0.8564593301435407,
+      "support": 212.0
+    },
+    "Diagram": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Example": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 8.0
+    },
+    "Summary": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "Comparison": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "Procedure": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "Mathematical question": {
+      "precision": 1.0,
+      "recall": 0.058823529411764705,
+      "f1-score": 0.1111111111111111,
+      "support": 17.0
+    },
+    "Technical question": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 8.0
+    },
+    "General study question": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "accuracy": 0.7546583850931677,
+    "macro avg": {
+      "precision": 0.2416758125791473,
+      "recall": 0.18162066303141436,
+      "f1-score": 0.16523530499503042,
+      "support": 322.0
+    },
+    "weighted avg": {
+      "precision": 0.7422782367484774,
+      "recall": 0.7546583850931677,
+      "f1-score": 0.716485300867452,
+      "support": 322.0
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.0115,
+      "val_loss": 1.3645,
+      "train_acc": 0.2748,
+      "val_acc": 0.4753,
+      "lr": 0.000488
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.6199,
+      "val_loss": 1.1978,
+      "train_acc": 0.5025,
+      "val_acc": 0.6759,
+      "lr": 0.000327
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.4031,
+      "val_loss": 1.1527,
+      "train_acc": 0.5595,
+      "val_acc": 0.7037,
+      "lr": 0.000103
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.3125,
+      "val_loss": 1.1126,
+      "train_acc": 0.5793,
+      "val_acc": 0.7037,
+      "lr": 5e-05
+    }
+  ]
+}

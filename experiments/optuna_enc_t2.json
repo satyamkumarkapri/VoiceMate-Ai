@@ -1,0 +1,280 @@
+{
+  "run_name": "optuna_t2",
+  "architecture": "EncoderClassifierTransformer",
+  "parameters": 645258,
+  "training_time_sec": 12.82,
+  "peak_memory_mb": 593.59,
+  "inference_latency_ms_per_sample": 0.3438,
+  "config": {
+    "vocab_size": 2959,
+    "num_classes": 10,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_ff": 256,
+    "max_len": 48,
+    "dropout": 0.05790048507473111
+  },
+  "hyperparameters": {
+    "lr": 0.000589559621663441,
+    "weight_decay": 0.001810365497780304,
+    "warmup_steps": 20,
+    "batch_size": 16,
+    "use_class_weights": true
+  },
+  "best_val_loss": 0.4437,
+  "best_val_acc": 0.9228,
+  "test_accuracy": 0.9161,
+  "test_precision_weighted": 0.917,
+  "test_recall_weighted": 0.9161,
+  "test_f1_weighted": 0.9157,
+  "test_f1_macro": 0.6119,
+  "overfitting_warnings": 0,
+  "confusion_matrix": [
+    [
+      65,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      202,
+      0,
+      0,
+      0,
+      0,
+      1,
+      4,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      3,
+      2,
+      0,
+      1,
+      0,
+      0,
+      1,
+      10,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "per_class_metrics": {
+    "Definition": {
+      "precision": 0.9027777777777778,
+      "recall": 0.9420289855072463,
+      "f1-score": 0.9219858156028369,
+      "support": 69.0
+    },
+    "Explanation": {
+      "precision": 0.9665071770334929,
+      "recall": 0.9528301886792453,
+      "f1-score": 0.9596199524940617,
+      "support": 212.0
+    },
+    "Diagram": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Example": {
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1-score": 0.9411764705882353,
+      "support": 8.0
+    },
+    "Summary": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "Comparison": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "Procedure": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1-score": 0.3333333333333333,
+      "support": 2.0
+    },
+    "Mathematical question": {
+      "precision": 0.7142857142857143,
+      "recall": 0.5882352941176471,
+      "f1-score": 0.6451612903225806,
+      "support": 17.0
+    },
+    "Technical question": {
+      "precision": 0.6666666666666666,
+      "recall": 0.75,
+      "f1-score": 0.7058823529411765,
+      "support": 8.0
+    },
+    "General study question": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "accuracy": 0.9161490683229814,
+    "macro avg": {
+      "precision": 0.5389126224652541,
+      "recall": 0.5733094468304138,
+      "f1-score": 0.5507159215282225,
+      "support": 322.0
+    },
+    "weighted avg": {
+      "precision": 0.9170139434318904,
+      "recall": 0.9161490683229814,
+      "f1-score": 0.9157370509183932,
+      "support": 322.0
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.8454,
+      "val_loss": 1.6487,
+      "train_acc": 0.4123,
+      "val_acc": 0.4136,
+      "lr": 0.000564
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7302,
+      "val_loss": 0.8469,
+      "train_acc": 0.7632,
+      "val_acc": 0.7901,
+      "lr": 0.000462
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3811,
+      "val_loss": 0.5347,
+      "train_acc": 0.8619,
+      "val_acc": 0.8858,
+      "lr": 0.000313
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2481,
+      "val_loss": 0.4844,
+      "train_acc": 0.919,
+      "val_acc": 0.9074,
+      "lr": 0.000158
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1676,
+      "val_loss": 0.4495,
+      "train_acc": 0.9401,
+      "val_acc": 0.9228,
+      "lr": 5.9e-05
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1445,
+      "val_loss": 0.4437,
+      "train_acc": 0.9528,
+      "val_acc": 0.9198,
+      "lr": 5.9e-05
+    }
+  ]
+}

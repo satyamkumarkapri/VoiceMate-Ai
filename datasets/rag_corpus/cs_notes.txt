@@ -1,0 +1,17 @@
+Binary search locates a target in a sorted array in O(log n) worst-case time.
+A stack follows the Last-In, First-Out (LIFO) ordering principle.
+A queue follows the First-In, First-Out (FIFO) ordering principle.
+Hash tables achieve average O(1) lookup time using hash functions to map keys to buckets.
+TCP is a connection-oriented protocol that guarantees reliable ordered byte-stream delivery.
+UDP is a connectionless transport protocol optimized for low latency without delivery guarantees.
+A process has an isolated virtual address space, whereas threads share heap memory.
+Quicksort has an average time complexity of O(n log n) using divide-and-conquer partitioning.
+Breadth-first search uses a queue to traverse a graph level by level.
+Depth-first search uses a stack or recursion to explore graph branches deeply.
+Backpropagation computes neural network weight gradients using the chain rule.
+Multi-head self-attention allows transformers to attend to multiple representation subspaces.
+REST APIs operate statelessly over HTTP verbs such as GET, POST, PUT, and DELETE.
+Docker containers isolate applications using Linux namespaces and cgroups.
+Third Normal Form eliminates transitive dependencies among non-key database attributes.
+A deadlock occurs when processes wait cyclically for resources held by each other.
+Dynamic programming solves overlapping subproblems by memoizing intermediate results.

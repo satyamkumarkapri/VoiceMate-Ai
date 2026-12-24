@@ -1,0 +1,578 @@
+{
+  "total_cases": 80,
+  "text_passed": 20,
+  "audio_passed": 20,
+  "image_passed": 20,
+  "video_passed": 20,
+  "all_pydantic_valid": true,
+  "results": {
+    "text": [
+      {
+        "id": 1,
+        "question": "What is photosynthesis?",
+        "valid_pydantic": true,
+        "latency_ms": 2258.7,
+        "answer_len": 71
+      },
+      {
+        "id": 2,
+        "question": "Explain Newton's second law of motion.",
+        "valid_pydantic": true,
+        "latency_ms": 652.6,
+        "answer_len": 55
+      },
+      {
+        "id": 3,
+        "question": "How does binary search work?",
+        "valid_pydantic": true,
+        "latency_ms": 761.5,
+        "answer_len": 95
+      },
+      {
+        "id": 4,
+        "question": "What is the Pythagorean theorem?",
+        "valid_pydantic": true,
+        "latency_ms": 905.0,
+        "answer_len": 62
+      },
+      {
+        "id": 5,
+        "question": "Describe the difference between mitosis and meiosis.",
+        "valid_pydantic": true,
+        "latency_ms": 1391.8,
+        "answer_len": 137
+      },
+      {
+        "id": 6,
+        "question": "What is Ohm's law in electricity?",
+        "valid_pydantic": true,
+        "latency_ms": 626.8,
+        "answer_len": 53
+      },
+      {
+        "id": 7,
+        "question": "How do covalent bonds form?",
+        "valid_pydantic": true,
+        "latency_ms": 445.9,
+        "answer_len": 43
+      },
+      {
+        "id": 8,
+        "question": "What is a hash table in computer science?",
+        "valid_pydantic": true,
+        "latency_ms": 718.6,
+        "answer_len": 57
+      },
+      {
+        "id": 9,
+        "question": "Explain the water cycle in simple steps.",
+        "valid_pydantic": true,
+        "latency_ms": 633.9,
+        "answer_len": 67
+      },
+      {
+        "id": 10,
+        "question": "What is the role of mitochondria in a cell?",
+        "valid_pydantic": true,
+        "latency_ms": 461.1,
+        "answer_len": 48
+      },
+      {
+        "id": 11,
+        "question": "How does TCP ensure reliable data delivery?",
+        "valid_pydantic": true,
+        "latency_ms": 1161.0,
+        "answer_len": 105
+      },
+      {
+        "id": 12,
+        "question": "What is the derivative of x squared?",
+        "valid_pydantic": true,
+        "latency_ms": 536.5,
+        "answer_len": 41
+      },
+      {
+        "id": 13,
+        "question": "Explain what an acid is in chemistry.",
+        "valid_pydantic": true,
+        "latency_ms": 565.1,
+        "answer_len": 57
+      },
+      {
+        "id": 14,
+        "question": "What is kinetic energy?",
+        "valid_pydantic": true,
+        "latency_ms": 468.3,
+        "answer_len": 50
+      },
+      {
+        "id": 15,
+        "question": "How do catalysts speed up reactions?",
+        "valid_pydantic": true,
+        "latency_ms": 418.6,
+        "answer_len": 49
+      },
+      {
+        "id": 16,
+        "question": "What is osmosis?",
+        "valid_pydantic": true,
+        "latency_ms": 739.5,
+        "answer_len": 63
+      },
+      {
+        "id": 17,
+        "question": "Explain the difference between a stack and a queue.",
+        "valid_pydantic": true,
+        "latency_ms": 595.9,
+        "answer_len": 56
+      },
+      {
+        "id": 18,
+        "question": "What is Bayes theorem used for?",
+        "valid_pydantic": true,
+        "latency_ms": 859.1,
+        "answer_len": 67
+      },
+      {
+        "id": 19,
+        "question": "Describe how a transformer uses attention.",
+        "valid_pydantic": true,
+        "latency_ms": 588.2,
+        "answer_len": 81
+      },
+      {
+        "id": 20,
+        "question": "What is cellular respiration?",
+        "valid_pydantic": true,
+        "latency_ms": 556.2,
+        "answer_len": 60
+      }
+    ],
+    "audio": [
+      {
+        "id": 1,
+        "file": "librispeech_0.wav",
+        "valid_pydantic": true,
+        "latency_ms": 3864.6,
+        "transcript": "Mr. Quilter is the apostle of the middle classes and we are glad to welcome his "
+      },
+      {
+        "id": 2,
+        "file": "librispeech_1.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1907.8,
+        "transcript": "Nor is Mr. Quilter's manner less interesting than his matter."
+      },
+      {
+        "id": 3,
+        "file": "librispeech_2.wav",
+        "valid_pydantic": true,
+        "latency_ms": 2759.7,
+        "transcript": "He tells us that at this festive season of the year, with Christmas and roast be"
+      },
+      {
+        "id": 4,
+        "file": "librispeech_3.wav",
+        "valid_pydantic": true,
+        "latency_ms": 3262.8,
+        "transcript": "He has grave doubts whether Sir Frederick Layton's work is really Greek after al"
+      },
+      {
+        "id": 5,
+        "file": "librispeech_4.wav",
+        "valid_pydantic": true,
+        "latency_ms": 4798.7,
+        "transcript": "Linel's pictures are a sort of upguards and atom paintings, and Mason's exquisit"
+      },
+      {
+        "id": 6,
+        "file": "librispeech_5.wav",
+        "valid_pydantic": true,
+        "latency_ms": 2178.5,
+        "transcript": "It is obviously unnecessary for us to point out how luminous these criticisms ar"
+      },
+      {
+        "id": 7,
+        "file": "librispeech_6.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1633.8,
+        "transcript": "On the general principles of art and Mr. Quilter writes with equal lucidity."
+      },
+      {
+        "id": 8,
+        "file": "librispeech_7.wav",
+        "valid_pydantic": true,
+        "latency_ms": 2084.4,
+        "transcript": "Painting he tells us is of a different quality to mathematics and finish in art "
+      },
+      {
+        "id": 9,
+        "file": "librispeech_8.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1375.3,
+        "transcript": "As for etchings, they are of two kinds, British and foreign."
+      },
+      {
+        "id": 10,
+        "file": "librispeech_9.wav",
+        "valid_pydantic": true,
+        "latency_ms": 3187.0,
+        "transcript": "He laments most bitterly the divorce that has been made between decorative art a"
+      },
+      {
+        "id": 11,
+        "file": "librispeech_10.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1435.5,
+        "transcript": "Near the fire, any ornaments Fred brought home from India on the mental board."
+      },
+      {
+        "id": 12,
+        "file": "librispeech_11.wav",
+        "valid_pydantic": true,
+        "latency_ms": 3513.6,
+        "transcript": "In fact, he is quite severe on Mr. Ruskin, for not recognizing that a picture sh"
+      },
+      {
+        "id": 13,
+        "file": "librispeech_12.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1836.1,
+        "transcript": "Only, unfortunately, his own work never does get good."
+      },
+      {
+        "id": 14,
+        "file": "librispeech_13.wav",
+        "valid_pydantic": true,
+        "latency_ms": 2161.3,
+        "transcript": "Mr. Quilter has missed his chance, for he has failed even to make himself the to"
+      },
+      {
+        "id": 15,
+        "file": "librispeech_14.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1123.9,
+        "transcript": "by Harry Quilter MA."
+      },
+      {
+        "id": 16,
+        "file": "librispeech_15.wav",
+        "valid_pydantic": true,
+        "latency_ms": 2316.0,
+        "transcript": "Because he was sleeping instead of conquering, the lovely rose princess has beco"
+      },
+      {
+        "id": 17,
+        "file": "librispeech_16.wav",
+        "valid_pydantic": true,
+        "latency_ms": 2668.3,
+        "transcript": "He has gone and gone for good answered polychrome who had managed to squeeze int"
+      },
+      {
+        "id": 18,
+        "file": "librispeech_17.wav",
+        "valid_pydantic": true,
+        "latency_ms": 3338.6,
+        "transcript": "I have remained a prisoner only because I wished to be one. And with this, he st"
+      },
+      {
+        "id": 19,
+        "file": "librispeech_18.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1344.1,
+        "transcript": "The little girl had been asleep, but she heard the raps and opened the door."
+      },
+      {
+        "id": 20,
+        "file": "librispeech_19.wav",
+        "valid_pydantic": true,
+        "latency_ms": 1483.4,
+        "transcript": "The king is flooded disgrace and your friends are asking for you."
+      }
+    ],
+    "video": [
+      {
+        "id": 1,
+        "topic": "Lesson 1: What is photosynthesis",
+        "valid_pydantic": true,
+        "latency_ms": 1907.8,
+        "key_points_count": 1
+      },
+      {
+        "id": 2,
+        "topic": "Lesson 2: Explain Newton's secon",
+        "valid_pydantic": true,
+        "latency_ms": 1898.9,
+        "key_points_count": 1
+      },
+      {
+        "id": 3,
+        "topic": "Lesson 3: How does binary search",
+        "valid_pydantic": true,
+        "latency_ms": 1909.1,
+        "key_points_count": 1
+      },
+      {
+        "id": 4,
+        "topic": "Lesson 4: What is the Pythagorea",
+        "valid_pydantic": true,
+        "latency_ms": 2598.6,
+        "key_points_count": 1
+      },
+      {
+        "id": 5,
+        "topic": "Lesson 5: Describe the differenc",
+        "valid_pydantic": true,
+        "latency_ms": 2254.2,
+        "key_points_count": 1
+      },
+      {
+        "id": 6,
+        "topic": "Lesson 6: What is Ohm's law in e",
+        "valid_pydantic": true,
+        "latency_ms": 8367.5,
+        "key_points_count": 1
+      },
+      {
+        "id": 7,
+        "topic": "Lesson 7: How do covalent bonds ",
+        "valid_pydantic": true,
+        "latency_ms": 3167.8,
+        "key_points_count": 1
+      },
+      {
+        "id": 8,
+        "topic": "Lesson 8: What is a hash table i",
+        "valid_pydantic": true,
+        "latency_ms": 4464.8,
+        "key_points_count": 1
+      },
+      {
+        "id": 9,
+        "topic": "Lesson 9: Explain the water cycl",
+        "valid_pydantic": true,
+        "latency_ms": 2913.0,
+        "key_points_count": 1
+      },
+      {
+        "id": 10,
+        "topic": "Lesson 10: What is the role of mi",
+        "valid_pydantic": true,
+        "latency_ms": 2423.2,
+        "key_points_count": 1
+      },
+      {
+        "id": 11,
+        "topic": "Lesson 11: How does TCP ensure re",
+        "valid_pydantic": true,
+        "latency_ms": 3084.1,
+        "key_points_count": 1
+      },
+      {
+        "id": 12,
+        "topic": "Lesson 12: What is the derivative",
+        "valid_pydantic": true,
+        "latency_ms": 2799.2,
+        "key_points_count": 1
+      },
+      {
+        "id": 13,
+        "topic": "Lesson 13: Explain what an acid i",
+        "valid_pydantic": true,
+        "latency_ms": 2812.3,
+        "key_points_count": 1
+      },
+      {
+        "id": 14,
+        "topic": "Lesson 14: What is kinetic energy",
+        "valid_pydantic": true,
+        "latency_ms": 2611.5,
+        "key_points_count": 1
+      },
+      {
+        "id": 15,
+        "topic": "Lesson 15: How do catalysts speed",
+        "valid_pydantic": true,
+        "latency_ms": 3189.7,
+        "key_points_count": 1
+      },
+      {
+        "id": 16,
+        "topic": "Lesson 16: What is osmosis?",
+        "valid_pydantic": true,
+        "latency_ms": 3189.4,
+        "key_points_count": 1
+      },
+      {
+        "id": 17,
+        "topic": "Lesson 17: Explain the difference",
+        "valid_pydantic": true,
+        "latency_ms": 2840.9,
+        "key_points_count": 1
+      },
+      {
+        "id": 18,
+        "topic": "Lesson 18: What is Bayes theorem ",
+        "valid_pydantic": true,
+        "latency_ms": 3583.0,
+        "key_points_count": 1
+      },
+      {
+        "id": 19,
+        "topic": "Lesson 19: Describe how a transfo",
+        "valid_pydantic": true,
+        "latency_ms": 4035.3,
+        "key_points_count": 1
+      },
+      {
+        "id": 20,
+        "topic": "Lesson 20: What is cellular respi",
+        "valid_pydantic": true,
+        "latency_ms": 4504.3,
+        "key_points_count": 1
+      }
+    ],
+    "image": [
+      {
+        "id": 1,
+        "file": "ai2d_0.png",
+        "valid_pydantic": true,
+        "latency_ms": 4453.6,
+        "labels_count": 2
+      },
+      {
+        "id": 2,
+        "file": "ai2d_1.png",
+        "valid_pydantic": true,
+        "latency_ms": 1183.3,
+        "labels_count": 2
+      },
+      {
+        "id": 3,
+        "file": "ai2d_2.png",
+        "valid_pydantic": true,
+        "latency_ms": 1290.9,
+        "labels_count": 15
+      },
+      {
+        "id": 4,
+        "file": "ai2d_3.png",
+        "valid_pydantic": true,
+        "latency_ms": 1262.2,
+        "labels_count": 15
+      },
+      {
+        "id": 5,
+        "file": "ai2d_4.png",
+        "valid_pydantic": true,
+        "latency_ms": 1353.3,
+        "labels_count": 15
+      },
+      {
+        "id": 6,
+        "file": "ai2d_5.png",
+        "valid_pydantic": true,
+        "latency_ms": 1215.4,
+        "labels_count": 15
+      },
+      {
+        "id": 7,
+        "file": "ai2d_6.png",
+        "valid_pydantic": true,
+        "latency_ms": 1400.0,
+        "labels_count": 15
+      },
+      {
+        "id": 8,
+        "file": "ai2d_7.png",
+        "valid_pydantic": true,
+        "latency_ms": 1397.9,
+        "labels_count": 15
+      },
+      {
+        "id": 9,
+        "file": "ai2d_8.png",
+        "valid_pydantic": true,
+        "latency_ms": 1470.0,
+        "labels_count": 15
+      },
+      {
+        "id": 10,
+        "file": "ai2d_9.png",
+        "valid_pydantic": true,
+        "latency_ms": 1401.8,
+        "labels_count": 15
+      },
+      {
+        "id": 11,
+        "file": "ai2d_10.png",
+        "valid_pydantic": true,
+        "latency_ms": 1177.6,
+        "labels_count": 15
+      },
+      {
+        "id": 12,
+        "file": "ai2d_11.png",
+        "valid_pydantic": true,
+        "latency_ms": 942.9,
+        "labels_count": 0
+      },
+      {
+        "id": 13,
+        "file": "ai2d_12.png",
+        "valid_pydantic": true,
+        "latency_ms": 882.6,
+        "labels_count": 0
+      },
+      {
+        "id": 14,
+        "file": "ai2d_13.png",
+        "valid_pydantic": true,
+        "latency_ms": 950.0,
+        "labels_count": 0
+      },
+      {
+        "id": 15,
+        "file": "ai2d_14.png",
+        "valid_pydantic": true,
+        "latency_ms": 1084.5,
+        "labels_count": 0
+      },
+      {
+        "id": 16,
+        "file": "ai2d_15.png",
+        "valid_pydantic": true,
+        "latency_ms": 918.5,
+        "labels_count": 0
+      },
+      {
+        "id": 17,
+        "file": "ai2d_16.png",
+        "valid_pydantic": true,
+        "latency_ms": 990.9,
+        "labels_count": 0
+      },
+      {
+        "id": 18,
+        "file": "ai2d_17.png",
+        "valid_pydantic": true,
+        "latency_ms": 2739.4,
+        "labels_count": 7
+      },
+      {
+        "id": 19,
+        "file": "ai2d_18.png",
+        "valid_pydantic": true,
+        "latency_ms": 1059.0,
+        "labels_count": 0
+      },
+      {
+        "id": 20,
+        "file": "ai2d_19.png",
+        "valid_pydantic": true,
+        "latency_ms": 2967.6,
+        "labels_count": 0
+      }
+    ]
+  }
+}

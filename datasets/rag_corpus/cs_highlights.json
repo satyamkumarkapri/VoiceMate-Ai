@@ -1,0 +1,9 @@
+{
+  "facts": [
+    "Binary search locates a target in a sorted array in O(log n) worst-case time.",
+    "A stack follows the Last-In, First-Out (LIFO) ordering principle.",
+    "A queue follows the First-In, First-Out (FIFO) ordering principle.",
+    "Hash tables achieve average O(1) lookup time using hash functions to map keys to buckets.",
+    "TCP is a connection-oriented protocol that guarantees reliable ordered byte-stream delivery."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "run_name": "v2_expanded",
+  "architecture": "EncoderDecoderSimplifier",
+  "parameters": 2972784,
+  "training_time_sec": 83.99,
+  "peak_memory_mb": 924.55,
+  "inference_latency_ms_per_sample": 19.8686,
+  "best_val_loss": 3.4967,
+  "test_metrics": {
+    "rouge1_f1": 0.4001,
+    "rougeL_f1": 0.4034,
+    "bleu1": 0.5718,
+    "semantic_similarity": 0.3058,
+    "avg_predicted_words": 13.0,
+    "avg_source_words": 44.78,
+    "compression_ratio": 0.2903
+  },
+  "samples": [
+    {
+      "source": "Geologic maps display rock units and geologic features. A small scale map displays individual rock units while a large s",
+      "reference": "The answer is geologic map. Geologic maps display rock units and geologic features.",
+      "predicted": "the answer is. and an open and other mammals."
+    },
+    {
+      "source": "The metals of group 13 (Al, Ga, In, and Tl) are all reactive. However, passivation occurs as a tough, hard, thin film of",
+      "reference": "The answer is air and water. The metals of group 13 (Al, Ga, In, and Tl) are all reactive.",
+      "predicted": "the answer is. the cell of blood ( see,,, in, and."
+    },
+    {
+      "source": "What if you were to drop a bowling ball and a soccer ball at the same time from the same distance above the ground? The ",
+      "reference": "The answer is gravity. What if you were to drop a bowling ball and a soccer ball at the same time from the same distance above the ground? The bowling ball has greater mass.",
+      "predicted": "the answer is. montana schoolchildren the amount to a a and a the the from the the."
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.5218,
+      "val_loss": 4.4367,
+      "lr": 0.001354
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.7416,
+      "val_loss": 3.8195,
+      "lr": 0.000825
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.9902,
+      "val_loss": 3.5664,
+      "lr": 0.000247
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.7028,
+      "val_loss": 3.4967,
+      "lr": 0.00015
+    }
+  ]
+}

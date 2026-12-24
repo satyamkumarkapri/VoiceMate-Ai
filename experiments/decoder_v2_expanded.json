@@ -1,0 +1,73 @@
+{
+  "run_name": "v2_expanded",
+  "architecture": "DecoderLMTransformer",
+  "parameters": 1939696,
+  "note": "Lightweight custom educational GPT-style causal LM (1,939,696 params); not equivalent to commercial LLMs.",
+  "training_time_sec": 118.15,
+  "peak_memory_mb": 468.08,
+  "best_val_loss": 4.4376,
+  "test_loss": 4.5038,
+  "test_perplexity": 90.36,
+  "decoding_comparison": [
+    {
+      "strategy": "greedy",
+      "text": "what is photosynthesis of the? answer:. the answer is. the answer is the of the of the",
+      "latency_ms": 32.2,
+      "repetition_rate": 0.4706
+    },
+    {
+      "strategy": "beam",
+      "text": "what is photosynthesis is the? answer:. the answer is. the answer is of the. of the",
+      "latency_ms": 65.24,
+      "repetition_rate": 0.375
+    },
+    {
+      "strategy": "temperature",
+      "text": "what is photosynthesis was one of a keystone in a population? answer: destiny ' s child. the answer is oxygen. bind is a",
+      "latency_ms": 29.19,
+      "repetition_rate": 0.1739
+    },
+    {
+      "strategy": "top_k",
+      "text": "what is photosynthesis a a of energy? answer:. the answer is. the answer is in the united",
+      "latency_ms": 25.6,
+      "repetition_rate": 0.2941
+    },
+    {
+      "strategy": "top_p",
+      "text": "what is photosynthesis of the in the term? answer: the answer is. the answer is the name. figure below of the",
+      "latency_ms": 28.52,
+      "repetition_rate": 0.381
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.56,
+      "val_loss": 4.9791,
+      "val_perplexity": 145.34,
+      "lr": 0.001417
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.9978,
+      "val_loss": 4.5731,
+      "val_perplexity": 96.84,
+      "lr": 0.00089
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.5984,
+      "val_loss": 4.467,
+      "val_perplexity": 87.1,
+      "lr": 0.000255
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.4548,
+      "val_loss": 4.4376,
+      "val_perplexity": 84.57,
+      "lr": 0.00015
+    }
+  ]
+}

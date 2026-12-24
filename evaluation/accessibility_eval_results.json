@@ -1,0 +1,52 @@
+{
+  "total_accessibility_cases": 5,
+  "visual_reference_free_rate": 1.0,
+  "intent_alignment_rate": 1.0,
+  "results": [
+    {
+      "id": 1,
+      "category": "diagram_description",
+      "predicted_intent": "Diagram",
+      "intent_confidence": 0.9979,
+      "simplified_output": "the answer is the. the answer is the first. the first.",
+      "forbidden_visual_phrases_found": [],
+      "accessibility_compliant": true
+    },
+    {
+      "id": 2,
+      "category": "diagram_description",
+      "predicted_intent": "Diagram",
+      "intent_confidence": 0.9981,
+      "simplified_output": "the answer is the. the answer is the first. the first.",
+      "forbidden_visual_phrases_found": [],
+      "accessibility_compliant": true
+    },
+    {
+      "id": 3,
+      "category": "mathematical_clarity",
+      "predicted_intent": "Mathematical question",
+      "intent_confidence": 0.9938,
+      "simplified_output": "the answer is the atmosphere. the first is the first of the first of the first.",
+      "forbidden_visual_phrases_found": [],
+      "accessibility_compliant": true
+    },
+    {
+      "id": 4,
+      "category": "spoken_simplification",
+      "predicted_intent": "Explanation",
+      "intent_confidence": 0.6809,
+      "simplified_output": "the answer is human. the process.",
+      "forbidden_visual_phrases_found": [],
+      "accessibility_compliant": true
+    },
+    {
+      "id": 5,
+      "category": "long_document_reading",
+      "predicted_intent": "Procedure",
+      "intent_confidence": 0.9829,
+      "simplified_output": "the answer is the. the answer is the first.",
+      "forbidden_visual_phrases_found": [],
+      "accessibility_compliant": true
+    }
+  ]
+}

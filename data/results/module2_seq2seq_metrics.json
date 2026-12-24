@@ -1,0 +1,51 @@
+{
+  "architecture": "EncoderDecoderSimplifier",
+  "epochs": 5,
+  "final_train_loss": 3.2126419291204336,
+  "final_val_loss": 3.1475183037349157,
+  "test_unigram_f1": 0.46436341816296606,
+  "samples": [
+    {
+      "source": "During asexual reproduction, fungi produce haploid spores by mitosis of a haploid parent cell. A haploid cell has just o",
+      "target": "The answer is mitosis. During asexual reproduction, fungi produce haploid spores by mitosis of a haploid parent cell.",
+      "predicted": "the answer is. many may, you, they by natural by a type of a cell."
+    },
+    {
+      "source": "More recently, people have learned to process biomass to make fuel. This is called biofuel . Biofuel is created from cro",
+      "target": "The answer is bio fuel. More recently, people have learned to process biomass to make fuel.",
+      "predicted": "the answer is. more, but have been have been to be used to make."
+    },
+    {
+      "source": "Many STIs are caused by bacteria. Some of the most common bacterial STIs are chlamydia, gonorrhea, and syphilis. Bacteri",
+      "target": "The answer is bacteria. Many STIs are caused by bacteria.",
+      "predicted": "the answer is many. many are many are caused by bacteria."
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.596412225840043,
+      "val_loss": 4.646184887658982
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.59390256648161,
+      "val_loss": 4.1869874100458055
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.098636957285356,
+      "val_loss": 3.7800481482914514
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.6416856265554625,
+      "val_loss": 3.4483316793895904
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.2126419291204336,
+      "val_loss": 3.1475183037349157
+    }
+  ]
+}

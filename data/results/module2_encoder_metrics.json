@@ -1,0 +1,42 @@
+{
+  "architecture": "EncoderClassifierTransformer",
+  "epochs": 6,
+  "final_train_loss": 0.10710642532654563,
+  "final_val_loss": 0.2511344579855601,
+  "test_accuracy": 0.9466666666666667,
+  "test_precision_weighted": 0.9407410446814322,
+  "test_recall_weighted": 0.9466666666666667,
+  "test_f1_weighted": 0.9408602445877849,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7545699930920893,
+      "val_loss": 0.3729244255451929
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3865977612563542,
+      "val_loss": 0.290522561726116
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.25683809085768095,
+      "val_loss": 0.2550134161824272
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1852947356567091,
+      "val_loss": 0.23865652220589775
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.13066793452720252,
+      "val_loss": 0.24126454356170837
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.10710642532654563,
+      "val_loss": 0.2511344579855601
+    }
+  ]
+}

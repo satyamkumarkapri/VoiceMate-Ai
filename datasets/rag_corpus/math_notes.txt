@@ -1,0 +1,17 @@
+The derivative of x squared with respect to x is 2x by the power rule.
+The integral of cosine of x is sine of x plus an arbitrary constant C.
+The Pythagorean theorem states that a squared plus b squared equals c squared for a right triangle.
+Bayes theorem computes posterior probability as likelihood times prior divided by evidence.
+A matrix determinant indicates whether a square matrix is invertible and measures volume scaling.
+The quadratic formula solves ax squared plus bx plus c equals zero using minus b plus or minus square root of b squared minus 4ac over 2a.
+Standard deviation is the square root of the average squared deviation from the mean.
+Euler's identity relates e to the i pi plus one equals zero.
+A prime number is a natural number greater than one with only one and itself as divisors.
+Logarithms are the inverse operations of exponentiation.
+The dot product of two orthogonal vectors is zero.
+L'Hopital's rule evaluates indeterminate limits using derivatives of numerator and denominator.
+A continuous function has no jumps, holes, or vertical asymptotes on its domain.
+The binomial theorem expands powers of a sum of two terms using binomial coefficients.
+Eigenvalues are scalar factors by which eigenvectors are scaled during a linear transformation.
+The area of a circle equals pi times radius squared.
+A geometric series converges when the absolute value of the common ratio is less than one.

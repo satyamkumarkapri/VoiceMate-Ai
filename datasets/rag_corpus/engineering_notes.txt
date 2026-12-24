@@ -1,0 +1,16 @@
+PID controllers combine proportional, integral, and derivative feedback terms.
+Pulse width modulation controls average power delivered to a load by varying duty cycle.
+A Wheatstone bridge measures unknown electrical resistance with high precision.
+Stress is internal force per unit cross-sectional area, while strain is relative deformation.
+Young's modulus is the ratio of tensile stress to tensile strain in the elastic region.
+Nyquist sampling theorem requires sampling at more than twice the highest signal frequency.
+A low-pass filter attenuates frequencies above its cutoff frequency.
+Finite element analysis discretizes complex structures into meshes to solve stress equations.
+Bernoulli's principle relates fluid speed increase to pressure decrease along a streamline.
+Reynolds number predicts whether fluid flow is laminar or turbulent.
+Operational amplifiers provide high differential voltage gain for analog signal conditioning.
+A buck converter steps down DC voltage efficiently using an inductor and switch.
+Factor of safety is the ratio of material ultimate strength to maximum expected load.
+Three-phase AC power delivers constant instantaneous power for industrial motors.
+Kalman filters estimate system state recursively from noisy sensor measurements.
+Thermal conductivity measures a material's ability to conduct heat.

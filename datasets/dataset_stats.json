@@ -1,0 +1,60 @@
+{
+  "sources": [
+    "allenai/sciq (CC BY-NC 3.0)",
+    "voicemate_curated (MIT)"
+  ],
+  "raw_total": 3250,
+  "after_deduplication": 3238,
+  "split_ratio": "80% train / 10% validation / 10% test (GroupShuffleSplit)",
+  "train_records_balanced": 1419,
+  "val_records": 324,
+  "test_records": 322,
+  "leakage_check_passed": true,
+  "classes": [
+    "Definition",
+    "Explanation",
+    "Diagram",
+    "Example",
+    "Summary",
+    "Comparison",
+    "Procedure",
+    "Mathematical question",
+    "Technical question",
+    "General study question"
+  ],
+  "train_class_distribution": {
+    "Technical question": 115,
+    "Definition": 450,
+    "General study question": 45,
+    "Explanation": 450,
+    "Mathematical question": 110,
+    "Example": 69,
+    "Comparison": 45,
+    "Diagram": 45,
+    "Procedure": 45,
+    "Summary": 45
+  },
+  "val_class_distribution": {
+    "Diagram": 4,
+    "Explanation": 198,
+    "Example": 9,
+    "Definition": 74,
+    "Technical question": 21,
+    "Mathematical question": 11,
+    "Comparison": 3,
+    "Procedure": 1,
+    "General study question": 1,
+    "Summary": 2
+  },
+  "test_class_distribution": {
+    "Example": 8,
+    "Definition": 69,
+    "Explanation": 212,
+    "Mathematical question": 17,
+    "Technical question": 8,
+    "Comparison": 2,
+    "General study question": 3,
+    "Summary": 1,
+    "Procedure": 2
+  }
+}

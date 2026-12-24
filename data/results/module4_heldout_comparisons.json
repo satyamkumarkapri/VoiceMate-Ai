@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "original_text": "During asexual reproduction, fungi produce haploid spores by mitosis of a haploid parent cell. A haploid cell has just one of each pair of chromosomes. The haploid spores are genetically identical to the parent cell. Spores may be spread by moving water, wind, or other organisms. Wherever the spores land, they will develop into new hyphae only when conditions are suitable for growth.",
+    "reference_simple": "The answer is mitosis. During asexual reproduction, fungi produce haploid spores by mitosis of a haploid parent cell.",
+    "base_output": "1) Fungi reproduce sexually and sexually reproduces with eggs and sperm. 2) Sexual reproduction produces offspring that have",
+    "finetuned_output": "During asexual reproduction, fungi produce haploid spores by mitosis of a haploid parent cell. A haploid"
+  },
+  {
+    "id": 2,
+    "original_text": "More recently, people have learned to process biomass to make fuel. This is called biofuel . Biofuel is created from crops, such as corn or algae. Biofuel is unique among renewable energy sources. This is because it is liquid. Unlike solar energy, for example, biofuels can be used in a car ( Figure below ). Biofuels burn more cleanly than fossil fuels. They create less pollution and less carbon di",
+    "reference_simple": "The answer is bio fuel. More recently, people have learned to process biomass to make fuel.",
+    "base_output": "1) People are learning how to use plants to make something that makes fuel. This is called biofuel. 2",
+    "finetuned_output": "More recently, people have learned to process biomass to make fuel. This is called biofuel. Biofuel is created from"
+  },
+  {
+    "id": 3,
+    "original_text": "Many STIs are caused by bacteria. Some of the most common bacterial STIs are chlamydia, gonorrhea, and syphilis. Bacterial STIs can be cured with antibiotics.",
+    "reference_simple": "The answer is bacteria. Many STIs are caused by bacteria.",
+    "base_output": "1. Many STIs are caused by bacteria. 2. Some of the most common bacterial STIs are chlam",
+    "finetuned_output": "Many STIs are caused by bacteria. Some of the most common bacterial STIs are chlamydia, gonorr"
+  },
+  {
+    "id": 4,
+    "original_text": "A liquid is a state of matter in which particles can slip past one another and take the shape of their container. However, the particles cannot pull apart and spread out to take the volume of their container.",
+    "reference_simple": "The answer is liquid. A liquid is a state of matter in which particles can slip past one another and take the shape of their container.",
+    "base_output": "1) A liquid has particles that are moving around each other. 2) The particles do not want to separate from",
+    "finetuned_output": "A liquid is a state of matter in which particles can slip past one another and take the shape of their container. However"
+  },
+  {
+    "id": 5,
+    "original_text": "Plants don't have an immune system, but they do respond to disease. Typically, their first line of defense is the death of cells surrounding infected tissue. This prevents the infection from spreading.",
+    "reference_simple": "The answer is immune system. Plants don't have an immune system, but they do respond to disease.",
+    "base_output": "1. Plants don\u2019t have an immune system like animals do. 2. They can only fight off infections by dying",
+    "finetuned_output": "Plants don't have an immune system, but they do respond to disease. Typically, their first line of defense is the"
+  },
+  {
+    "id": 6,
+    "original_text": "If heated water is released into a body of water, it may cause thermal pollution. Thermal pollution is a reduction in the quality of water because of an increase in water temperature. A common cause of thermal pollution is the use of water as a coolant by power plants and factories. This water is heated and then returned to the natural environment at a higher temperature.",
+    "reference_simple": "The answer is thermal pollution. If heated water is released into a body of water, it may cause thermal pollution.",
+    "base_output": "1) Water from a hot place (like a pool or lake) can get warmer than normal water. 2)",
+    "finetuned_output": "If heated water is released into a body of water, it may cause thermal pollution. Thermal pollution is a reduction in the"
+  },
+  {
+    "id": 7,
+    "original_text": "Clouds form when air in the atmosphere reaches the dew point. Clouds may form anywhere in the troposphere. Clouds that form on the ground are called fog .",
+    "reference_simple": "The answer is fog. Clouds form when air in the atmosphere reaches the dew point.",
+    "base_output": "1) Air in the atmosphere gets warm and turns into water vapor, which is what we call \"dew\".",
+    "finetuned_output": "1. The answer is clouds.\n2. Clouds form when air in the atmosphere reaches the dew point. 3"
+  },
+  {
+    "id": 8,
+    "original_text": "Hydraulic fracturing, known as fracking, is a relatively new method for extracting natural gas. Fracking may be linked to groundwater contamination and small earthquakes in non-seismic regions.",
+    "reference_simple": "The answer is fracking. Hydraulic fracturing, known as fracking, is a relatively new method for extracting natural gas.",
+    "base_output": "1) Fracking involves injecting water into the ground to create pressure that can break up shale rock and release natural gas.",
+    "finetuned_output": "Fracking is a process that uses water, sand, and chemicals to extract natural gas from the ground. It has been"
+  },
+  {
+    "id": 9,
+    "original_text": "The scientists used geologic dating techniques on seafloor rocks. They found that the youngest rocks on the seafloor were at the mid-ocean ridges. The rocks get older with distance from the ridge crest. The scientists were surprised to find that the oldest seafloor is less than 180 million years old. This may seem old, but the oldest continental crust is around 4 billion years old.",
+    "reference_simple": "The answer is mid-ocean ridges. The scientists used geologic dating techniques on seafloor rocks.",
+    "base_output": "Scientists looked at rocks on the ocean floor. They found out that the oldest rocks are very young and they're not far",
+    "finetuned_output": "Scientists studied rocks from the ocean floor. They found out that the oldest rocks are near the sea floor. These rocks got"
+  },
+  {
+    "id": 10,
+    "original_text": "If balance, or equilibrium, is to be maintained, there must be no outside influences on the stones. Equilibrium can also be maintained within a population's genes; that means, no evolution can occur. But outside influences usually prevent equilibrium from staying established.",
+    "reference_simple": "The answer is it stops occurring. If balance, or equilibrium, is to be maintained, there must be no outside influences on the stones.",
+    "base_output": "1) Balance is when all the pieces are in place and not moving around. 2) If you have an apple",
+    "finetuned_output": "1. Balance, or equilibrium, is to be maintained, so there must be no outside influences on the stones.\n2"
+  },
+  {
+    "id": 11,
+    "original_text": "Climate is the average weather in an area over a long period of time. Weather refers to the conditions of the atmosphere from day to day. Climate is generally described in terms of temperature and moisture.",
+    "reference_simple": "The answer is weather. Climate is the average weather in an area over a long period of time.",
+    "base_output": "1. The climate is how it feels outside, like hot or cold. 2. It's about the weather that",
+    "finetuned_output": "1. The climate is the average weather in an area over a long period of time. 2. Weather refers to"
+  },
+  {
+    "id": 12,
+    "original_text": "Evolution is a change in the characteristics of living things over time. Evolution occurs by a process called natural selection. In natural selection, some living things produce more offspring than others, so they pass more genes to the next generation than others do. Over many generations, this can lead to major changes in the characteristics of living things. Evolution explains how living things",
+    "reference_simple": "The answer is evolution. Evolution is a change in the characteristics of living things over time.",
+    "base_output": "1. Evolution means that something changes over time.\n2. Natural selection is when people choose what traits are passed on to",
+    "finetuned_output": "1. Natural Selection 2. Changes in Characteristics of Living Things 3. Over Many Generations 4. Major"
+  },
+  {
+    "id": 13,
+    "original_text": "Roundworms make up the phylum Nematoda. They have a pseudocoelom and hydrostatic skeleton. Their body is covered with tough cuticle. Free-living roundworms are found mainly in freshwater habitats. Parasitic roundworms have a variety of hosts, including humans.",
+    "reference_simple": "The answer is roundworms. Roundworms make up the phylum Nematoda.",
+    "base_output": "1) Roundworms are tiny worms that live in soil or water. 2) They have a hard outer layer",
+    "finetuned_output": "Roundworms make up the phylum Nematoda. They have a pseudocoelom and hydrostatic skeleton."
+  },
+  {
+    "id": 14,
+    "original_text": "Visible light is only a small part of the electromagnetic spectrum. There are parts of the electromagnetic spectrum that humans cannot see. This radiation exists all around you. You just can\u2019t see it! Every star, including our Sun, emits radiation of many wavelengths. Astronomers can learn a lot from studying the details of the spectrum of radiation from a star.",
+    "reference_simple": "The answer is radiation. Visible light is only a small part of the electromagnetic spectrum.",
+    "base_output": "1) Visible light is visible to the human eye and is made up of different colors. 2) The rest of",
+    "finetuned_output": "1. Visible light is only a small part of the electromagnetic spectrum. 2. There are parts of the electromagnetic spectrum"
+  },
+  {
+    "id": 15,
+    "original_text": "The concentration of an acid or base can be determined by titration.",
+    "reference_simple": "The answer is concentration. The concentration of an acid or base can be determined by titration.",
+    "base_output": "1. Take a small amount of the solution you want to test, and place it in a graduated cylinder. 2",
+    "finetuned_output": "1. The concentration of an acid or base can be determined by titration. 2. Titration is the process"
+  },
+  {
+    "id": 16,
+    "original_text": "Herbivores are animals that eat producers to get energy. For example, rabbits and deer are herbivores that eat plants. The caterpillar pictured below ( Figure below ) is a herbivore. Animals that eat phytoplankton in aquatic environments are also herbivores.",
+    "reference_simple": "The answer is herbivores. Herbivores are animals that eat producers to get energy.",
+    "base_output": "1) Herbivores eat producers\n2) Plants are producers\n3) Caterpillars are herbivores",
+    "finetuned_output": "Herbivores are animals that eat producers to get energy. For example, rabbits and deer are herbivores that eat"
+  },
+  {
+    "id": 17,
+    "original_text": "In order to live on land and in water, frogs have three eyelid membranes: one is see-through to protect the eyes underwater, and the two other ones let them see on land. Frogs also have a tympanum , which acts like a simple ear. They are found on each side of the head. In some species, the tympanum is covered by skin.",
+    "reference_simple": "The answer is three. In order to live on land and in water, frogs have three eyelid membranes: one is see-through to protect the eyes underwater, and the two.",
+    "base_output": "1) Frogs can't see through their eyes underwater, so they need to use their eyes on land. 2",
+    "finetuned_output": "Frogs have three eyelid membranes: one is see-through to protect the eyes underwater, and the two other ones let"
+  },
+  {
+    "id": 18,
+    "original_text": "At some point, the variation probably came from a mutation. A mutation is a random change in an organism's genes. Mutations are natural. Some are harmful, but many are neutral. If the trait from the mutation is beneficial, that organism may have a better chance to survive. An organism that survives is likely to have offspring. If it does, it may pass the mutation on to its offspring. The offspring",
+    "reference_simple": "The answer is genes. At some point, the variation probably came from a mutation.",
+    "base_output": "1. Mutations can happen at any time.\n2. Mutations are like little changes in our DNA.\n3.",
+    "finetuned_output": "At some point, the variation probably came from a mutation. A mutation is a random change in an organism's genes."
+  },
+  {
+    "id": 19,
+    "original_text": "Tim Wilson. Regularly done aerobic activities can help build up endurance and make the heart stronger . CC BY 2.0.",
+    "reference_simple": "The answer is heart. Tim Wilson.",
+    "base_output": "1) Aerobic exercises are good for building up your body's strength and endurance. 2) They also help keep",
+    "finetuned_output": "1. Tim Wilson is talking about regular aerobic exercise, which helps build endurance and makes the heart stronger. 2."
+  },
+  {
+    "id": 20,
+    "original_text": "Under the direction of osteocytes, osteoblasts continuously build up bone, while osteoclasts continuously break down bone to maintain mineral homeostasis. Bone tissues include compact bone, spongy bone, bone marrow, and periosteum.",
+    "reference_simple": "The answer is homeostatis. Under the direction of osteocytes, osteoblasts continuously build up bone, while osteoclasts continuously break down bone to maintain.",
+    "base_output": "1) Osteocytes are like little helper cells that help build bones. They make new bone tissue. 2)",
+    "finetuned_output": "1. Osteocytes are cells that help build up bones.\n2. Osteoblasts constantly build up bones"
+  }
+]

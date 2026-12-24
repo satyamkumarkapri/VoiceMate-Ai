@@ -1,0 +1,73 @@
+{
+  "run_name": "optuna_dec_t2",
+  "architecture": "DecoderLMTransformer",
+  "parameters": 995679,
+  "note": "Lightweight custom educational GPT-style causal LM (995,679 params); not equivalent to commercial LLMs.",
+  "training_time_sec": 31.01,
+  "peak_memory_mb": 687.64,
+  "best_val_loss": 5.1378,
+  "test_loss": 5.1298,
+  "test_perplexity": 168.98,
+  "decoding_comparison": [
+    {
+      "strategy": "greedy",
+      "text": "what is photosynthesis the answer is the answer is the answer is the answer is the answer is the answer is the answer is the answer is",
+      "latency_ms": 23.96,
+      "repetition_rate": 0.8148
+    },
+    {
+      "strategy": "beam",
+      "text": "what is photosynthesis of the answer is the? answer:. the answer is. the answer is the answer is the answer is the answer",
+      "latency_ms": 63.96,
+      "repetition_rate": 0.6087
+    },
+    {
+      "strategy": "temperature",
+      "text": "what is photosynthesis to of the fracking genome the what? answer is. the answer is potential. the answer is the first to in mutagens",
+      "latency_ms": 21.23,
+      "repetition_rate": 0.375
+    },
+    {
+      "strategy": "top_k",
+      "text": "what is photosynthesis of the an of the name of the answer is the first to? answer: the answer: the answer is the answer",
+      "latency_ms": 22.12,
+      "repetition_rate": 0.5417
+    },
+    {
+      "strategy": "top_p",
+      "text": "what is photosynthesis a that is the cell? answer:. the answer is. the answer is the answer is of the answer is the",
+      "latency_ms": 20.69,
+      "repetition_rate": 0.5217
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.7823,
+      "val_loss": 6.4809,
+      "val_perplexity": 652.56,
+      "lr": 0.001688
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.697,
+      "val_loss": 5.3772,
+      "val_perplexity": 216.41,
+      "lr": 0.001738
+    },
+    {
+      "epoch": 3,
+      "train_loss": 5.0752,
+      "val_loss": 5.1784,
+      "val_perplexity": 177.4,
+      "lr": 0.000511
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.8955,
+      "val_loss": 5.1378,
+      "val_perplexity": 170.34,
+      "lr": 0.000211
+    }
+  ]
+}

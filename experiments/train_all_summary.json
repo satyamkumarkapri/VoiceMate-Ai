@@ -1,0 +1,17 @@
+{
+  "hardware": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "cpu_cores": 8,
+    "ram_total_gb": 16.0,
+    "ram_available_gb": 4.07,
+    "disk_free_gb": 95.75,
+    "mps_available": false
+  },
+  "models": {
+    "encoder_decoder": {
+      "rouge1_f1": 0.4001,
+      "semantic_similarity": 0.3058,
+      "promoted": true
+    }
+  }
+}

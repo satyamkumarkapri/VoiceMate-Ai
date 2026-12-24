@@ -1,0 +1,38 @@
+{
+  "version": "2.0",
+  "datasets": {
+    "classification": {
+      "total": 4985,
+      "train": 3996,
+      "val": 508,
+      "test": 481,
+      "sources": [
+        "allenai/sciq",
+        "rajpurkar/squad",
+        "openai/gsm8k",
+        "voicemate_curated"
+      ]
+    },
+    "question_answering": {
+      "total": 4985
+    },
+    "explanation_generation": {
+      "total": 4985,
+      "train": 3996,
+      "val": 508,
+      "test": 481
+    },
+    "text_simplification": {
+      "total": 4985,
+      "train": 3996,
+      "val": 508,
+      "test": 481
+    },
+    "diagram_understanding": {
+      "total": 30
+    },
+    "speech": {
+      "total": 20
+    }
+  }
+}

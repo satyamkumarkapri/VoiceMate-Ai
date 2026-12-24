@@ -1,0 +1,28 @@
+{
+  "dataset_name": "allenai/sciq",
+  "source": "https://huggingface.co/datasets/allenai/sciq",
+  "licence": "CC BY-NC 3.0",
+  "total_records": 3500,
+  "train_records": 2450,
+  "val_records": 525,
+  "test_records": 525,
+  "split_ratio": "70% train / 15% validation / 15% test",
+  "classes": [
+    "Definition",
+    "Explanation",
+    "Diagram",
+    "Example",
+    "Summary",
+    "Comparison",
+    "Procedure"
+  ],
+  "class_distribution": {
+    "Definition": 785,
+    "Explanation": 2397,
+    "Diagram": 19,
+    "Example": 86,
+    "Summary": 1,
+    "Comparison": 31,
+    "Procedure": 181
+  }
+}

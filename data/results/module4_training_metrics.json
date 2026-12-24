@@ -1,0 +1,18 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "licence": "Apache-2.0",
+  "method": "LoRA (r=8, alpha=16, q_proj/v_proj)",
+  "train_examples": 40,
+  "heldout_examples": 20,
+  "epochs": 2,
+  "training_curve": [
+    {
+      "epoch": 1,
+      "train_loss": 2.6564
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.2446
+    }
+  ]
+}

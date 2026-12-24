@@ -1,0 +1,73 @@
+{
+  "run_name": "optuna_dec_t0",
+  "architecture": "DecoderLMTransformer",
+  "parameters": 1524127,
+  "note": "Lightweight custom educational GPT-style causal LM (1,524,127 params); not equivalent to commercial LLMs.",
+  "training_time_sec": 49.35,
+  "peak_memory_mb": 924.92,
+  "best_val_loss": 5.0821,
+  "test_loss": 5.0891,
+  "test_perplexity": 162.25,
+  "decoding_comparison": [
+    {
+      "strategy": "greedy",
+      "text": "what is photosynthesis the answer: the answer: the answer:. the answer is the answer is the answer is the answer is.",
+      "latency_ms": 73.82,
+      "repetition_rate": 0.619
+    },
+    {
+      "strategy": "beam",
+      "text": "what is photosynthesis the answer: the answer is the answer:. the answer is the answer is the answer is the answer is the answer",
+      "latency_ms": 138.43,
+      "repetition_rate": 0.7083
+    },
+    {
+      "strategy": "temperature",
+      "text": "what is photosynthesis? answer: nerve other. the answer is pushed. the answer is pathogens. the answer is state anything the certain -",
+      "latency_ms": 38.42,
+      "repetition_rate": 0.3636
+    },
+    {
+      "strategy": "top_k",
+      "text": "what is photosynthesis is the for the answer: answer: the answer is an. the first the answer is -.",
+      "latency_ms": 30.22,
+      "repetition_rate": 0.4737
+    },
+    {
+      "strategy": "top_p",
+      "text": "what is photosynthesis of the process, for the answer: electricity of the answer is. the answer is the answer is the answer is the",
+      "latency_ms": 31.36,
+      "repetition_rate": 0.5417
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.6791,
+      "val_loss": 6.433,
+      "val_perplexity": 622.06,
+      "lr": 0.001062
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.6474,
+      "val_loss": 5.3283,
+      "val_perplexity": 206.09,
+      "lr": 0.001093
+    },
+    {
+      "epoch": 3,
+      "train_loss": 5.0507,
+      "val_loss": 5.1207,
+      "val_perplexity": 167.45,
+      "lr": 0.000322
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.8805,
+      "val_loss": 5.0821,
+      "val_perplexity": 161.11,
+      "lr": 0.000133
+    }
+  ]
+}

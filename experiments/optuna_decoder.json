@@ -1,0 +1,44 @@
+{
+  "model": "decoder_only",
+  "n_trials": 3,
+  "search_time_sec": 200.7,
+  "best_params": {
+    "lr": 0.0013273835775710857,
+    "d_model": 128,
+    "n_layers": 3,
+    "dropout": 0.10501623470400295
+  },
+  "best_val_loss": 4.8622,
+  "trials": [
+    {
+      "trial": 0,
+      "params": {
+        "lr": 0.0013273835775710857,
+        "d_model": 128,
+        "n_layers": 3,
+        "dropout": 0.10501623470400295
+      },
+      "best_val_loss": 5.0821
+    },
+    {
+      "trial": 1,
+      "params": {
+        "lr": 0.00110950671085169,
+        "d_model": 96,
+        "n_layers": 3,
+        "dropout": 0.07159212089727193
+      },
+      "best_val_loss": 5.2701
+    },
+    {
+      "trial": 2,
+      "params": {
+        "lr": 0.0021097807552791785,
+        "d_model": 96,
+        "n_layers": 2,
+        "dropout": 0.1056078004691869
+      },
+      "best_val_loss": 5.1378
+    }
+  ]
+}

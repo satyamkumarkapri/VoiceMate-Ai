@@ -1,0 +1,10 @@
+{
+  "total_questions": 100,
+  "subjects_covered": 6,
+  "retrieval_hit_rate": 0.99,
+  "recall_at_5": 0.99,
+  "mrr": 0.965,
+  "answer_faithfulness": 0.8948,
+  "citation_correctness": 0.94,
+  "avg_retrieval_latency_ms": 520.05
+}

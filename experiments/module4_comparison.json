@@ -1,0 +1,170 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter_dir": "checkpoints/offline_lora_best",
+  "heldout_count": 20,
+  "peak_memory_mb": 2220.81,
+  "training_curve": [
+    {
+      "epoch": 1,
+      "train_loss": 2.8526
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.4282
+    }
+  ],
+  "base_model": {
+    "rouge1_accuracy": 0.2154,
+    "meaning_preservation": 0.5955,
+    "avg_flesch_readability": 40.2,
+    "avg_latency_ms": 3030.66
+  },
+  "finetuned_model": {
+    "rouge1_accuracy": 0.5358,
+    "meaning_preservation": 0.7463,
+    "avg_flesch_readability": 25.16,
+    "avg_latency_ms": 3041.38
+  },
+  "examples": [
+    {
+      "id": 1,
+      "original_text": "Mesophiles grow best in moderate temperature, typically between 25\u00b0C and 40\u00b0C (77\u00b0F and 104\u00b0F). Mesophiles are often found living in or on the bodies of humans or other animals. The optimal growth temperature of many pathogenic mesophiles is 37\u00b0C (98\u00b0F), the normal human body temperature. Mesophilic organisms have important uses in food preparation, including cheese, yogurt, beer and wine.",
+      "reference_simple": "The answer is mesophilic organisms. Mesophiles grow best in moderate temperature, typically between 25\u00b0C and 40\u00b0C (77\u00b0F and 104\u00b0F).",
+      "base_output": "25-40 degrees Celsius is the right temperature for most things like plants and animals. Some special types of bacteria",
+      "finetuned_output": "Mesophiles grow best in moderate temperatures, typically between 25\u00b0C and 40\u00b0C (77\u00b0F"
+    },
+    {
+      "id": 2,
+      "original_text": "The stored food in a seed is called endosperm . It nourishes the embryo until it can start making food on its own.",
+      "reference_simple": "The answer is endosperm. The stored food in a seed is called endosperm.",
+      "base_output": "1. The seeds inside a plant are like little houses that grow plants. 2. Inside these little houses, there",
+      "finetuned_output": "The word \"endosperm\" means the part of a seed that contains nutrients. Endosperm nourishes the embryo"
+    },
+    {
+      "id": 3,
+      "original_text": "42.1 Circulatory systems link exchange surfaces with cells throughout the body.",
+      "reference_simple": "The answer is circulatory. 42.",
+      "base_output": "42.1 Circulatory Systems Exchange Cells\n42.1 Circulatory Systems Link Exchange Surfaces With Cells Throughout",
+      "finetuned_output": "42.1 circulatory system links exchange surfaces with cells throughout the body."
+    },
+    {
+      "id": 4,
+      "original_text": "What causes puberty to begin? The hypothalamus in the brain \u201ctells\u201d the pituitary gland to secrete hormones that target the testes. The main pituitary hormone involved is luteinizing hormone (LH) . It stimulates the testes to secrete testosterone. Testosterone, in turn, promotes protein synthesis and growth. It brings about most of the physical changes of puberty, some of which are shown in Figure",
+      "reference_simple": "The answer is testosterone. What causes puberty to begin? The hypothalamus in the brain \u201ctells\u201d the pituitary gland to secrete hormones that target the testes.",
+      "base_output": "1. The hypothalamus tells the pituitary gland to make more LH.\n2. LH makes the testes",
+      "finetuned_output": "1. What causes puberty to begin?\n2. The hypothalamus in the brain \"tells\" the pituit"
+    },
+    {
+      "id": 5,
+      "original_text": "Photosynthetic protists use light energy to make food. They are major producers in aquatic ecosystems.",
+      "reference_simple": "The answer is light energy. Photosynthetic protists use light energy to make food.",
+      "base_output": "1. Photosynthesis is the process by which plants, algae and some bacteria convert sunlight into chemical energy. 2.",
+      "finetuned_output": "Photosynthetic protists use light energy to make food. They are major producers in aquatic ecosystems."
+    },
+    {
+      "id": 6,
+      "original_text": "Air pollution is harmful to human beings and other living things. About 22 million people die from air pollution each year. Breathing polluted air increases the risk of developing lung diseases such as asthma and lung cancer. Breathing bad air also increases the chances of dying from other diseases. Children are most likely to be affected by air pollution. That\u2019s because their lungs are still deve",
+      "reference_simple": "The answer is 22 million. Air pollution is harmful to human beings and other living things.",
+      "base_output": "1) Air pollution can make people sick, especially those who breathe in dirty or smelly air. 2) It",
+      "finetuned_output": "Air pollution is harmful to human beings and other living things. It causes about 22 million deaths per year. Bre"
+    },
+    {
+      "id": 7,
+      "original_text": "To grow and develop, you must form new cells. Imagine how often your cells must divide during a growth spurt. Growing just an inch requires countless cell divisions. Your body must produce new bone cells, new skin cells, new cells in your blood vessels and so on.",
+      "reference_simple": "The answer is cells. To grow and develop, you must form new cells.",
+      "base_output": "1) Cells are the building blocks of all living things. 2) The number of cells increases as we age.",
+      "finetuned_output": "1. You need to make new cells. 2. Cells are made of proteins. 3. New cells are"
+    },
+    {
+      "id": 8,
+      "original_text": "The pioneer species is soon replaced by other populations. Abiotic factors such as soil quality, water, and climate will determine the species that continue the process of succession. Mosses and grasses will be able to grow in the newly created soil. During early succession, plant species like grasses that grow and reproduce quickly will take over the landscape. Over time, these plants improve the",
+      "reference_simple": "The answer is primary succession. The pioneer species is soon replaced by other populations.",
+      "base_output": "1) The pioneer species (the first to appear) are replaced by other species.\n2) Other species can then grow",
+      "finetuned_output": "The pioneer species is soon replaced by other populations. Abiotic factors such as soil quality, water, and climate will determine"
+    },
+    {
+      "id": 9,
+      "original_text": "Children as young as 2 years of age can be vaccinated against viral meningitis.",
+      "reference_simple": "The answer is vaccination. Children as young as 2 years of age can be vaccinated against viral meningitis.",
+      "base_output": "1. Children are not immune to the virus that causes meningitis, which is why they need to be vaccinated.",
+      "finetuned_output": "2 year olds can get the flu. Flu is a virus that causes fever, cough and sore throat. It's not"
+    },
+    {
+      "id": 10,
+      "original_text": "There are 20 amino acids that make up proteins. With three bases per codon, there are 64 possible codons. This is more than enough to code for the 20 amino acids plus start and stop signals. You can see how to translate the genetic code in Figure below . Start at the center of the chart for the first base of each three-base codon. Then work your way out from the center for the second and third bas",
+      "reference_simple": "The answer is 20. There are 20 amino acids that make up proteins.",
+      "base_output": "20 different amino acids make up proteins. Each protein has 3 bases (codons) which means there are",
+      "finetuned_output": "20 amino acids make up proteins. There are 64 possible codons. That's more than enough to code"
+    },
+    {
+      "id": 11,
+      "original_text": "If you\u2019re like Tanya in this picture, you prefer your iced tea sweetened with sugar. Sweetened iced tea is a solution in which solid sugar (the solute) is dissolved in cold liquid tea, which is mostly water (the solvent). When you add sugar to tea, particles of water pull apart particles of sugar. The particles of sugar spread throughout the tea, making all of it taste sweet.",
+      "reference_simple": "The answer is solvent. If you\u2019re like Tanya in this picture, you prefer your iced tea sweetened with sugar.",
+      "base_output": "1. Sugar dissolves in water. 2. Water pulls apart sugar particles. 3. Sugar particles spread throughout",
+      "finetuned_output": "1. If you're like Tanya in this picture, you prefer your iced tea sweetened with sugar."
+    },
+    {
+      "id": 12,
+      "original_text": "Red litmus paper turns blue when placed in a basic solution.",
+      "reference_simple": "The answer is blue. Red litmus paper turns blue when placed in a basic solution.",
+      "base_output": "1. Red litmus paper is a special kind of paper that changes color based on pH levels. \n2. When",
+      "finetuned_output": "1. Red litmus paper is a common test paper used to determine the pH of solutions. 2. Litmus"
+    },
+    {
+      "id": 13,
+      "original_text": "Melting and boiling points are somewhat unique identifiers, especially of compounds. In addition to giving some idea as to the identity of the compound, important information can be obtained about the purity of the material.",
+      "reference_simple": "The answer is 100 degrees c and 0 degrees c. Melting and boiling points are somewhat unique identifiers, especially of compounds.",
+      "base_output": "1) Melting point is the temperature at which a substance changes from solid to liquid state. 2) Boiling",
+      "finetuned_output": "1. Melting and boiling points are somewhat unique identifiers, especially of compounds. 2. In addition to giving some"
+    },
+    {
+      "id": 14,
+      "original_text": "When electrons return to a lower energy level, they emit energy in the form of light.",
+      "reference_simple": "The answer is light. When electrons return to a lower energy level, they emit energy in the form of light.",
+      "base_output": "1. Electrons are like tiny particles that move around inside atoms. 2. When these electrons get closer to the",
+      "finetuned_output": "When electrons return to a lower energy level, they emit energy in the form of light."
+    },
+    {
+      "id": 15,
+      "original_text": "Bacteria can also be chemotrophs. Chemosynthetic bacteria, or chemotrophs , obtain energy by breaking down chemical compounds in their environment. An example of one of these chemicals broken down by bacteria is nitrogen-containing ammonia. These bacteria are important because they help cycle nitrogen through the environment for other living things to use. Nitrogen cannot be made by living organis",
+      "reference_simple": "The answer is energy. Bacteria can also be chemotrophs.",
+      "base_output": "1) Bacteria can break down chemical compounds like ammonia. 2) This helps other living things get the nitrogen they",
+      "finetuned_output": "Bacteria can also be chemotrophs. Chemosynthetic bacteria, or chemotrophs, obtain energy"
+    },
+    {
+      "id": 16,
+      "original_text": "An element, as defined in Chapter 1 \"Chemistry, Matter, and Measurement\", is a substance that cannot be broken down into simpler chemical substances. There are about 90 naturally occurring elements known on Earth. Using technology, scientists have been able to create nearly 30 additional elements that do not occur in nature. Today, chemistry recognizes 118 elements\u2014some of which were created an at",
+      "reference_simple": "The answer is 90. An element, as defined in Chapter 1 \"Chemistry, Matter, and Measurement\", is a substance that cannot be broken down into simpler chemical substances.",
+      "base_output": "1. An element is like a special kind of building block. It's made up of smaller parts called atoms.\n2",
+      "finetuned_output": "An element is a substance that cannot be broken down into simpler chemical substances. Scientists have discovered many new elements since the time"
+    },
+    {
+      "id": 17,
+      "original_text": "The energy of electromagnetic waves depends on their frequency. Low-frequency waves have little energy and are normally harmless. High-frequency waves have a lot of energy and are potentially very harmful.",
+      "reference_simple": "The answer is high frequency waves. The energy of electromagnetic waves depends on their frequency.",
+      "base_output": "1) Electromagnetic waves travel through space at the speed of light, which is about 299,7",
+      "finetuned_output": "The energy of electromagnetic waves depends on their frequency. Low-frequency waves have little energy and are normally harmless. High-frequency waves"
+    },
+    {
+      "id": 18,
+      "original_text": "There is not just one distinguishing feature that separates a living thing from a non-living thing. A cat moves but so does a car. A tree grows bigger, but so does a cloud. A cell has structure, but so does a crystal. Biologists define life by listing characteristics that living things share. Something that has all of the characteristics of life is considered to be alive. The duck decoy in Figure ",
+      "reference_simple": "The answer is alive. There is not just one distinguishing feature that separates a living thing from a non-living thing.",
+      "base_output": "1) There are many different types of living things.\n2) All living things have some form of structure and function.",
+      "finetuned_output": "There are many different ways to describe what makes something live. Some people might say that it must have a body and some"
+    },
+    {
+      "id": 19,
+      "original_text": "The population growth rate is how fast a population is growing. The letter r stands for the growth rate. The growth rate equals the number of new members added to the population in a year for each 100 members already in the population. The growth rate includes new members added to the population and old members removed from the population. Births add new members to the population. Deaths remove me",
+      "reference_simple": "The answer is growth rate. The population growth rate is how fast a population is growing.",
+      "base_output": "1) Population growth rate = Number of new members added to the population / 100 * Number of people already",
+      "finetuned_output": "The population growth rate is how fast a population is growing. The letter r stands for the growth rate. The growth rate"
+    },
+    {
+      "id": 20,
+      "original_text": "The amount of kinetic energy in a moving object depends directly on its mass and velocity. An object with greater mass or greater velocity has more kinetic energy. You can calculate the kinetic energy of a moving object with this equation:.",
+      "reference_simple": "The answer is velocity. The amount of kinetic energy in a moving object depends directly on its mass and velocity.",
+      "base_output": "1) Mass is how much matter an object contains, like how many blocks you have. 2) Velocity is how",
+      "finetuned_output": "The amount of kinetic energy in a moving object depends directly on its mass and velocity. An object with greater mass or greater"
+    }
+  ]
+}
