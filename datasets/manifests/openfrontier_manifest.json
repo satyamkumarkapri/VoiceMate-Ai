@@ -1,0 +1,24 @@
+{
+  "dataset": "aimar00/OpenFrontier-10K",
+  "config": "default",
+  "split": "train",
+  "license": "MIT",
+  "source_url": "https://huggingface.co/datasets/aimar00/OpenFrontier-10K",
+  "total_rows": 10051,
+  "columns": [
+    "id",
+    "messages",
+    "prompt",
+    "reasoning",
+    "solution",
+    "domain",
+    "source",
+    "model",
+    "difficulty",
+    "output_tokens",
+    "verified"
+  ],
+  "raw_file": "datasets/raw/openfrontier_10k.jsonl",
+  "raw_size_mb": 312.18,
+  "downloaded_at": "2026-12-25T15:54:55.846769+00:00"
+}

@@ -46,9 +46,12 @@ class Settings(BaseSettings):
     MODULE3_SERVICE_URL: str = "http://localhost:8004"
     MODULE4_SERVICE_URL: str = "http://localhost:8005"
 
-    # Module 1
+    # Module 1 & Search
     OPENAI_API_KEY: str = ""
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     HF_TOKEN: str = ""
+    FIRECRAWL_API_KEY: str = ""
     MODULE1_TEXT_MODEL: str = "google/flan-t5-base"
     MODULE1_ASR_MODEL: str = "openai/whisper-tiny"
     MODULE1_VISION_MODEL: str = "Salesforce/blip-image-captioning-base"
@@ -65,6 +68,7 @@ class Settings(BaseSettings):
     OFFLINE_MODEL_ID: str = "Qwen/Qwen2.5-0.5B-Instruct"
     OFFLINE_MODEL_LOCAL_DIR: str = "./data/models/qwen2.5-0.5b-instruct"
     OFFLINE_ADAPTER_DIR: str = "./data/models/qwen2.5-0.5b-voicemate-lora"
+    OPENFRONTIER_ADAPTER_DIR: str = "./checkpoints/openfrontier/best_adapter"
 
     # Uploads
     MAX_UPLOAD_SIZE_MB: int = 50

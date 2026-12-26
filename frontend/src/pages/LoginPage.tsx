@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BookOpen, LogIn, Volume2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAccessibility } from '../context/AccessibilityContext';
@@ -9,6 +9,7 @@ export const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const { speak, announce } = useAccessibility();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -23,7 +24,8 @@ export const LoginPage: React.FC = () => {
       const user = await login(email, password);
       announce(`Signed in as ${user.full_name}`);
       speak(`Welcome back, ${user.full_name}.`);
-      navigate('/dashboard');
+      const nextPath = searchParams.get('next');
+      navigate(nextPath && nextPath.startsWith('/') ? nextPath : '/dashboard');
     } catch (err) {
       const msg = err instanceof ApiError ? err.message : 'Unable to sign in. Check your credentials.';
       setError(msg);

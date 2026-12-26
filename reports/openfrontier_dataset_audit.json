@@ -1,0 +1,81 @@
+{
+  "dataset": "aimar00/OpenFrontier-10K",
+  "audited_at": "2026-12-25T15:55:24.443872+00:00",
+  "total_records": 10051,
+  "valid_records": 8624,
+  "removed_records": 1427,
+  "quality_issues": {
+    "json_errors": 0,
+    "empty_prompt": 0,
+    "empty_solution": 0,
+    "truncated_or_short_solution": 53,
+    "malformed_messages": 0,
+    "exact_duplicate_prompts": 0,
+    "near_duplicate_prompts": 1374
+  },
+  "missing_values": {
+    "id": 0,
+    "messages": 0,
+    "prompt": 0,
+    "reasoning": 260,
+    "solution": 0,
+    "domain": 0,
+    "source": 0,
+    "model": 0,
+    "difficulty": 0,
+    "output_tokens": 0,
+    "verified": 0
+  },
+  "domains": {
+    "ai_research": 2803,
+    "terminal_code": 2227,
+    "ml_math": 1763,
+    "kernel": 1440,
+    "cyber": 532,
+    "low_refusal_aligned": 314,
+    "ai_ml_research": 250,
+    "long_context": 228,
+    "omniscience_cal": 210,
+    "engineering_swe": 191,
+    "calibration_style": 93
+  },
+  "difficulty_distribution": {
+    "hard": 5702,
+    "stretch": 4034,
+    "med_hard": 315
+  },
+  "top_sources": {
+    "hkust-nlp/drkernel-rl-data": 1210,
+    "m-a-p/SuperGPQA": 979,
+    "bigcode/bigcodebench": 728,
+    "PrimeIntellect/INTELLECT-3-RL:math": 675,
+    "PrimeIntellect/SWE-rebench-V2-Filtered-Verified": 669,
+    "jm-rt/arvo-cybergym-2000": 503,
+    "openbmb/UltraData-RL-2609:Math": 478,
+    "PrimeIntellect/Terminal-Lego-15k": 338,
+    "bench-llm/or-bench:80k": 314,
+    "princeton-nlp/SWE-bench_Verified": 296,
+    "PrimeIntellect/Multi-SWE-RL-Verified": 288,
+    "PrimeIntellect/INTELLECT-3-RL:science": 262,
+    "zwhe99/DeepMath-103K": 239,
+    "m-a-p/SuperGPQA:hard": 232,
+    "GPUMODE/kernelbot-data:helion_b200_nebius": 230
+  },
+  "models": {
+    "anthropic/claude-fable-5-2": 3889,
+    "anthropic/claude-opus-5-5": 3466,
+    "antigravity/gemini-4-neon": 2542,
+    "google-ai-ultra/gemini-4-neon": 154
+  },
+  "verified_distribution": {
+    "True": 10051
+  },
+  "length_stats": {
+    "avg_prompt_chars": 3709.5,
+    "avg_solution_chars": 6526.39,
+    "output_tokens_min": 27,
+    "output_tokens_max": 72433,
+    "output_tokens_mean": 7311.05,
+    "output_tokens_median": 3105
+  }
+}

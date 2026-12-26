@@ -1,0 +1,477 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import {
+  Check,
+  Copy,
+  Download,
+  Edit3,
+  Mic,
+  Pin,
+  Plus,
+  RefreshCw,
+  Search,
+  Send,
+  Square,
+  Trash2,
+  Volume2,
+} from 'lucide-react';
+import { AppLayout } from '../components/AppLayout';
+import { StatusBadge } from '../components/ui';
+import { useAccessibility } from '../context/AccessibilityContext';
+import { API_ROOT, apiRootFetch, getStoredTokens } from '../services/apiClient';
+
+interface Citation {
+  index: number;
+  title: string;
+  url: string;
+  domain: string;
+  snippet: string;
+  source_type: string;
+}
+
+interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  citations?: Citation[];
+  tools_used?: string[];
+  route?: string;
+}
+
+interface ConvSummary {
+  id: string;
+  title: string;
+  pinned: boolean;
+  mode: string;
+}
+
+export const AIChatPage: React.FC = () => {
+  const { prefs, speak, announce } = useAccessibility();
+  const [searchParams] = useSearchParams();
+
+  const [conversations, setConversations] = useState<ConvSummary[]>([]);
+  const [convSearch, setConvSearch] = useState('');
+  const [activeConvId, setActiveConvId] = useState<string | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [input, setInput] = useState(searchParams.get('q') || '');
+  const [mode, setMode] = useState<'auto' | 'general' | 'web' | 'deep_research' | 'documents'>('auto');
+  const [concise, setConcise] = useState(false);
+  const [streaming, setStreaming] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
+  const [error, setError] = useState('');
+  const abortRef = useRef<AbortController | null>(null);
+
+  const loadConversations = async (q = '') => {
+    try {
+      const res = await apiRootFetch<{ conversations: ConvSummary[] }>(`/conversations?q=${encodeURIComponent(q)}`);
+      setConversations(res.conversations || []);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    loadConversations();
+  }, []);
+
+  const openConversation = async (id: string) => {
+    try {
+      const doc = await apiRootFetch<{ id: string; messages: ChatMessage[] }>(`/conversations/${id}`);
+      setActiveConvId(doc.id);
+      setMessages(doc.messages || []);
+    } catch {
+      setError('Could not load conversation.');
+    }
+  };
+
+  const startNewChat = () => {
+    setActiveConvId(null);
+    setMessages([]);
+    setEditingMsgId(null);
+    announce('Started a new conversation.');
+  };
+
+  const sendMessage = async (textOverride?: string, editId?: string | null) => {
+    const text = (textOverride ?? input).trim();
+    if (!text || streaming) return;
+    setError('');
+    setInput('');
+    setEditingMsgId(null);
+
+    const tempUserId = `u_${Date.now()}`;
+    const tempAsstId = `a_${Date.now()}`;
+    setMessages((prev) => [
+      ...(editId ? prev.slice(0, prev.findIndex((m) => m.id === editId)) : prev),
+      { id: tempUserId, role: 'user', content: text },
+      { id: tempAsstId, role: 'assistant', content: '' },
+    ]);
+
+    setStreaming(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      const { accessToken } = getStoredTokens();
+      const res = await fetch(`${API_ROOT}/chat/stream`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        },
+        credentials: 'include',
+        signal: controller.signal,
+        body: JSON.stringify({
+          conversation_id: activeConvId,
+          message: text,
+          mode,
+          concise,
+          edit_message_id: editId || null,
+        }),
+      });
+
+      if (!res.ok || !res.body) {
+        throw new Error(`Chat request failed (${res.status})`);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let finalAnswer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n\n');
+        buffer = lines.pop() || '';
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const payload = JSON.parse(line.slice(6));
+          if (payload.type === 'meta' && payload.conversation_id) {
+            setActiveConvId(payload.conversation_id);
+          } else if (payload.type === 'token') {
+            finalAnswer += payload.text;
+            setMessages((prev) =>
+              prev.map((m) => (m.id === tempAsstId ? { ...m, content: finalAnswer } : m))
+            );
+          } else if (payload.type === 'done') {
+            const finalMsg = payload.message as ChatMessage;
+            finalAnswer = finalMsg.content;
+            setMessages((prev) =>
+              prev.map((m) => (m.id === tempAsstId ? finalMsg : m))
+            );
+            setActiveConvId(payload.conversation_id);
+            loadConversations(convSearch);
+            if (prefs.auto_speak_answers) speak(finalAnswer, true);
+          }
+        }
+      }
+    } catch (err: unknown) {
+      if ((err as { name?: string }).name === 'AbortError') {
+        announce('Generation stopped.');
+      } else {
+        setError('Unable to complete chat response. Please try again.');
+      }
+    } finally {
+      setStreaming(false);
+      abortRef.current = null;
+    }
+  };
+
+  const stopGeneration = () => {
+    abortRef.current?.abort();
+    setStreaming(false);
+  };
+
+  const regenerateLast = () => {
+    const lastUser = [...messages].reverse().find((m) => m.role === 'user');
+    if (lastUser) sendMessage(lastUser.content, lastUser.id);
+  };
+
+  const renameConv = async (id: string, currentTitle: string) => {
+    const next = window.prompt('Rename conversation:', currentTitle);
+    if (!next?.trim()) return;
+    await apiRootFetch(`/conversations/${id}`, { method: 'PATCH', body: JSON.stringify({ title: next.trim() }) });
+    loadConversations(convSearch);
+  };
+
+  const togglePin = async (c: ConvSummary) => {
+    await apiRootFetch(`/conversations/${c.id}`, { method: 'PATCH', body: JSON.stringify({ pinned: !c.pinned }) });
+    loadConversations(convSearch);
+  };
+
+  const deleteConv = async (id: string) => {
+    if (!window.confirm('Delete this conversation?')) return;
+    await apiRootFetch(`/conversations/${id}`, { method: 'DELETE' });
+    if (activeConvId === id) startNewChat();
+    loadConversations(convSearch);
+  };
+
+  const exportMarkdown = async () => {
+    if (!activeConvId) return;
+    const { accessToken } = getStoredTokens();
+    const res = await fetch(`${API_ROOT}/conversations/${activeConvId}/export`, {
+      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+      credentials: 'include',
+    });
+    const text = await res.text();
+    const blob = new Blob([text], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `voicemate_chat_${activeConvId.slice(0, 8)}.md`;
+    a.click();
+  };
+
+  const startVoiceInput = () => {
+    const SpeechRec =
+      (window as unknown as { SpeechRecognition?: new () => any; webkitSpeechRecognition?: new () => any })
+        .SpeechRecognition ||
+      (window as unknown as { webkitSpeechRecognition?: new () => any }).webkitSpeechRecognition;
+    if (!SpeechRec) return;
+    const rec = new SpeechRec();
+    rec.lang = 'en-US';
+    rec.onresult = (e: any) => {
+      const tr = e.results[0][0].transcript;
+      setInput(tr);
+      sendMessage(tr);
+    };
+    rec.start();
+  };
+
+  return (
+    <AppLayout title="AI Chat">
+      <div className="grid gap-5 lg:grid-cols-4">
+        {/* Conversation History Sidebar */}
+        <aside className="vm-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3 h-fit">
+          <button
+            type="button"
+            onClick={startNewChat}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1E36] px-4 py-2.5 text-sm font-bold text-white cursor-pointer"
+          >
+            <Plus className="h-4 w-4" /> New Conversation
+          </button>
+
+          <div className="flex items-center gap-2 rounded-xl border border-slate-300 px-2.5 py-1.5">
+            <Search className="h-4 w-4 text-slate-400" />
+            <input
+              type="text"
+              value={convSearch}
+              onChange={(e) => {
+                setConvSearch(e.target.value);
+                loadConversations(e.target.value);
+              }}
+              placeholder="Search chats..."
+              aria-label="Search conversations"
+              className="w-full text-xs focus:outline-none bg-transparent"
+            />
+          </div>
+
+          <ul className="space-y-1.5 max-h-96 overflow-y-auto text-xs">
+            {conversations.map((c) => (
+              <li
+                key={c.id}
+                className={`rounded-xl border p-2.5 space-y-1 ${
+                  activeConvId === c.id ? 'border-[#0D9488] bg-teal-50/40' : 'border-slate-200'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => openConversation(c.id)}
+                  className="w-full text-left font-semibold truncate cursor-pointer"
+                >
+                  {c.pinned ? '📌 ' : ''}
+                  {c.title}
+                </button>
+                <div className="flex items-center gap-2 text-slate-500">
+                  <button type="button" onClick={() => togglePin(c)} aria-label="Pin conversation" className="hover:text-[#0D9488] cursor-pointer">
+                    <Pin className="h-3 w-3" />
+                  </button>
+                  <button type="button" onClick={() => renameConv(c.id, c.title)} aria-label="Rename conversation" className="hover:text-[#0F1E36] cursor-pointer">
+                    <Edit3 className="h-3 w-3" />
+                  </button>
+                  <button type="button" onClick={() => deleteConv(c.id)} aria-label="Delete conversation" className="hover:text-rose-600 cursor-pointer ml-auto">
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </aside>
+
+        {/* Chat Workspace */}
+        <section className="lg:col-span-3 vm-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4 min-h-[600px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { id: 'auto', label: 'Smart Route' },
+                { id: 'general', label: 'General AI' },
+                { id: 'web', label: 'Web Research' },
+                { id: 'deep_research', label: 'Deep Research' },
+                { id: 'documents', label: 'Documents Only' },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setMode(m.id as typeof mode)}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                    mode === m.id ? 'bg-[#0D9488] text-white' : 'bg-[#FAF8F2] border border-slate-200'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setConcise((v) => !v)}
+                className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold cursor-pointer"
+              >
+                Style: {concise ? 'Concise' : 'Detailed'}
+              </button>
+              {activeConvId && (
+                <button type="button" onClick={exportMarkdown} className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                  <Download className="h-3.5 w-3.5" /> Export
+                </button>
+              )}
+            </div>
+          </div>
+
+          {error && <div role="alert" className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-800">{error}</div>}
+
+          {/* Messages */}
+          <div className="flex-1 space-y-4 overflow-y-auto pr-1" aria-live="polite">
+            {messages.length === 0 && (
+              <div className="text-center py-16 space-y-2 text-slate-500">
+                <p className="text-lg font-bold text-[#0F1E36]">Ask anything. Research deeply.</p>
+                <p className="text-sm">Switch modes above or just type — VoiceMate automatically routes math, documents, web search, and general questions.</p>
+              </div>
+            )}
+
+            {messages.map((m) => (
+              <div
+                key={m.id}
+                className={`rounded-2xl p-4 space-y-2 ${
+                  m.role === 'user' ? 'bg-[#FAF8F2] border border-slate-200 ml-8' : 'bg-white border border-slate-200 mr-4 shadow-sm'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      {m.role === 'user' ? 'You' : 'VoiceMate AI'}
+                    </span>
+                    {m.route && <StatusBadge label={m.route} tone="teal" />}
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs">
+                    {m.role === 'user' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingMsgId(m.id);
+                          setInput(m.content);
+                        }}
+                        className="inline-flex items-center gap-1 text-slate-500 hover:text-[#0F1E36] cursor-pointer"
+                      >
+                        <Edit3 className="h-3.5 w-3.5" /> Edit
+                      </button>
+                    )}
+                    {m.role === 'assistant' && m.content && (
+                      <>
+                        <button type="button" onClick={() => speak(m.content, true)} className="inline-flex items-center gap-1 text-[#0D9488] font-semibold cursor-pointer">
+                          <Volume2 className="h-3.5 w-3.5" /> Speak
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(m.content);
+                            setCopiedId(m.id);
+                            setTimeout(() => setCopiedId(null), 1500);
+                          }}
+                          className="inline-flex items-center gap-1 text-slate-600 cursor-pointer"
+                        >
+                          {copiedId === m.id ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                          {copiedId === m.id ? 'Copied' : 'Copy'}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <div className="prose prose-sm max-w-none leading-relaxed">
+                  <ReactMarkdown>{m.content || '...'}</ReactMarkdown>
+                </div>
+
+                {m.citations && m.citations.length > 0 && (
+                  <div className="border-t border-slate-100 pt-2 space-y-1">
+                    <p className="text-xs font-bold text-slate-500">Sources</p>
+                    <div className="flex flex-wrap gap-2">
+                      {m.citations.map((c) =>
+                        c.url ? (
+                          <a
+                            key={c.index}
+                            href={c.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rounded-lg border border-slate-200 bg-[#FAF8F2] px-2.5 py-1 text-xs font-medium text-[#0D9488] hover:underline"
+                          >
+                            [{c.index}] {c.title} ({c.domain})
+                          </a>
+                        ) : (
+                          <span key={c.index} className="rounded-lg border border-slate-200 bg-[#FAF8F2] px-2.5 py-1 text-xs font-medium">
+                            [{c.index}] {c.title}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Input Bar */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendMessage(undefined, editingMsgId);
+            }}
+            className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3"
+          >
+            <button type="button" onClick={startVoiceInput} aria-label="Voice input" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer">
+              <Mic className="h-5 w-5 text-[#0D9488]" />
+            </button>
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={editingMsgId ? 'Edit your previous message...' : 'Message VoiceMate AI...'}
+              aria-label="Chat message input"
+              className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-base"
+            />
+            {streaming ? (
+              <button type="button" onClick={stopGeneration} className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white cursor-pointer">
+                <Square className="h-4 w-4" /> Stop
+              </button>
+            ) : (
+              <>
+                {messages.length >= 2 && (
+                  <button type="button" onClick={regenerateLast} aria-label="Regenerate response" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer">
+                    <RefreshCw className="h-4 w-4" />
+                  </button>
+                )}
+                <button type="submit" disabled={!input.trim()} className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1E36] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">
+                  <Send className="h-4 w-4" /> Send
+                </button>
+              </>
+            )}
+          </form>
+        </section>
+      </div>
+    </AppLayout>
+  );
+};

@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import httpx
 
+from services.ai_engine.api import router as ai_platform_router
 from services.shared.config import get_settings
 from services.shared.database import check_mongodb_health
 from services.shared.logging_utils import configure_logging, register_exception_handlers
@@ -30,6 +31,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 register_exception_handlers(app)
+app.include_router(ai_platform_router)
 
 # Simple sliding-window rate limiter per client IP
 _rate_buckets: Dict[str, deque] = defaultdict(deque)
@@ -217,6 +219,16 @@ async def rag_upload(request: Request) -> Response:
 @app.post("/api/rag/query")
 async def rag_query(request: Request) -> Response:
     return await _proxy_request(request, settings.MODULE3_SERVICE_URL, "/api/v1/module3/query")
+
+
+@app.post("/api/rag/compare")
+async def rag_compare(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE3_SERVICE_URL, "/api/v1/module3/compare")
+
+
+@app.post("/api/rag/study-notes")
+async def rag_study_notes(request: Request) -> Response:
+    return await _proxy_request(request, settings.MODULE3_SERVICE_URL, "/api/v1/module3/study-notes")
 
 
 @app.post("/api/ai/offline")

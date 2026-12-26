@@ -1,0 +1,48 @@
+dataset:
+  name: aimar00/OpenFrontier-10K
+  config: default
+  split: train
+  license: MIT
+  raw_path: datasets/raw/openfrontier_10k.jsonl
+  manifest_path: datasets/manifests/openfrontier_manifest.json
+  sft_path: datasets/processed/openfrontier_sft.jsonl
+  classification_path: datasets/processed/openfrontier_classification.jsonl
+  evaluation_path: datasets/processed/openfrontier_evaluation.jsonl
+  removed_log_path: datasets/manifests/openfrontier_removed.jsonl
+
+model:
+  base_model_dir: data/models/qwen2.5-0.5b-instruct
+  base_model_id: Qwen/Qwen2.5-0.5B-Instruct
+  output_checkpoint_dir: checkpoints/openfrontier
+  best_adapter_dir: checkpoints/openfrontier/best_adapter
+
+macbook_m3:
+  seed: 42
+  prefer_mps: true
+  max_seq_len: 256
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 1.5e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  early_stopping_patience: 3
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  pilot_train_samples: 24
+  pilot_val_samples: 8
+  pilot_epochs: 1
+  full_train_samples: 240
+  full_val_samples: 40
+  full_epochs: 2
+  min_free_disk_gb: 20.0
+  max_process_ram_gb: 10.0
+
+cloud_gpu_optional:
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  max_seq_len: 1024
+  full_train_samples: 8000
+  full_val_samples: 500
+  full_epochs: 2

@@ -13,7 +13,9 @@ data/chroma_db/*
 data/mongodb_local/
 checkpoints/archive/
 checkpoints/*.pt
+checkpoints/openfrontier/
 datasets/raw/
+datasets/processed/openfrontier_*.jsonl
 !data/uploads/.gitkeep
 !data/models/.gitkeep
 !data/chroma_db/.gitkeep
