@@ -2,7 +2,7 @@
 
 **Voice-First Study Companion for Visually Impaired Learners: Describing Diagrams and Reading Notes Aloud**
 
-VoiceMate AI is a full-stack, microservices-based, accessibility-first educational AI platform built with React, TypeScript, Tailwind CSS, FastAPI, PyTorch, Hugging Face Transformers, ChromaDB, MongoDB, and Docker.
+VoiceMate AI:  is a full-stack, microservices-based, accessibility-first educational AI platform built with React, TypeScript, Tailwind CSS, FastAPI, PyTorch, Hugging Face Transformers, ChromaDB, MongoDB, and Docker.
 
 ---
 
