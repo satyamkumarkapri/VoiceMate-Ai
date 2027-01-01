@@ -1,5 +1,6 @@
 """Dedicated Google Gemini Provider supporting text, structured JSON, streaming, and model discovery."""
 import asyncio
+import base64
 import json
 import logging
 from typing import AsyncGenerator, Dict, List, Optional, Tuple, Type
@@ -208,6 +209,54 @@ class GeminiProvider:
                             continue
         except Exception as exc:
             logger.warning("Gemini streaming failed: %s", type(exc).__name__)
+
+    async def generate_with_image(
+        self,
+        prompt: str,
+        image_bytes: bytes,
+        mime_type: str = "image/png",
+        max_new_tokens: int = 512,
+    ) -> Tuple[Optional[str], Optional[str]]:
+        """Multimodal image + text understanding via Gemini generateContent."""
+        if not self.is_configured:
+            return None, "Gemini API key not configured."
+        b64 = base64.b64encode(image_bytes).decode("ascii")
+        body = {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": (
+                            "You are VoiceMate AI, an accessible multimodal assistant. "
+                            "Describe and answer questions about the attached image accurately. "
+                            "If text or labels are unclear or ambiguous, state the uncertainty honestly."
+                        )
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"text": prompt},
+                        {"inlineData": {"mimeType": mime_type, "data": b64}},
+                    ],
+                }
+            ],
+            "generationConfig": {"maxOutputTokens": max_new_tokens, "temperature": 0.2},
+        }
+        url = f"{self.BASE_URL}/models/{self.model_name}:generateContent"
+        try:
+            async with httpx.AsyncClient(timeout=35.0) as client:
+                resp = await client.post(url, headers=self._headers(), json=body)
+            if resp.status_code != 200:
+                return None, f"Gemini multimodal returned HTTP {resp.status_code}."
+            candidates = resp.json().get("candidates") or []
+            parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
+            text = "".join(p.get("text", "") for p in parts).strip()
+            return (text or None), (None if text else "Gemini returned empty multimodal response.")
+        except Exception as exc:
+            logger.warning("Gemini multimodal failed: %s", type(exc).__name__)
+            return None, f"Gemini multimodal error: {type(exc).__name__}"
 
     async def check_health(self) -> Dict:
         if not self.is_configured:

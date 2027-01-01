@@ -52,20 +52,39 @@ class FoundationLLMProvider:
             if concise
             else "Provide a well-structured, clear explanation with headings, bullet points, or code blocks where helpful."
         )
+        if context:
+            grounding_rules = (
+                "Strict factual reliability rules: "
+                "1) Use ONLY facts supported by the provided Context sources, cite them as [1], [2], and explain any disagreement. "
+                "2) Never invent biographies, professions, education, awards, or URLs. "
+                "3) If the Context does not verify a specific person, organization, or claim, respond: "
+                "\"I couldn't verify that information from reliable sources.\""
+            )
+        else:
+            grounding_rules = (
+                "Answer clearly, accurately, and helpfully. "
+                "Never invent biographies of obscure people, fake citations, or fake URLs. "
+                "Only abstain if asked about an unverified private/obscure individual or real-time event you cannot verify."
+            )
         sys_msg = (
-            "You are VoiceMate AI, an intelligent, evidence-grounded study and research assistant. "
-            f"{style} "
-            "Strict factual reliability rules: "
-            "1) Never invent biographies, professions, education, awards, or URLs. "
-            "2) When context sources are provided, use ONLY facts supported by those sources, cite them as [1], [2], and explain any disagreement between sources. "
-            "3) If the context does not verify a specific person, organization, or claim, respond: "
-            "\"I couldn't verify that information from reliable sources.\""
+            "You are VoiceMate AI, an intelligent, helpful general-purpose AI assistant. "
+            f"{style} {grounding_rules}"
         )
         msgs = [{"role": "system", "content": sys_msg}]
         if history:
-            for m in history[-4:]:
+            if len(history) > 12:
+                older = history[:-12]
+                topics = [m.get("content", "")[:100].replace("\n", " ") for m in older if m.get("role") == "user"]
+                if topics:
+                    msgs.append(
+                        {
+                            "role": "system",
+                            "content": "Earlier conversation topics summary: " + " | ".join(topics[-5:]),
+                        }
+                    )
+            for m in history[-12:]:
                 if m.get("role") in ("user", "assistant") and m.get("content"):
-                    msgs.append({"role": m["role"], "content": m["content"][:600]})
+                    msgs.append({"role": m["role"], "content": m["content"][:1000]})
         user_content = f"Context:\n{context[:2800]}\n\nQuestion: {query}" if context else query
         msgs.append({"role": "user", "content": user_content})
         return msgs

@@ -20,10 +20,10 @@ import { useAccessibility } from '../context/AccessibilityContext';
 import { useAuth } from '../context/AuthContext';
 
 const EXAMPLE_PROMPTS = [
-  'Tokenize Telugu and English sentences with BPE vs WordPiece',
-  'Visualize causal self-attention in our trained Decoder Transformer',
-  'Compare BM25, TF-IDF, and dense embeddings on study notes',
-  'Test prompt injection defense against a document hijack attack',
+  'Explain artificial intelligence simply with a real-world example',
+  'Write a Python function to reverse a string and explain each line',
+  'Search the latest technology and AI research news',
+  'Summarize or answer questions from my uploaded PDF notes',
 ];
 
 const SIX_MODULES = [
@@ -76,9 +76,14 @@ export const LandingPage: React.FC = () => {
               <span className="hidden sm:inline">Listen</span>
             </button>
             {user ? (
-              <Link to="/labs/module1" className="rounded-lg bg-[#0F1E36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1B365D]">
-                Open Labs
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link to="/chat" className="rounded-lg bg-[#0F1E36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1B365D]">
+                  Open AI Chat
+                </Link>
+                <Link to="/labs/module1" className="rounded-lg border border-[#E2DDD2] px-3.5 py-2 text-sm font-semibold hover:bg-[#F1ECE1]">
+                  AI Labs
+                </Link>
+              </div>
             ) : (
               <>
                 <Link to="/login" className="rounded-lg border border-[#E2DDD2] px-4 py-2 text-sm font-semibold hover:bg-[#F1ECE1]">

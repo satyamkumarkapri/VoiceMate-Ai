@@ -5,7 +5,7 @@ import re
 from typing import Dict, List, Optional
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -302,6 +302,81 @@ async def chat_stream_endpoint(
         yield f"data: {json.dumps({'type': 'done', 'message': a_msg, 'conversation_id': str(conv['_id'])})}\n\n"
 
     return StreamingResponse(event_generator(), media_type="text/event-stream")
+
+
+class ChatFeedbackRequest(BaseModel):
+    conversation_id: str
+    message_id: str
+    rating: str = Field(..., pattern="^(up|down)$")
+    comment: str = Field(default="", max_length=500)
+
+
+@router.post("/chat/vision")
+async def chat_vision_endpoint(
+    file: UploadFile = File(...),
+    message: str = Form(default="Describe this image clearly and answer any visible questions."),
+    conversation_id: Optional[str] = Form(default=None),
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    """Multimodal image chat using Gemini Vision, persisted to conversation history."""
+    import os
+
+    ext = os.path.splitext(file.filename or "")[1].lower()
+    mime_map = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+    if ext not in mime_map:
+        raise HTTPException(status_code=400, detail={"code": "INVALID_IMAGE", "message": "Supported images: PNG, JPG, JPEG, WEBP."})
+    raw = await file.read()
+    if not raw:
+        raise HTTPException(status_code=400, detail={"code": "EMPTY_FILE", "message": "Uploaded image is empty."})
+
+    answer, err = await gemini_provider.generate_with_image(message, raw, mime_type=mime_map[ext])
+    if not answer:
+        raise HTTPException(
+            status_code=503,
+            detail={"code": "VISION_UNAVAILABLE", "message": err or "Multimodal vision model is unavailable."},
+        )
+
+    db = get_database()
+    conv = await _ensure_conversation(db, current_user.user_id, conversation_id, f"[Image] {message}", "general")
+    messages = list(conv.get("messages", []))
+    now_iso = datetime.now(timezone.utc).isoformat()
+    u_msg = {"id": str(uuid.uuid4())[:8], "role": "user", "content": f"[Attached image: {file.filename}]\n{message}", "created_at": now_iso}
+    a_msg = {
+        "id": str(uuid.uuid4())[:8],
+        "role": "assistant",
+        "content": answer,
+        "citations": [],
+        "tools_used": ["gemini_vision"],
+        "route": "vision",
+        "model_used": f"google/{gemini_provider.model_name}",
+        "created_at": now_iso,
+    }
+    messages.extend([u_msg, a_msg])
+    await db["conversations"].update_one(
+        {"_id": conv["_id"]},
+        {"$set": {"messages": messages, "updated_at": datetime.now(timezone.utc)}},
+    )
+    return {"conversation_id": str(conv["_id"]), "message": a_msg, "user_message": u_msg}
+
+
+@router.post("/chat/feedback")
+async def chat_feedback_endpoint(
+    payload: ChatFeedbackRequest,
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    db = get_database()
+    await db["feedback"].insert_one(
+        {
+            "_id": str(uuid.uuid4()),
+            "user_id": current_user.user_id,
+            "conversation_id": payload.conversation_id,
+            "message_id": payload.message_id,
+            "rating": payload.rating,
+            "comment": payload.comment,
+            "created_at": datetime.now(timezone.utc),
+        }
+    )
+    return {"status": "recorded"}
 
 
 @router.post("/search")

@@ -7,12 +7,15 @@ import {
   Download,
   Edit3,
   Mic,
+  Paperclip,
   Pin,
   Plus,
   RefreshCw,
   Search,
   Send,
   Square,
+  ThumbsDown,
+  ThumbsUp,
   Trash2,
   Volume2,
 } from 'lucide-react';
@@ -60,8 +63,11 @@ export const AIChatPage: React.FC = () => {
   const [streaming, setStreaming] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [feedbackGiven, setFeedbackGiven] = useState<Record<string, 'up' | 'down'>>({});
   const [error, setError] = useState('');
   const abortRef = useRef<AbortController | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadConversations = async (q = '') => {
     try {
@@ -188,6 +194,77 @@ export const AIChatPage: React.FC = () => {
   const regenerateLast = () => {
     const lastUser = [...messages].reverse().find((m) => m.role === 'user');
     if (lastUser) sendMessage(lastUser.content, lastUser.id);
+  };
+
+  const continueGeneration = () => {
+    if (!streaming && messages.length > 0) {
+      sendMessage('Please continue from where you left off.');
+    }
+  };
+
+  const sendFeedback = async (msgId: string, rating: 'up' | 'down') => {
+    if (!activeConvId) return;
+    setFeedbackGiven((prev) => ({ ...prev, [msgId]: rating }));
+    try {
+      await apiRootFetch('/chat/feedback', {
+        method: 'POST',
+        body: JSON.stringify({ conversation_id: activeConvId, message_id: msgId, rating }),
+      });
+    } catch {
+      // non-blocking
+    }
+  };
+
+  const handleAttachmentSubmit = async (questionText: string) => {
+    if (!attachedFile) return false;
+    const ext = attachedFile.name.split('.').pop()?.toLowerCase() || '';
+    const isImage = ['png', 'jpg', 'jpeg', 'webp'].includes(ext);
+    const { accessToken } = getStoredTokens();
+    setStreaming(true);
+    setError('');
+    try {
+      if (isImage) {
+        const fd = new FormData();
+        fd.append('file', attachedFile);
+        fd.append('message', questionText || 'Describe this image and answer any questions.');
+        if (activeConvId) fd.append('conversation_id', activeConvId);
+        const res = await fetch(`${API_ROOT}/chat/vision`, {
+          method: 'POST',
+          headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+          body: fd,
+          credentials: 'include',
+        });
+        if (!res.ok) throw new Error(`Image analysis failed (${res.status})`);
+        const data = await res.json();
+        setActiveConvId(data.conversation_id);
+        setMessages((prev) => [...prev, data.user_message, data.message]);
+        if (prefs.auto_speak_answers) speak(data.message.content, true);
+      } else {
+        const fd = new FormData();
+        fd.append('file', attachedFile);
+        const upRes = await fetch(`${API_ROOT}/rag/upload`, {
+          method: 'POST',
+          headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+          body: fd,
+          credentials: 'include',
+        });
+        if (!upRes.ok) throw new Error(`Document upload failed (${upRes.status})`);
+        setAttachedFile(null);
+        setMode('documents');
+        setStreaming(false);
+        await sendMessage(questionText || `Summarize ${attachedFile.name}`, null);
+        return true;
+      }
+      setAttachedFile(null);
+      setInput('');
+      loadConversations(convSearch);
+      return true;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Attachment processing failed.');
+      return true;
+    } finally {
+      setStreaming(false);
+    }
   };
 
   const renameConv = async (id: string, currentTitle: string) => {
@@ -397,6 +474,22 @@ export const AIChatPage: React.FC = () => {
                           {copiedId === m.id ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
                           {copiedId === m.id ? 'Copied' : 'Copy'}
                         </button>
+                        <button
+                          type="button"
+                          aria-label="Helpful answer"
+                          onClick={() => sendFeedback(m.id, 'up')}
+                          className={`p-1 rounded cursor-pointer ${feedbackGiven[m.id] === 'up' ? 'text-emerald-700' : 'text-slate-400 hover:text-slate-700'}`}
+                        >
+                          <ThumbsUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Unhelpful answer"
+                          onClick={() => sendFeedback(m.id, 'down')}
+                          className={`p-1 rounded cursor-pointer ${feedbackGiven[m.id] === 'down' ? 'text-rose-700' : 'text-slate-400 hover:text-slate-700'}`}
+                        >
+                          <ThumbsDown className="h-3.5 w-3.5" />
+                        </button>
                       </>
                     )}
                   </div>
@@ -434,14 +527,44 @@ export const AIChatPage: React.FC = () => {
             ))}
           </div>
 
-          {/* Input Bar */}
+          {/* Attachment preview & Input Bar */}
+          {attachedFile && (
+            <div className="flex items-center justify-between rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs text-teal-900">
+              <span>Attached: <strong>{attachedFile.name}</strong></span>
+              <button type="button" onClick={() => setAttachedFile(null)} className="text-rose-700 font-semibold cursor-pointer">
+                Remove
+              </button>
+            </div>
+          )}
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              sendMessage(undefined, editingMsgId);
+              if (attachedFile) {
+                await handleAttachmentSubmit(input.trim());
+              } else {
+                sendMessage(undefined, editingMsgId);
+              }
             }}
             className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3"
           >
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,.docx,.txt,.csv,.json,.png,.jpg,.jpeg,.webp"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) setAttachedFile(f);
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label="Attach file or image"
+              className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer"
+            >
+              <Paperclip className="h-5 w-5 text-slate-600" />
+            </button>
             <button type="button" onClick={startVoiceInput} aria-label="Voice input" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer">
               <Mic className="h-5 w-5 text-[#0D9488]" />
             </button>
@@ -460,11 +583,16 @@ export const AIChatPage: React.FC = () => {
             ) : (
               <>
                 {messages.length >= 2 && (
-                  <button type="button" onClick={regenerateLast} aria-label="Regenerate response" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer">
-                    <RefreshCw className="h-4 w-4" />
-                  </button>
+                  <>
+                    <button type="button" onClick={continueGeneration} className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-slate-100 cursor-pointer">
+                      Continue
+                    </button>
+                    <button type="button" onClick={regenerateLast} aria-label="Regenerate response" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer">
+                      <RefreshCw className="h-4 w-4" />
+                    </button>
+                  </>
                 )}
-                <button type="submit" disabled={!input.trim()} className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1E36] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">
+                <button type="submit" disabled={!input.trim() && !attachedFile} className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1E36] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">
                   <Send className="h-4 w-4" /> Send
                 </button>
               </>
