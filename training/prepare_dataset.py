@@ -12,9 +12,8 @@ import json
 import os
 import random
 import re
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
-from datasets import load_dataset
 from sklearn.model_selection import GroupShuffleSplit
 
 CLASSES_10 = [
@@ -129,6 +128,8 @@ def prepare_all_datasets(out_dir: str = "datasets", max_sciq: int = 3200, seed: 
     raw_records: List[Dict] = []
 
     # 1. Load allenai/sciq
+    from datasets import load_dataset
+
     ds = load_dataset("allenai/sciq", split="train")
     for row in ds:
         q = normalize_text(row.get("question", ""))
