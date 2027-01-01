@@ -1,78 +1,130 @@
-# VoiceMate AI — Six-Module Generative AI & AI Platform Engineering Project
+# VoiceMate AI
 
-**Ask clearly. Explore deeply. Engineer real AI.**
+**Voice-First Study Companion for Visually Impaired Learners: Describing Diagrams, Reading Notes Aloud, and Grounded Research**
 
-VoiceMate AI is an accessibility-first, voice-enabled study companion and full six-module Generative AI workbench built with **React 19, Vite, TypeScript, Tailwind CSS v4, FastAPI, PyTorch, Hugging Face `tokenizers`, `rank-bm25`, scikit-learn, MongoDB (with explicit local dev fallback), ChromaDB, Docker, GitHub Actions, optional AWS Terraform IaC, and MCP**.
+*Learn by listening. Understand by speaking. Ask anything. Research deeply.*
 
----
-
-## Six-Module Syllabus Coverage
-
-| Module | Lab Route | Real Implementation |
-|---|---|---|
-| **I · GenAI & Tokenization** | `/labs/module1` | AI concepts explorer, live discriminative vs generative PyTorch demo, verified model catalog (zero invented pricing), real multilingual **BPE, WordPiece, SentencePiece Unigram**, and project word tokenizers (**English, Telugu, Hindi**), token economics calculator. |
-| **II · Transformer Foundations** | `/labs/module2` | Real `Q, K, V`, dot-product, scaled/masked scores, and softmax attention maps from trained `.pt` checkpoints; next-token logits & entropy; BERT/GPT/T5 live comparison; greedy/temp/top-k/top-p decoding playground; disk training curves. |
-| **III · Embeddings & RAG** | `/module3` | Vector store abstraction (`LocalNumpy`, `ChromaDB`, gated `Atlas Vector Search`, gated `Supabase pgvector`), PDF/DOCX/TXT/CSV/JSON ingestion, collections & user-owned delete, `BM25` vs `TF-IDF` vs `Dense`, HNSW/IVF benchmark, strict citation verification, **Hit Rate@K, MRR, NDCG@K**. |
-| **IV · Prompt Engineering** | `/labs/module4` | Prompt builder (zero-shot, few-shot, role, dynamic example selection, context isolation, step-summary CoT awareness), version control with unified diffs & restore, regression tests, Pydantic structured outputs with retry/fallback, allow-listed safe tools, human eval + **Cohen's Kappa**, 14-vector injection red-team suite. |
-| **V · Fine-Tuning & Adaptation** | `/labs/module5` | Adaptation comparison matrix, RAM/VRAM feasibility estimator (16 GB CPU vs Colab GPU), live dataset & **OpenFrontier-10K** audit, separate local CPU vs Colab QLoRA configs, conceptual alignment + **interactive DPO loss math**, resumable PyTorch LoRA checkpoint smoke proof, base-vs-fine-tuned disk metrics. |
-| **VI · AI Platform Engineering** | `/labs/module6` | Policy-based model selector, privacy-first observability (SHA-256 prompt hashing + PII redaction + optional Langfuse/LangSmith hooks), retry/backoff, circuit breakers, Admin kill switch, HITL queue, **MCP JSON-RPC 2.0** server (HTTP + stdio), non-root Dockerfiles, GitHub Actions CI/Security, optional least-privilege AWS Terraform IaC (`enable_ec2=false`). |
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](services/api_gateway/main.py)
+[![React + TypeScript](https://img.shields.io/badge/Frontend-React%2019%20%2B%20TypeScript-0F1E36.svg)](frontend/package.json)
+[![PyTorch](https://img.shields.io/badge/AI-PyTorch%20%2B%20Transformers-EE4C2C.svg)](ml/module2/models.py)
 
 ---
 
-## Quick Start (Local CPU-Only Laptop)
+## Overview & Problem Statement
 
-### Backend (Unified Single-Process Server)
-```powershell
-python -m venv --system-site-packages .venv
-.venv\Scripts\python.exe -m pip install pytest pytest-asyncio pydantic-settings argon2-cffi PyJWT pypdf pymongo motor tiktoken tokenizers rank-bm25
-.venv\Scripts\python.exe run_local.py
+Visually impaired students face major barriers when studying PDFs, diagrams, lecture videos, and mathematical derivations. VoiceMate AI is an accessibility-first (WCAG 2.2 AA), voice-driven AI learning platform and six-module Generative AI engineering system (**25CS2207E**) combining:
+
+- **Voice Assistant & Document Reader**: Keyboard-accessible TTS, adjustable speech rate, high-contrast theme, and structured audio output.
+- **Hybrid AI Brain (`services/ai_engine`)**: Google Gemini (`gemini-3.5-flash-lite`), Firecrawl v2 live web search/scraping, ChromaDB RAG, safe AST math evaluation, and local `Qwen/Qwen2.5-0.5B-Instruct` (+ OpenFrontier-10K LoRA fallback).
+- **Six Interactive Academic AI Labs (`services/labs_service`, `services/platform_ops`)**: Live tokenization, Transformer attention inspection, hybrid RAG benchmarks, prompt security & tool calling, LoRA fine-tuning, and MLOps/MCP.
+
+---
+
+## Six Academic Modules (25CS2207E)
+
+| Module | Topic | Key Features | Location |
+|---|---|---|---|
+| **Module I** | GenAI & Tokenization | Multilingual tokenizers (`Qwen2.5 BPE`, `WordPiece`, `Word`; EN/HI/TE), model catalog, token economics | [module1_lab.py](services/labs_service/module1_lab.py) |
+| **Module II** | Foundations of Gen Models | Real `Q/K/V` attention weights on custom PyTorch Encoder, Decoder, and Seq2Seq models + decoding playground | [module2_lab.py](services/labs_service/module2_lab.py), [models.py](ml/module2/models.py) |
+| **Module III** | Embeddings, Vectors & RAG | PDF/DOCX/TXT/CSV/JSON ingestion, TF-IDF/BM25 vs dense, Flat vs IVF, ChromaDB/pgvector, Hit@5/MRR/NDCG@5 | [module3_lab.py](services/labs_service/module3_lab.py), [vector_stores.py](services/module3_service/vector_stores.py) |
+| **Module IV** | Prompt Engineering & ICL | Versioning diff/restore, Pydantic structured output repair, allow-listed tools, 14-vector injection red-team | [module4_lab.py](services/labs_service/module4_lab.py) |
+| **Module V** | Fine-Tuning & Adaptation | OpenFrontier-10K (`10,051` raw / `8,624` clean), MacBook M3 MPS LoRA, Colab GPU config, DPO loss math | [module5_lab.py](services/labs_service/module5_lab.py), [train_openfrontier.py](training/train_openfrontier.py) |
+| **Module VI** | AI Platform Engineering | Policy router, PII-safe observability, circuit breakers, Admin kill switch, HITL queue, MCP JSON-RPC 2.0, Docker, CI, Terraform | [reliability.py](services/platform_ops/reliability.py), [mcp_server.py](services/platform_ops/mcp_server.py) |
+
+---
+
+## Project Structure
+
+```text
+VoiceMate-Ai/
+├── frontend/                  # React 19 + Vite 6 + TypeScript + Tailwind v4 UI
+├── services/
+│   ├── api_gateway/           # Unified FastAPI gateway, rate limiting, CORS
+│   ├── auth_service/          # JWT + Argon2 auth & RBAC (student/mentor/admin)
+│   ├── ai_engine/             # Gemini provider, Firecrawl v2, router, AST math, search
+│   ├── labs_service/          # Modules I–V interactive lab APIs
+│   ├── platform_ops/          # Module VI observability, reliability, MCP server
+│   ├── module1_service/       # Multimodal AI (text, Whisper audio, video, BLIP+OCR image)
+│   ├── module2_service/       # Custom PyTorch Transformer inference
+│   ├── module3_service/       # RAG engine, study notes, document compare, vector stores
+│   └── module4_service/       # Offline Qwen2.5-0.5B + LoRA service
+├── backend/app/database/      # Async MongoDB driver & health checks
+├── ml/ & training/            # Custom Transformers & OpenFrontier-10K training/eval scripts
+├── datasets/ & checkpoints/   # Dataset manifests, processed splits, trained weights
+├── docker/ & terraform/       # Non-root Dockerfiles, Compose dev/prod, gated AWS IaC
+├── .github/                   # CI/security workflows, Issue & PR templates
+├── docs/                      # Architecture, module guides, audit, & viva documentation
+├── scripts/                   # Safe GitHub sync helper (scripts/sync_github.sh)
+├── tests/                     # Automated unit & integration tests (pytest)
+└── run_local.py               # Single-process local runner mounting all services
 ```
-- API Docs: `http://127.0.0.1:8000/docs`
-- Health Probe: `http://127.0.0.1:8000/api/v1/health/database` (honestly reports `mongodb` vs `local_sqlite_dev_fallback`)
-
-### Frontend
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-- Open `http://localhost:5173`
-
-### Demo Accounts (Development Only)
-- **Student:** `student@voicemate.ai` / `Student@123!`
-- **Mentor:** `mentor@voicemate.ai` / `Mentor@123!`
-- **Admin:** `admin@voicemate.ai` / `Admin@123!`
-
-*(Disable demo seeding in production via `SEED_DEMO_USERS=false` in `.env.production`.)*
 
 ---
 
-## Testing
-```powershell
-.venv\Scripts\python.exe -m pytest tests/test_six_modules.py -v
+## Quick Start
+
+### 1. Environment Setup
+```bash
+cp .env.example .env
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cd frontend && npm install && cd ..
+```
+Configure `.env` with your local `MONGODB_URI` (or local `mongod`), `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, and `FIRECRAWL_API_KEY`. Never commit `.env`.
+
+### 2. Run Locally
+```bash
+# Option A: Unified local backend + Vite frontend
+.venv/bin/python run_local.py
+cd frontend && npm run dev
+
+# Option B: Docker Compose (dev / prod)
+docker compose -f docker/docker-compose.dev.yml up --build
+```
+- **Frontend**: `http://localhost:5173`
+- **API Docs**: `http://localhost:8000/docs`
+
+### Demo Logins (`.env`)
+- **Student**: `student@voicemate.ai` / `Student@123!`
+- **Mentor**: `mentor@voicemate.ai` / `Mentor@123!`
+- **Admin**: `admin@voicemate.ai` / `Admin@123!`
+
+---
+
+## OpenFrontier-10K Training & RAG
+
+```bash
+# Download, validate, preprocess, train (MacBook M3 MPS), and evaluate
+.venv/bin/python training/download_openfrontier.py
+.venv/bin/python training/validate_openfrontier.py
+.venv/bin/python training/preprocess_openfrontier.py
+.venv/bin/python training/train_openfrontier.py --mode full --resume auto
+.venv/bin/python training/evaluate_openfrontier.py --limit 12
+```
+
+---
+
+## Testing & Verification
+
+```bash
+# Backend & integration test suite (30 passed, 0 failed)
+.venv/bin/pytest tests/test_six_modules.py tests/test_ultimate_platform.py tests/test_firecrawl_gemini_integration.py -v
+
+# Frontend TypeScript & Vite production build
 cd frontend && npm run build
 ```
 
 ---
 
-## Docker (Non-Root, Healthchecked)
-```bash
-docker compose -f docker/docker-compose.dev.yml up --build
-```
-Production template: `docker/docker-compose.prod.yml` + `.env.production.example`.
-
-## Optional Cloud GPU Training & AWS Terraform
-- **Colab GPU QLoRA Config:** `training/configs/openfrontier_colab_gpu.yaml` (gated behind `require_cuda: true`).
-- **AWS Terraform IaC:** `terraform/` (see `terraform/README_COST_WARNING.md` — **do not apply without reviewing AWS cost estimates**).
-
----
-
 ## Documentation Index
-- [Project Audit](docs/PROJECT_AUDIT.md)
-- [Syllabus Coverage Matrix](docs/SYLLABUS_COVERAGE_MATRIX.md)
-- [Missing Features & Bug Log](docs/MISSING_FEATURES.md)
-- [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Module Completion Matrix](docs/MODULE_COMPLETION_MATRIX.md)
+- [Repository Audit](docs/REPOSITORY_AUDIT.md) & [Cleanup Report](docs/REPOSITORY_CLEANUP_REPORT.md)
 - [Project Architecture](docs/PROJECT_ARCHITECTURE.md)
-- [Viva Preparation & Demo Script](docs/VIVA_PREPARATION.md)
-- [Rubric Evidence Matrix](docs/RUBRIC_EVIDENCE_MATRIX.md)
-- [Module I](docs/MODULE_I_EXPLANATION.md) · [Module II](docs/MODULE_II_EXPLANATION.md) · [Module III](docs/MODULE_III_EXPLANATION.md) · [Module IV](docs/MODULE_IV_EXPLANATION.md) · [Module V](docs/MODULE_V_EXPLANATION.md) · [Module VI](docs/MODULE_VI_EXPLANATION.md)
+- [Demonstration Script](docs/DEMONSTRATION_SCRIPT.md) & [Viva Preparation](docs/VIVA_PREPARATION.md)
+- [Testing Report](docs/TESTING_REPORT.md) & [Prompt Evaluation](docs/PROMPT_EVALUATION.md)
+- [GitHub Team Workflow](docs/GITHUB_TEAM_WORKFLOW.md) & [Limitations & Future Work](docs/LIMITATIONS_AND_FUTURE_WORK.md)
+
+## Contributing & License
+See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the [MIT License](LICENSE).
