@@ -1,0 +1,87 @@
+{
+  "generated_at": "2027-01-01T16:12:43.029878+00:00",
+  "total_questions": 100,
+  "routing_accuracy": 0.91,
+  "by_group": {
+    "institution": {
+      "total": 20,
+      "routed_correctly": 12
+    },
+    "syllabus": {
+      "total": 20,
+      "routed_correctly": 20
+    },
+    "academic": {
+      "total": 20,
+      "routed_correctly": 20
+    },
+    "general": {
+      "total": 20,
+      "routed_correctly": 19
+    },
+    "web_research": {
+      "total": 10,
+      "routed_correctly": 10
+    },
+    "uploaded_docs": {
+      "total": 10,
+      "routed_correctly": 10
+    }
+  },
+  "live_sample_results": [
+    {
+      "query": "Give me details about Saint Joseph's School, Banka.",
+      "route": "web",
+      "category": "educational_institution",
+      "model_used": "google/gemini-3.5-flash-lite",
+      "citation_count": 0,
+      "latency_ms": 5435.5,
+      "answer_preview": "Hello! I am VoiceMate AI, your intelligent assistant. Below is an overview of **Saint Joseph's School, Banka**, based on general educational and institutional knowledge. --- ### Ge"
+    },
+    {
+      "query": "Explain KL University and its B.Tech CSE programme.",
+      "route": "web",
+      "category": "syllabus_curriculum",
+      "model_used": "google/gemini-3.5-flash-lite",
+      "citation_count": 0,
+      "latency_ms": 6977.6,
+      "answer_preview": "Hello! I am **VoiceMate AI**, your intelligent and helpful general-purpose AI assistant. Here is a comprehensive overview of **KL University** and its **B.Tech Computer Science and"
+    },
+    {
+      "query": "What is the syllabus for B.Tech CSE 2nd year?",
+      "route": "web",
+      "category": "syllabus_curriculum",
+      "model_used": "google/gemini-3.5-flash-lite",
+      "citation_count": 0,
+      "latency_ms": 2004.1,
+      "answer_preview": "Hello! I am VoiceMate AI, your intelligent assistant. Below is a structured, comprehensive overview of a standard B.Tech Computer Science and Engineering (CSE) 2nd Year curriculum "
+    },
+    {
+      "query": "Explain the complete DBMS syllabus.",
+      "route": "web",
+      "category": "syllabus_curriculum",
+      "model_used": "google/gemini-3.5-flash-lite",
+      "citation_count": 0,
+      "latency_ms": 2110.6,
+      "answer_preview": "Hello! I am VoiceMate AI, your intelligent assistant. Below is a comprehensive, well-structured guide to the standard curriculum for a **Database Management Systems (DBMS)** course"
+    },
+    {
+      "query": "What are the subjects in B.Tech ECE?",
+      "route": "web",
+      "category": "syllabus_curriculum",
+      "model_used": "google/gemini-3.5-flash-lite",
+      "citation_count": 0,
+      "latency_ms": 2112.3,
+      "answer_preview": "Hello! I am VoiceMate AI, your intelligent general-purpose AI assistant. Here is a well-structured breakdown of the subjects typically found in a Bachelor of Technology (B.Tech) in"
+    },
+    {
+      "query": "Explain photosynthesis in simple language.",
+      "route": "general",
+      "category": "academic",
+      "model_used": "groq/openai/gpt-oss-120b",
+      "citation_count": 0,
+      "latency_ms": 2017.4,
+      "answer_preview": "**Photosynthesis \u2013 How Plants Make Their Own Food** --- ## 1. What is photosynthesis? - **Definition:** A natural process that lets green plants, algae, and some bacteria turn sunl"
+    }
+  ]
+}

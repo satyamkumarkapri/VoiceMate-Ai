@@ -119,12 +119,13 @@ cd frontend && npm run build
 ---
 
 ## Documentation Index
-- [Module Completion Matrix](docs/MODULE_COMPLETION_MATRIX.md)
-- [Repository Audit](docs/REPOSITORY_AUDIT.md) & [Cleanup Report](docs/REPOSITORY_CLEANUP_REPORT.md)
-- [Project Architecture](docs/PROJECT_ARCHITECTURE.md)
-- [Demonstration Script](docs/DEMONSTRATION_SCRIPT.md) & [Viva Preparation](docs/VIVA_PREPARATION.md)
-- [Testing Report](docs/TESTING_REPORT.md) & [Prompt Evaluation](docs/PROMPT_EVALUATION.md)
-- [GitHub Team Workflow](docs/GITHUB_TEAM_WORKFLOW.md) & [Limitations & Future Work](docs/LIMITATIONS_AND_FUTURE_WORK.md)
+- [Documentation Hub](docs/README.md)
+- [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) & [AI Provider Architecture](docs/architecture/AI_PROVIDER_ARCHITECTURE.md)
+- [Local Setup](docs/setup/LOCAL_SETUP.md) & [Deployment Guide](docs/setup/DEPLOYMENT_GUIDE.md)
+- [Real AI Transformation Report](reports/REAL_AI_TRANSFORMATION_REPORT.md) & [Cleanup Report](reports/REPOSITORY_CLEANUP_REPORT.md)
+- [Demonstration Script](docs/academic/DEMONSTRATION_SCRIPT.md) & [Viva Preparation](docs/academic/VIVA_PREPARATION.md)
+- [Final Test Report](reports/FINAL_TEST_REPORT.md) & [Model Evaluation](docs/evaluation/MODEL_EVALUATION.md)
+- [GitHub Team Workflow](docs/development/GITHUB_TEAM_WORKFLOW.md) & [Known Limitations](docs/evaluation/KNOWN_LIMITATIONS.md)
 
 ## Contributing & License
 See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the [MIT License](LICENSE).

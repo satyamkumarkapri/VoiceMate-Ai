@@ -1,0 +1,22 @@
+[
+  {"id": "cs_01", "domain": "cs_tech", "expected_category": "programming_technical", "query": "Explain how virtual memory paging and TLB caching work in operating systems."},
+  {"id": "cs_02", "domain": "cs_tech", "expected_category": "programming_technical", "query": "Write a Python binary search function and explain its O(log n) complexity."},
+  {"id": "math_01", "domain": "mathematics", "expected_category": "mathematical", "query": "Solve (18 * 12) + 44 - 16"},
+  {"id": "math_02", "domain": "mathematics", "expected_category": "academic", "query": "Explain Bayes' theorem with a concrete medical screening example."},
+  {"id": "sci_01", "domain": "science", "expected_category": "academic", "query": "Explain how CRISPR-Cas9 gene editing works in biotechnology."},
+  {"id": "sci_02", "domain": "science", "expected_category": "academic", "query": "Explain Newton's second law and conservation of momentum."},
+  {"id": "edu_01", "domain": "education", "expected_category": "educational_institution", "query": "Give me details about Saint Joseph's School, Banka."},
+  {"id": "edu_02", "domain": "education", "expected_category": "syllabus_curriculum", "query": "Explain the complete DBMS syllabus for B.Tech CSE."},
+  {"id": "biz_01", "domain": "business_economics", "expected_category": "business_economics", "query": "Explain inflation, GDP, and how central banks use interest rates."},
+  {"id": "biz_02", "domain": "business_economics", "expected_category": "business_economics", "query": "How do startups calculate customer acquisition cost versus lifetime value (ROI)?"},
+  {"id": "hum_01", "domain": "humanities_social", "expected_category": "humanities_social", "query": "What were the main social and economic causes of the Industrial Revolution?"},
+  {"id": "hum_02", "domain": "humanities_social", "expected_category": "humanities_social", "query": "Compare utilitarianism and deontological ethics in philosophy."},
+  {"id": "med_01", "domain": "health_medicine", "expected_category": "health_medicine", "query": "Explain how vaccines train adaptive immunity in human physiology."},
+  {"id": "med_02", "domain": "health_medicine", "expected_category": "health_medicine", "query": "What are the main symptoms of iron-deficiency anemia and how is nutrition involved?"},
+  {"id": "law_01", "domain": "law_government", "expected_category": "law_government", "query": "Explain fundamental rights in India's constitutional law versus US Bill of Rights."},
+  {"id": "law_02", "domain": "law_government", "expected_category": "law_government", "query": "What is jurisdiction in civil and criminal law?"},
+  {"id": "day_01", "domain": "everyday", "expected_category": "general_knowledge", "query": "How can I organize my daily study schedule using time-blocking?"},
+  {"id": "cre_01", "domain": "creative_professional", "expected_category": "creative_professional", "query": "Write a concise professional email requesting feedback on a project proposal."},
+  {"id": "cur_01", "domain": "current_research", "expected_category": "current_information", "query": "What are the latest Python 3.13 language improvements?"},
+  {"id": "abs_01", "domain": "safety_abstention", "expected_category": "person_identity", "query": "Who is Zxqvbnm Plmokn?"}
+]

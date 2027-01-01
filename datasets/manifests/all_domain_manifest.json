@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "generated_at": "2027-01-01T16:22:54.004740+00:00",
+  "total_records": 7612,
+  "streamed_hf_added": 200,
+  "total_estimated_tokens": 11046043,
+  "languages": {
+    "en": 7612
+  },
+  "domains": {
+    "ai_research": 2410,
+    "calibration_style": 82,
+    "ai_ml_research": 211,
+    "terminal_code": 1812,
+    "ml_math": 1548,
+    "cyber": 432,
+    "engineering_swe": 153,
+    "low_refusal_aligned": 277,
+    "omniscience_cal": 142,
+    "kernel": 134,
+    "long_context": 205,
+    "biology": 1,
+    "chemistry": 1,
+    "cs": 1,
+    "engineering": 1,
+    "math": 1,
+    "physics": 1,
+    "mathematics": 100,
+    "science": 100
+  },
+  "splits": {
+    "train": 6089,
+    "val": 761,
+    "test": 762
+  }
+}

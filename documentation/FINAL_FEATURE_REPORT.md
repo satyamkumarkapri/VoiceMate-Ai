@@ -1,4 +1,0 @@
-# VoiceMate AI – Final Feature Report
-
-- **23 Functional Pages**: Landing, Login, Register, Forgot Password, Student Dashboard (with 6-step Onboarding Modal), Mentor Dashboard, Admin Dashboard (analytics + model registry + feedback review), Voice Assistant (waveform, status badges, spoken command routing), Document Reader (PDF/DOCX/TXT/Image OCR, sentence highlighting, outline, summarize, term explain, section Q&A), Uploaded Documents, Diagram Description (type, title, relationships, click-to-explain labels, follow-up Q&A), Lecture Summarizer, Module 1–4 Workspaces, Model Training, Evaluation, Learning History, Student Profile, Settings, Accessibility Preferences, and Help & Support.
-- **Design System**: `frontend/src/components/ui/index.tsx` (`Button`, `Card`, `Skeleton`, `StatusBadge`, `Modal`), Cream/Navy/Teal/Olive-Green palette, Light/Dark/High-Contrast themes, and Reduced Motion.

@@ -78,7 +78,7 @@ def _serialize_user(doc: dict) -> UserPublic:
 
 async def seed_demo_users() -> None:
     settings = get_settings()
-    if not settings.SEED_DEMO_USERS:
+    if settings.APP_ENV.lower() == "production" or not settings.SEED_DEMO_USERS:
         return
     db = await ensure_database_ready()
     users = db["users"]

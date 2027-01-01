@@ -274,6 +274,11 @@ class LocalRAGPlatform:
         if not pages:
             raise ValueError("No readable text could be extracted from this file.")
 
+        from services.ai_engine.syllabus_engine import syllabus_index
+
+        full_doc_text = "\n".join(p[1] for p in pages)
+        syllabus_meta = syllabus_index.index_document(owner_id, filename, full_doc_text)
+
         ids: List[str] = []
         texts: List[str] = []
         metas: List[Dict[str, Any]] = []
@@ -291,6 +296,11 @@ class LocalRAGPlatform:
                         "extraction_method": method,
                         "owner_id": owner_id,
                         "collection": collection,
+                        "institution": syllabus_meta.get("institution", ""),
+                        "programme": syllabus_meta.get("programme", ""),
+                        "branch": syllabus_meta.get("branch", ""),
+                        "semester": syllabus_meta.get("semester", ""),
+                        "regulation": syllabus_meta.get("regulation", ""),
                     }
                 )
 
@@ -305,6 +315,7 @@ class LocalRAGPlatform:
             "chunk_overlap": chunk_overlap,
             "embedding_backend": emb_backend,
             "vector_store": self.store.backend_id,
+            "syllabus_metadata": syllabus_meta,
         }
 
     def compare_retrieval_methods(

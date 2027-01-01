@@ -157,13 +157,46 @@ async def universal_web_search(query: str, include_academic: bool = True, limit:
             seen_urls.add(u)
             web_results.append(item)
 
-    ranked_web = firecrawl_service.rank_results(query, web_results)[:limit]
+    ranked_web = firecrawl_service.rank_results(query, web_results)
+    ranked_web.sort(key=_education_domain_boost, reverse=True)
+    ranked_web = ranked_web[:limit]
     status = "ok" if (ranked_web or academic) else "unavailable"
     return {
         "status": status,
         "web_results": ranked_web,
         "academic_results": academic,
     }
+
+
+def build_education_search_queries(query: str, category: str, edu_ctx: Dict) -> List[str]:
+    """Strip conversational fluff and build targeted official-source search queries."""
+    cleaned = re.sub(
+        r"^(?:give me details about|tell me about|explain|what is the|what are the|describe|compare)\s+",
+        "",
+        query.strip().rstrip("?.!"),
+        flags=re.I,
+    ).strip()
+    queries: List[str] = []
+    inst = edu_ctx.get("institution")
+    if inst:
+        queries.append(inst)
+        if category == "syllabus_curriculum":
+            parts = [inst, edu_ctx.get("programme") or "", edu_ctx.get("branch") or "", "syllabus official"]
+            queries.append(" ".join(p for p in parts if p).strip())
+        else:
+            queries.append(f"{inst} official website")
+    if cleaned and cleaned not in queries:
+        queries.append(cleaned)
+    return queries[:3]
+
+
+def _education_domain_boost(item: Dict) -> int:
+    d = (item.get("domain") or "").lower()
+    if any(d.endswith(sfx) for sfx in (".edu", ".ac.in", ".gov", ".gov.in", ".nic.in")):
+        return 3
+    if d.endswith(".org") or "wikipedia.org" in d:
+        return 2
+    return 0
 
 
 def decompose_research_query(query: str) -> List[str]:

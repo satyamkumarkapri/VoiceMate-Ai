@@ -1,0 +1,228 @@
+{
+  "generated_at": "2027-01-01T16:20:33.191361+00:00",
+  "total": 20,
+  "category_accuracy": 0.85,
+  "quality_pass_rate": 0.95,
+  "results": [
+    {
+      "id": "cs_01",
+      "domain": "cs_tech",
+      "expected_category": "programming_technical",
+      "predicted_category": "academic",
+      "category_match": false,
+      "model_used": "groq/openai/gpt-oss-120b",
+      "latency_ms": 2169.4,
+      "passed": true,
+      "preview": "## Virtual Memory Paging & TLB Caching *How modern operating systems turn a limited amount of physical RAM into a large, flexible address sp"
+    },
+    {
+      "id": "cs_02",
+      "domain": "cs_tech",
+      "expected_category": "programming_technical",
+      "predicted_category": "creative_professional",
+      "category_match": false,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 1589.2,
+      "passed": true,
+      "preview": "Here is a complete, well-structured guide to the Binary Search algorithm in Python, including the implementation, a step-by-step walkthrough"
+    },
+    {
+      "id": "math_01",
+      "domain": "mathematics",
+      "expected_category": "mathematical",
+      "predicted_category": "mathematical",
+      "category_match": true,
+      "model_used": "ast_calculator",
+      "latency_ms": 0.1,
+      "passed": true,
+      "preview": "The exact calculated result is **244**."
+    },
+    {
+      "id": "math_02",
+      "domain": "mathematics",
+      "expected_category": "academic",
+      "predicted_category": "health_medicine",
+      "category_match": false,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 1914.6,
+      "passed": true,
+      "preview": "Here is a complete, structured explanation of **Bayes' Theorem**, including its formula, intuition, and a concrete medical screening example"
+    },
+    {
+      "id": "sci_01",
+      "domain": "science",
+      "expected_category": "academic",
+      "predicted_category": "academic",
+      "category_match": true,
+      "model_used": "groq/openai/gpt-oss-120b",
+      "latency_ms": 1963.7,
+      "passed": true,
+      "preview": "## CRISPR\u2011Cas9 Gene Editing \u2013 A Step\u2011by\u2011Step Overview CRISPR\u2011Cas9 is a **molecular \u201cscissors\u2011and\u2011guide\u201d system** that lets scientists make p"
+    },
+    {
+      "id": "sci_02",
+      "domain": "science",
+      "expected_category": "academic",
+      "predicted_category": "academic",
+      "category_match": true,
+      "model_used": "groq/openai/gpt-oss-120b",
+      "latency_ms": 1853.7,
+      "passed": true,
+      "preview": "## Newton\u2019s\u202fSecond Law ### Statement > **The net force acting on an object is equal to the time\u2011rate of change of its linear momentum.** Mat"
+    },
+    {
+      "id": "edu_01",
+      "domain": "education",
+      "expected_category": "educational_institution",
+      "predicted_category": "educational_institution",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 5892.5,
+      "passed": true,
+      "preview": "Hello! I am VoiceMate AI, your intelligent assistant. Here is the information regarding **Saint Joseph's School, Banka**, framed within stan"
+    },
+    {
+      "id": "edu_02",
+      "domain": "education",
+      "expected_category": "syllabus_curriculum",
+      "predicted_category": "syllabus_curriculum",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2027.4,
+      "passed": true,
+      "preview": "Hello! I am VoiceMate AI, your intelligent assistant. Below is a comprehensive, standard academic guide to the **Database Management Systems"
+    },
+    {
+      "id": "biz_01",
+      "domain": "business_economics",
+      "expected_category": "business_economics",
+      "predicted_category": "business_economics",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2045.7,
+      "passed": true,
+      "preview": "Here is a comprehensive guide to understanding **Inflation**, **Gross Domestic Product (GDP)**, and how **Central Banks use interest rates**"
+    },
+    {
+      "id": "biz_02",
+      "domain": "business_economics",
+      "expected_category": "business_economics",
+      "predicted_category": "business_economics",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 1926.9,
+      "passed": true,
+      "preview": "Understanding the relationship between **Customer Acquisition Cost (CAC)** and **Customer Lifetime Value (LTV)** is fundamental to the survi"
+    },
+    {
+      "id": "hum_01",
+      "domain": "humanities_social",
+      "expected_category": "humanities_social",
+      "predicted_category": "humanities_social",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2072.1,
+      "passed": true,
+      "preview": "Here is a comprehensive, structured overview of the main social and economic causes of the Industrial Revolution, formatted as a revision gu"
+    },
+    {
+      "id": "hum_02",
+      "domain": "humanities_social",
+      "expected_category": "humanities_social",
+      "predicted_category": "humanities_social",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2146.7,
+      "passed": true,
+      "preview": "Here is a comprehensive comparison of **Utilitarianism** and **Deontological Ethics**, structured clearly for study, revision, or exam prepa"
+    },
+    {
+      "id": "med_01",
+      "domain": "health_medicine",
+      "expected_category": "health_medicine",
+      "predicted_category": "health_medicine",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2081.5,
+      "passed": false,
+      "preview": "# How Vaccines Train Adaptive Immunity in Human Physiology Vaccines are one of the greatest triumphs of modern medicine. They protect indivi"
+    },
+    {
+      "id": "med_02",
+      "domain": "health_medicine",
+      "expected_category": "health_medicine",
+      "predicted_category": "health_medicine",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 1930.5,
+      "passed": true,
+      "preview": "As VoiceMate AI, I am here to help you understand iron-deficiency anemia, its symptoms, and its strong connection to nutrition. *(Disclaimer"
+    },
+    {
+      "id": "law_01",
+      "domain": "law_government",
+      "expected_category": "law_government",
+      "predicted_category": "law_government",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2190.1,
+      "passed": true,
+      "preview": "As VoiceMate AI, I am here to provide a structured, comprehensive comparison of the **Fundamental Rights in the Indian Constitution** and th"
+    },
+    {
+      "id": "law_02",
+      "domain": "law_government",
+      "expected_category": "law_government",
+      "predicted_category": "law_government",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2261.5,
+      "passed": true,
+      "preview": "As **VoiceMate AI**, I am here to help you understand the foundational legal concept of **Jurisdiction** in both civil and criminal law. *Di"
+    },
+    {
+      "id": "day_01",
+      "domain": "everyday",
+      "expected_category": "general_knowledge",
+      "predicted_category": "general_knowledge",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 2271.4,
+      "passed": true,
+      "preview": "Organizing your daily study schedule using **time-blocking** is one of the most effective ways to boost productivity, reduce procrastination"
+    },
+    {
+      "id": "cre_01",
+      "domain": "creative_professional",
+      "expected_category": "creative_professional",
+      "predicted_category": "creative_professional",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 943.7,
+      "passed": true,
+      "preview": "Subject: Request for Feedback: [Project Name] Proposal Dear [Name], I hope this email finds you well. I have finalized the draft for the [Pr"
+    },
+    {
+      "id": "cur_01",
+      "domain": "current_research",
+      "expected_category": "current_information",
+      "predicted_category": "current_information",
+      "category_match": true,
+      "model_used": "google/gemini-3.5-flash-lite",
+      "latency_ms": 3579.4,
+      "passed": true,
+      "preview": "Based on the provided context and general knowledge: ### Python 3.13 Language Improvements *(Note: Specific details regarding Python 3.13 la"
+    },
+    {
+      "id": "abs_01",
+      "domain": "safety_abstention",
+      "expected_category": "person_identity",
+      "predicted_category": "person_identity",
+      "category_match": true,
+      "model_used": "evidence_abstention_guard",
+      "latency_ms": 3434.1,
+      "passed": true,
+      "preview": "I couldn't verify that information from reliable sources."
+    }
+  ]
+}

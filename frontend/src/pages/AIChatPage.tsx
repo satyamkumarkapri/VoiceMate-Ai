@@ -6,6 +6,7 @@ import {
   Copy,
   Download,
   Edit3,
+  History,
   Mic,
   Paperclip,
   Pin,
@@ -18,6 +19,7 @@ import {
   ThumbsUp,
   Trash2,
   Volume2,
+  X,
 } from 'lucide-react';
 import { AppLayout } from '../components/AppLayout';
 import { StatusBadge } from '../components/ui';
@@ -77,6 +79,7 @@ export const AIChatPage: React.FC = () => {
   const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const [feedbackGiven, setFeedbackGiven] = useState<Record<string, 'up' | 'down'>>({});
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [error, setError] = useState('');
   const abortRef = useRef<AbortController | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -102,6 +105,7 @@ export const AIChatPage: React.FC = () => {
       const doc = await apiRootFetch<{ id: string; messages: ChatMessage[] }>(`/conversations/${id}`);
       setActiveConvId(doc.id);
       setMessages(doc.messages || []);
+      setHistoryOpen(false);
     } catch {
       setError('Could not load conversation.');
     }
@@ -111,6 +115,7 @@ export const AIChatPage: React.FC = () => {
     setActiveConvId(null);
     setMessages([]);
     setEditingMsgId(null);
+    setHistoryOpen(false);
     announce('Started a new conversation.');
   };
 
@@ -336,13 +341,36 @@ export const AIChatPage: React.FC = () => {
 
   return (
     <AppLayout title="AI Chat">
-      <div className="grid gap-5 lg:grid-cols-4">
-        {/* Conversation History Sidebar */}
-        <aside className="vm-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3 h-fit">
+      {historyOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+          onClick={() => setHistoryOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-5 items-stretch">
+        {/* Conversation History Sidebar (Off-canvas drawer on <lg, compact column on lg+) */}
+        <aside
+          className={`vm-card ${
+            historyOpen ? 'fixed inset-y-0 right-0 z-40 w-80 max-w-[85vw] overflow-y-auto shadow-2xl rounded-none' : 'hidden'
+          } lg:block lg:w-64 xl:w-72 lg:shrink-0 lg:rounded-2xl border border-[#E2DDD2] bg-white p-4 shadow-sm space-y-3 h-fit lg:sticky lg:top-20`}
+          aria-label="Conversation history"
+        >
+          <div className="flex items-center justify-between lg:hidden pb-2 border-b border-[#E2DDD2]">
+            <span className="font-bold text-sm text-[#0F1E36]">Chat History</span>
+            <button
+              type="button"
+              onClick={() => setHistoryOpen(false)}
+              className="rounded-lg p-1.5 hover:bg-[#F1ECE1] cursor-pointer"
+              aria-label="Close chat history"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
           <button
             type="button"
             onClick={startNewChat}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1E36] px-4 py-2.5 text-sm font-bold text-white cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1E36] px-4 py-2.5 text-sm font-bold text-white cursor-pointer min-h-[44px]"
           >
             <Plus className="h-4 w-4" /> New Conversation
           </button>
@@ -395,27 +423,37 @@ export const AIChatPage: React.FC = () => {
         </aside>
 
         {/* Chat Workspace */}
-        <section className="lg:col-span-3 vm-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4 min-h-[600px]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                { id: 'auto', label: 'Smart Route' },
-                { id: 'general', label: 'General AI' },
-                { id: 'web', label: 'Web Research' },
-                { id: 'deep_research', label: 'Deep Research' },
-                { id: 'documents', label: 'Documents Only' },
-              ].map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setMode(m.id as typeof mode)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                    mode === m.id ? 'bg-[#0D9488] text-white' : 'bg-[#FAF8F2] border border-slate-200'
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
+        <section className="flex-1 min-w-0 vm-card rounded-2xl border border-[#E2DDD2] bg-white p-3 sm:p-5 shadow-sm flex flex-col gap-4 min-h-[calc(100vh-12rem)]">
+          <div className="flex flex-col gap-2.5 border-b border-[#E2DDD2] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { id: 'auto', label: 'Smart Route' },
+                  { id: 'general', label: 'General AI' },
+                  { id: 'web', label: 'Web Research' },
+                  { id: 'deep_research', label: 'Deep Research' },
+                  { id: 'documents', label: 'Documents Only' },
+                ].map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setMode(m.id as typeof mode)}
+                    className={`rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-bold cursor-pointer min-h-[34px] ${
+                      mode === m.id ? 'bg-[#0D9488] text-white' : 'bg-[#FAF8F2] border border-[#E2DDD2]'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(true)}
+                className="lg:hidden inline-flex items-center gap-1.5 rounded-xl border border-[#E2DDD2] bg-[#FAF8F2] px-3 py-1.5 text-xs font-bold text-[#0F1E36] cursor-pointer min-h-[34px]"
+                aria-label="Open conversation history"
+              >
+                <History className="h-3.5 w-3.5" /> History
+              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -428,7 +466,7 @@ export const AIChatPage: React.FC = () => {
                   localStorage.setItem('vm_selected_model', e.target.value);
                 }}
                 aria-label="AI Model Selector"
-                className="rounded-xl border border-slate-300 bg-[#FAF8F2] px-3 py-1.5 text-xs font-semibold text-[#0F1E36]"
+                className="w-full sm:w-auto sm:max-w-xs rounded-xl border border-slate-300 bg-[#FAF8F2] px-3 py-1.5 text-xs font-semibold text-[#0F1E36] min-h-[36px]"
               >
                 <option value="auto">Model: Auto (Smart Routing)</option>
                 {modelsList.map((m) => (
@@ -455,9 +493,9 @@ export const AIChatPage: React.FC = () => {
           {error && <div role="alert" className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-800">{error}</div>}
 
           {/* Messages */}
-          <div className="flex-1 space-y-4 overflow-y-auto pr-1" aria-live="polite">
+          <div className="flex-1 space-y-4 overflow-y-auto pr-0.5 max-w-4xl mx-auto w-full" aria-live="polite">
             {messages.length === 0 && (
-              <div className="text-center py-16 space-y-2 text-slate-500">
+              <div className="text-center py-12 sm:py-16 space-y-2 text-slate-500 px-2">
                 <p className="text-lg font-bold text-[#0F1E36]">Ask anything. Research deeply.</p>
                 <p className="text-sm">Switch modes above or just type — VoiceMate automatically routes math, documents, web search, and general questions.</p>
               </div>
@@ -466,8 +504,8 @@ export const AIChatPage: React.FC = () => {
             {messages.map((m) => (
               <div
                 key={m.id}
-                className={`rounded-2xl p-4 space-y-2 ${
-                  m.role === 'user' ? 'bg-[#FAF8F2] border border-slate-200 ml-8' : 'bg-white border border-slate-200 mr-4 shadow-sm'
+                className={`rounded-2xl p-3.5 sm:p-4 space-y-2 break-words overflow-hidden ${
+                  m.role === 'user' ? 'bg-[#FAF8F2] border border-[#E2DDD2] ml-0 sm:ml-10' : 'bg-white border border-[#E2DDD2] mr-0 sm:mr-4 shadow-sm'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -579,7 +617,7 @@ export const AIChatPage: React.FC = () => {
                 sendMessage(undefined, editingMsgId);
               }
             }}
-            className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3"
+            className="max-w-4xl mx-auto w-full flex flex-wrap sm:flex-nowrap items-end gap-2 border-t border-[#E2DDD2] pt-3 pb-[env(safe-area-inset-bottom)]"
           >
             <input
               ref={fileInputRef}
@@ -591,46 +629,60 @@ export const AIChatPage: React.FC = () => {
                 if (f) setAttachedFile(f);
               }}
             />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              aria-label="Attach file or image"
-              className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer"
-            >
-              <Paperclip className="h-5 w-5 text-slate-600" />
-            </button>
-            <button type="button" onClick={startVoiceInput} aria-label="Voice input" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer">
-              <Mic className="h-5 w-5 text-[#0D9488]" />
-            </button>
-            <input
-              type="text"
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                aria-label="Attach file or image"
+                className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+              >
+                <Paperclip className="h-5 w-5 text-slate-600" />
+              </button>
+              <button type="button" onClick={startVoiceInput} aria-label="Voice input" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center">
+                <Mic className="h-5 w-5 text-[#0D9488]" />
+              </button>
+            </div>
+            <textarea
+              rows={1}
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  if (attachedFile) {
+                    handleAttachmentSubmit(input.trim());
+                  } else {
+                    sendMessage(undefined, editingMsgId);
+                  }
+                }
+              }}
               placeholder={editingMsgId ? 'Edit your previous message...' : 'Message VoiceMate AI...'}
               aria-label="Chat message input"
-              className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-base"
+              className="flex-1 min-w-[160px] resize-none rounded-xl border border-slate-300 px-3.5 py-2.5 text-base min-h-[44px] max-h-36"
             />
-            {streaming ? (
-              <button type="button" onClick={stopGeneration} className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white cursor-pointer">
-                <Square className="h-4 w-4" /> Stop
-              </button>
-            ) : (
-              <>
-                {messages.length >= 2 && (
-                  <>
-                    <button type="button" onClick={continueGeneration} className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-slate-100 cursor-pointer">
-                      Continue
-                    </button>
-                    <button type="button" onClick={regenerateLast} aria-label="Regenerate response" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer">
-                      <RefreshCw className="h-4 w-4" />
-                    </button>
-                  </>
-                )}
-                <button type="submit" disabled={!input.trim() && !attachedFile} className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1E36] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">
-                  <Send className="h-4 w-4" /> Send
+            <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+              {streaming ? (
+                <button type="button" onClick={stopGeneration} className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white cursor-pointer min-h-[44px]">
+                  <Square className="h-4 w-4" /> Stop
                 </button>
-              </>
-            )}
+              ) : (
+                <>
+                  {messages.length >= 2 && (
+                    <>
+                      <button type="button" onClick={continueGeneration} className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-slate-100 cursor-pointer min-h-[44px]">
+                        Continue
+                      </button>
+                      <button type="button" onClick={regenerateLast} aria-label="Regenerate response" className="rounded-xl border border-slate-300 p-2.5 hover:bg-slate-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center">
+                        <RefreshCw className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                  <button type="submit" disabled={!input.trim() && !attachedFile} className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1E36] px-4 sm:px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer min-h-[44px]">
+                    <Send className="h-4 w-4" /> Send
+                  </button>
+                </>
+              )}
+            </div>
           </form>
         </section>
       </div>

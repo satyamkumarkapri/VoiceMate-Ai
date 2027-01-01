@@ -5,7 +5,6 @@ import time
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStreamer
 
 from backend.app.providers.base import BaseLLMProvider, ModelCapabilities, ProviderResponse
 from services.shared.config import get_settings
@@ -24,6 +23,8 @@ class LocalOfflineProvider(BaseLLMProvider):
 
     def _load(self):
         if self._model is None:
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+
             s = get_settings()
             if not os.path.exists(s.OFFLINE_MODEL_LOCAL_DIR):
                 raise RuntimeError(f"Local model directory missing: {s.OFFLINE_MODEL_LOCAL_DIR}")
@@ -105,6 +106,8 @@ class LocalOfflineProvider(BaseLLMProvider):
         max_tokens: int = 240,
         temperature: float = 0.0,
     ) -> AsyncGenerator[str, None]:
+        from transformers import TextIteratorStreamer
+
         tok, model = self._load()
         prompt_text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         inputs = tok(prompt_text, return_tensors="pt", truncation=True, max_length=1024)

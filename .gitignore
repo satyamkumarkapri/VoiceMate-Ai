@@ -22,7 +22,9 @@ data/prompts/
 checkpoints/archive/
 checkpoints/*.pt
 checkpoints/openfrontier/
+checkpoints/multi_domain_pilot/
 datasets/raw/
+datasets/all_domain/
 datasets/processed/openfrontier_*.jsonl
 !data/uploads/.gitkeep
 !data/models/.gitkeep

@@ -5,9 +5,13 @@ from typing import Dict, List, Optional
 import httpx
 
 from services.ai_engine.calculator import try_evaluate_math
-from services.ai_engine.classifier import classify_question
+from services.ai_engine.classifier import classify_question, extract_education_context
 from services.ai_engine.llm_provider import llm_provider
-from services.ai_engine.search_engine import decompose_research_query, universal_web_search
+from services.ai_engine.search_engine import (
+    build_education_search_queries,
+    decompose_research_query,
+    universal_web_search,
+)
 from services.ai_engine.verifier import (
     ABSTENTION_MESSAGE,
     assess_evidence,
@@ -143,9 +147,10 @@ async def run_intelligent_answer(
             "model_used": "auth_profile_store",
         }
 
-    # 3. Document RAG (user-scoped)
+    # 3. Document RAG (user-scoped, including uploaded syllabi)
     context_parts: List[str] = []
-    if route in ("documents", "auto"):
+    edu_ctx = extract_education_context(query) if category in ("syllabus_curriculum", "educational_institution") else {}
+    if route in ("documents", "auto") or category in ("syllabus_curriculum", "educational_institution"):
         doc_sources = await query_user_documents(query, auth_header)
         if doc_sources:
             tools_used.append("document_rag")
@@ -160,7 +165,7 @@ async def run_intelligent_answer(
                         "source_type": "document",
                     }
                 )
-                context_parts.append(f"[{len(citations)}] {s['document']} p.{s['page']}: {s['content']}")
+                context_parts.append(f"[{len(citations)}] [Uploaded Document] {s['document']} p.{s['page']}: {s['content']}")
 
     if route == "documents" and not context_parts:
         ev = assess_evidence("uploaded_documents", None, [])
@@ -178,11 +183,16 @@ async def run_intelligent_answer(
 
     # 4. Verified Web Search & Entity Disambiguation
     disambig_meta: Dict = {}
-    if route in ("web", "deep_research"):
+    need_web = route in ("web", "deep_research") and not (
+        category == "syllabus_curriculum" and not edu_ctx.get("institution") and route == "web"
+    )
+    if need_web:
         if route == "deep_research":
             subqs = decompose_research_query(query)[:2]
         elif entity_name:
             subqs = [f'"{entity_name}"', entity_name]
+        elif category in ("syllabus_curriculum", "educational_institution"):
+            subqs = build_education_search_queries(query, category, edu_ctx)
         else:
             subqs = [query]
 
@@ -199,11 +209,18 @@ async def run_intelligent_answer(
                     seen_urls.add(u)
                 raw_items.append(item)
 
-        # Enforce exact entity disambiguation for person queries
-        verified_items, disambig_meta = filter_sources_for_entity(entity_name, raw_items)
+        # Enforce exact entity disambiguation for person queries, and institution-token filtering for institution queries
+        if entity_name:
+            verified_items, disambig_meta = filter_sources_for_entity(entity_name, raw_items)
+        elif edu_ctx.get("institution"):
+            verified_items, disambig_meta = filter_sources_for_entity(edu_ctx["institution"], raw_items)
+        else:
+            verified_items, disambig_meta = raw_items, {"entity_disambiguation": "not_applicable", "rejected_count": 0}
         ev = assess_evidence(category, entity_name, verified_items)
 
-        if not ev["sufficient"]:
+        # Never invent obscure people; abstain if person identity unverified.
+        # For educational institutions & syllabi, fall back to clearly-labeled general academic guidance if web search returned 0 sources.
+        if not ev["sufficient"] and category not in ("syllabus_curriculum", "educational_institution"):
             return {
                 "answer": ABSTENTION_MESSAGE,
                 "route": route,
@@ -230,14 +247,50 @@ async def run_intelligent_answer(
                 }
             )
             body_text = item.get("content") or item["snippet"]
-            context_parts.append(f"[{len(citations)}] {item['title']} ({item['domain']}): {body_text[:600]}")
-    else:
-        ev = assess_evidence(category, entity_name, citations)
+            context_parts.append(f"[{len(citations)}] [Web Source] {item['title']} ({item['domain']}): {body_text[:600]}")
 
-    # 5. Grounded Generation (do not pass stale history into factual entity/web queries)
+        if not verified_items and category in ("syllabus_curriculum", "educational_institution"):
+            ev = {
+                **ev,
+                "sufficient": True,
+                "evidence_level": "general_educational_fallback",
+                "uncertainty_notice": (
+                    "Live official portal retrieval was unavailable; providing general educational context "
+                    "without fabricating institution-specific fees, dates, or regulation-specific claims."
+                ),
+            }
+            if category == "syllabus_curriculum":
+                context_parts.append(
+                    "[General Academic Guidance] No official university syllabus page or uploaded syllabus PDF matched. "
+                    "Provide a clearly labeled Standard Academic Curriculum (unit-by-unit topics) and note that exact "
+                    "units/credits vary by university, branch, semester, and regulation (e.g., R20/R22)."
+                )
+            else:
+                context_parts.append(
+                    "[General Educational Guidance] No live official portal page was retrieved for this institution. "
+                    "Share only well-established general facts if certain, clearly state which specific details (fees, "
+                    "current admission dates, faculty, placements) could not be verified live, and never invent them."
+                )
+    else:
+        if category == "syllabus_curriculum" and not context_parts:
+            context_parts.append(
+                "[General Academic Guidance] No specific university regulation or uploaded syllabus PDF was provided. "
+                "Present the Standard Academic Curriculum unit-by-unit and clearly note that exact units/credits vary by university, branch, semester, and regulation."
+            )
+            ev = {
+                "sufficient": True,
+                "evidence_level": "general_educational_fallback",
+                "source_count": 0,
+                "identity_match": "not_applicable",
+                "uncertainty_notice": "Standard academic curriculum shown (no university-specific syllabus PDF uploaded).",
+            }
+        else:
+            ev = assess_evidence(category, entity_name, citations)
+
+    # 5. Grounded Generation (keep history for educational/syllabus follow-ups; isolate obscure web queries)
     tools_used.append("foundation_llm")
     context_str = "\n".join(context_parts)
-    safe_history = None if route in ("web", "deep_research") else history
+    safe_history = None if (route in ("web", "deep_research") and category not in ("syllabus_curriculum", "educational_institution")) else history
     answer, model_used = await llm_provider.generate(
         query=query,
         context=context_str,

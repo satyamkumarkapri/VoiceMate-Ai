@@ -46,29 +46,53 @@ class FoundationLLMProvider:
             self._model.eval()
         return self._tok, self._model
 
-    def _build_messages(self, query: str, context: str = "", concise: bool = False, history: Optional[List[Dict]] = None):
+    def _build_messages(
+        self,
+        query: str,
+        context: str = "",
+        concise: bool = False,
+        history: Optional[List[Dict]] = None,
+        category: str = "general_knowledge",
+    ):
         style = (
             "Be concise (2-4 sentences) and clear for spoken audio."
             if concise
             else "Provide a well-structured, clear explanation with headings, bullet points, or code blocks where helpful."
         )
-        if context:
+        if context and ("[Web Source]" in context or "[Uploaded Document]" in context):
             grounding_rules = (
-                "Strict factual reliability rules: "
-                "1) Use ONLY facts supported by the provided Context sources, cite them as [1], [2], and explain any disagreement. "
-                "2) Never invent biographies, professions, education, awards, or URLs. "
-                "3) If the Context does not verify a specific person, organization, or claim, respond: "
+                "Strict factual reliability & educational clarity rules: "
+                "1) Cite retrieved [Web Source] or [Uploaded Document] facts as [1], [2]. "
+                "2) Clearly distinguish: (a) Officially Verified / Web-Retrieved facts, (b) Uploaded Document facts, "
+                "(c) Standard Academic Curriculum / General Educational Knowledge, "
+                "and (d) Unverified details (never invent fees, dates, faculty names, placements, or URLs). "
+                "3) If asked about a specific person or unverified private entity without evidence, respond: "
                 "\"I couldn't verify that information from reliable sources.\""
+            )
+        elif context:
+            grounding_rules = (
+                "Educational & Syllabus Guidance rules: "
+                "1) Provide a helpful, well-structured answer using established general educational/curriculum knowledge. "
+                "2) Clearly label general curriculum or overview sections as General Educational Knowledge, and explicitly note "
+                "which university/school-specific details (exact fees, current admission dates, faculty, regulation-specific credits) "
+                "could not be verified from a live official portal. "
+                "3) Never invent fees, dates, faculty names, placements, or fake URLs."
             )
         else:
             grounding_rules = (
-                "Answer clearly, accurately, and helpfully. "
-                "Never invent biographies of obscure people, fake citations, or fake URLs. "
-                "Only abstain if asked about an unverified private/obscure individual or real-time event you cannot verify."
+                "Answer clearly, accurately, and helpfully across academic subjects, programming, math, and general knowledge. "
+                "Support beginner-friendly explanations, 10-mark exam answers, step-by-step derivations, code examples, and revision notes when asked. "
+                "Never invent biographies of obscure people, institution fees/dates, fake citations, or fake URLs."
             )
+        domain_note = ""
+        if category == "health_medicine":
+            domain_note = " Clearly distinguish general medical/health education from professional medical advice, diagnosis, or treatment."
+        elif category == "law_government":
+            domain_note = " Identify the relevant legal jurisdiction (e.g., India, US, UK, or general comparative principles) and note that statutes/regulations should be verified against official current sources."
+
         sys_msg = (
             "You are VoiceMate AI, an intelligent, helpful general-purpose AI assistant. "
-            f"{style} {grounding_rules}"
+            f"{style} {grounding_rules}{domain_note}"
         )
         msgs = [{"role": "system", "content": sys_msg}]
         if history:
@@ -99,7 +123,7 @@ class FoundationLLMProvider:
         category: str = "general_knowledge",
         selected_model: str = "auto",
     ) -> tuple[str, str]:
-        msgs = self._build_messages(query, context, concise, history)
+        msgs = self._build_messages(query, context, concise, history, category=category)
         effective_max = 180 if concise else max(max_new_tokens, 512)
 
         # 1. Unified Multi-Model Provider Registry (Gemini + NVIDIA + Groq + Cloudflare + Local, Auto or Manual)
@@ -182,7 +206,7 @@ class FoundationLLMProvider:
         category: str = "general_knowledge",
         selected_model: str = "auto",
     ) -> AsyncGenerator[Tuple[str, str], None]:
-        msgs = self._build_messages(query, context, concise, history)
+        msgs = self._build_messages(query, context, concise, history, category=category)
         effective_max = 180 if concise else max(max_new_tokens, 512)
 
         if (
