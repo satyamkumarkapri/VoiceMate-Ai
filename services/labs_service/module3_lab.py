@@ -140,7 +140,11 @@ class LocalRAGPlatform:
 
     def __init__(self, store_dir: str = "data/vector_store_local") -> None:
         self.store = LocalNumpyVectorStore(store_dir)
-        self._has_st = importlib.util.find_spec("sentence_transformers") is not None
+        # On 512 MB free cloud hosts (e.g. Render), avoid loading 400+ MB PyTorch/SentenceTransformer weights at boot
+        self._has_st = (
+            importlib.util.find_spec("sentence_transformers") is not None
+            and not os.getenv("RENDER")
+        )
         self._st_model = None
         self._tfidf_vec: Optional[TfidfVectorizer] = None
         self._svd: Optional[TruncatedSVD] = None
