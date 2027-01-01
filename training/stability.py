@@ -1,4 +1,6 @@
 """Training stability utilities: seeds, LR warmup+cosine, NaN detection, early stopping, memory & checkpointing."""
+from __future__ import annotations
+
 import json
 import logging
 import math
