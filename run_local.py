@@ -53,6 +53,21 @@ from services.auth_service.main import (
 from services.labs_service import module2_lab
 from services.labs_service.module3_lab import rag_platform
 from services.labs_service.router import router as labs_router
+from services.module1_service.main import (
+    process_audio as m1_process_audio,
+    process_image as m1_process_image,
+    process_text as m1_process_text,
+    process_video as m1_process_video,
+)
+from services.module2_service.main import (
+    approve_feedback_item as m2_approve_feedback,
+    create_feedback as m2_create_feedback,
+    list_feedback as m2_list_feedback,
+)
+from services.module4_service.main import (
+    explain_offline as m4_explain_offline,
+    submit_rating as m4_submit_rating,
+)
 from services.platform_ops import observability
 from services.shared.config import get_settings
 from services.shared.database import check_mongodb_health, close_mongodb, init_mongodb
@@ -146,6 +161,21 @@ app.post("/api/v1/auth/forgot-password/confirm")(confirm_password_reset)
 app.post("/api/v1/auth/forgot-password")(forgot_password)
 app.get("/api/v1/models/registry")(get_model_registry)
 app.get("/api/v1/admin/analytics")(admin_analytics)
+
+# Module 1 Multimodal routes (Text, Audio, Video, Image/OCR)
+app.post("/api/v1/module1/text")(m1_process_text)
+app.post("/api/v1/module1/audio")(m1_process_audio)
+app.post("/api/v1/module1/video")(m1_process_video)
+app.post("/api/v1/module1/image")(m1_process_image)
+
+# Module 2 Feedback routes
+app.get("/api/v1/module2/feedback")(m2_list_feedback)
+app.post("/api/v1/module2/feedback", status_code=201)(m2_create_feedback)
+app.post("/api/v1/module2/feedback/{feedback_id}/approve")(m2_approve_feedback)
+
+# Module 4 Offline AI routes
+app.post("/api/v1/module4/explain")(m4_explain_offline)
+app.post("/api/v1/module4/ratings", status_code=201)(m4_submit_rating)
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -273,6 +303,82 @@ async def m3_compat_query(payload: _RAGReq, current_user: TokenUser = Depends(ge
 @app.get("/api/v1/module3/evaluation")
 async def m3_compat_eval(current_user: TokenUser = Depends(get_current_user)) -> dict:
     return rag_platform.run_evaluation(top_k=5)
+
+
+class _StudyNotesReq(BaseModel):
+    document: str = Field(..., min_length=1, max_length=255)
+
+
+class _CompareDocsReq(BaseModel):
+    doc1: str = Field(..., min_length=1, max_length=255)
+    doc2: str = Field(..., min_length=1, max_length=255)
+
+
+@app.post("/api/v1/module3/extract-text")
+async def m3_compat_extract_text(
+    file: UploadFile = File(...),
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    from services.labs_service.module3_lab import extract_pages_with_metadata
+
+    filename = os.path.basename(file.filename or "doc.txt")
+    raw = await file.read()
+    if not raw:
+        raise HTTPException(status_code=400, detail={"code": "EMPTY_FILE", "message": "Uploaded file is empty."})
+    if len(raw) > settings.max_upload_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail={"code": "FILE_TOO_LARGE", "message": f"File exceeds maximum size of {settings.MAX_UPLOAD_SIZE_MB} MB."},
+        )
+    try:
+        pages = extract_pages_with_metadata(filename, raw)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail={"code": "INVALID_FILE_TYPE", "message": str(exc)})
+    paragraphs = [ln.strip() for _, p_text, _ in pages for ln in p_text.splitlines() if ln.strip()]
+    if not paragraphs:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "NO_TEXT_EXTRACTED", "message": "No readable text found. If this is a scanned PDF, upload as an image for OCR."},
+        )
+    return {"filename": filename, "paragraphs": paragraphs}
+
+
+@app.post("/api/v1/module3/study-notes")
+async def m3_compat_study_notes(
+    payload: _StudyNotesReq,
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    res = rag_platform.rag_query(
+        "Summarize the key definitions, main concepts, and important takeaways",
+        "default",
+        5,
+        0.0,
+        payload.document,
+        current_user.user_id,
+    )
+    return {
+        "document": payload.document,
+        "study_notes": res["answer"],
+        "key_excerpts": res.get("retrieved_chunks", []),
+        "sources": res.get("sources", []),
+    }
+
+
+@app.post("/api/v1/module3/compare")
+async def m3_compat_compare(
+    payload: _CompareDocsReq,
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    r1 = rag_platform.rag_query("Main concepts and key facts", "default", 3, 0.0, payload.doc1, current_user.user_id)
+    r2 = rag_platform.rag_query("Main concepts and key facts", "default", 3, 0.0, payload.doc2, current_user.user_id)
+    return {
+        "doc1": payload.doc1,
+        "doc2": payload.doc2,
+        "doc1_summary": r1["answer"],
+        "doc2_summary": r2["answer"],
+        "doc1_excerpts": r1.get("retrieved_chunks", []),
+        "doc2_excerpts": r2.get("retrieved_chunks", []),
+    }
 
 
 @app.get("/api/v1/module4/metrics")

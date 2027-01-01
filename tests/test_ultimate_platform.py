@@ -179,9 +179,12 @@ async def test_firecrawl_search_parsing():
         async def post(self, *args, **kwargs):
             return mock_resp
 
+    from services.ai_engine.firecrawl_service import firecrawl_service
+
+    firecrawl_service._search_cache.clear()
     with (
-        patch("services.ai_engine.search_engine.get_settings", return_value=type("S", (), {"FIRECRAWL_API_KEY": "fc-test-key"})()),
-        patch("services.ai_engine.search_engine.httpx.AsyncClient", return_value=_MockClient()),
+        patch("services.ai_engine.firecrawl_service.get_settings", return_value=type("S", (), {"FIRECRAWL_API_KEY": "fc-test-key"})()),
+        patch("services.ai_engine.firecrawl_service.httpx.AsyncClient", return_value=_MockClient()),
     ):
         items = await search_firecrawl("PyTorch Transformer", limit=3)
         assert len(items) == 1
