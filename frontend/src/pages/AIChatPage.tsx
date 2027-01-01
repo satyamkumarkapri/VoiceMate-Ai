@@ -40,6 +40,16 @@ interface ChatMessage {
   citations?: Citation[];
   tools_used?: string[];
   route?: string;
+  model_used?: string;
+}
+
+interface ModelOption {
+  provider: string;
+  model_id: string;
+  label: string;
+  role: string;
+  purpose: string;
+  configured: boolean;
 }
 
 interface ConvSummary {
@@ -59,6 +69,8 @@ export const AIChatPage: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState(searchParams.get('q') || '');
   const [mode, setMode] = useState<'auto' | 'general' | 'web' | 'deep_research' | 'documents'>('auto');
+  const [selectedModel, setSelectedModel] = useState<string>(() => localStorage.getItem('vm_selected_model') || 'auto');
+  const [modelsList, setModelsList] = useState<ModelOption[]>([]);
   const [concise, setConcise] = useState(false);
   const [streaming, setStreaming] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -80,6 +92,9 @@ export const AIChatPage: React.FC = () => {
 
   useEffect(() => {
     loadConversations();
+    apiRootFetch<{ models: ModelOption[] }>('/chat/models')
+      .then((res) => setModelsList(res.models || []))
+      .catch(() => null);
   }, []);
 
   const openConversation = async (id: string) => {
@@ -132,6 +147,7 @@ export const AIChatPage: React.FC = () => {
           conversation_id: activeConvId,
           message: text,
           mode,
+          selected_model: selectedModel,
           concise,
           edit_message_id: editId || null,
         }),
@@ -402,7 +418,25 @@ export const AIChatPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <label htmlFor="chat-model-select" className="sr-only">Select AI Model</label>
+              <select
+                id="chat-model-select"
+                value={selectedModel}
+                onChange={(e) => {
+                  setSelectedModel(e.target.value);
+                  localStorage.setItem('vm_selected_model', e.target.value);
+                }}
+                aria-label="AI Model Selector"
+                className="rounded-xl border border-slate-300 bg-[#FAF8F2] px-3 py-1.5 text-xs font-semibold text-[#0F1E36]"
+              >
+                <option value="auto">Model: Auto (Smart Routing)</option>
+                {modelsList.map((m) => (
+                  <option key={`${m.provider}:${m.model_id}`} value={`${m.provider}:${m.model_id}`} disabled={!m.configured}>
+                    [{m.provider.toUpperCase()}] {m.label}{m.configured ? '' : ' (Not configured)'}
+                  </option>
+                ))}
+              </select>
               <button
                 type="button"
                 onClick={() => setConcise((v) => !v)}

@@ -90,6 +90,7 @@ async def run_intelligent_answer(
     concise: bool = False,
     history: Optional[List[Dict]] = None,
     auth_header: Optional[str] = None,
+    selected_model: str = "auto",
 ) -> Dict:
     cls = classify_question(query, mode)
     route = cls["route"] or "general"
@@ -242,6 +243,8 @@ async def run_intelligent_answer(
         context=context_str,
         concise=concise,
         history=safe_history,
+        category=category,
+        selected_model=selected_model,
     )
     answer, valid_citations = validate_citations_strict(answer, citations)
 

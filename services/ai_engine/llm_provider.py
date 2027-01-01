@@ -7,7 +7,7 @@ from typing import AsyncGenerator, Dict, List, Optional, Tuple
 import httpx
 import torch
 
-from services.ai_engine.gemini_provider import gemini_provider
+from backend.app.providers import provider_registry
 from services.shared.config import get_settings
 
 logger = logging.getLogger("voicemate.llm_provider")
@@ -96,16 +96,35 @@ class FoundationLLMProvider:
         concise: bool = False,
         history: Optional[List[Dict]] = None,
         max_new_tokens: int = 240,
+        category: str = "general_knowledge",
+        selected_model: str = "auto",
     ) -> tuple[str, str]:
         msgs = self._build_messages(query, context, concise, history)
+        effective_max = 180 if concise else max(max_new_tokens, 512)
 
-        # 1. Google Gemini API (primary cloud foundation model when configured)
-        if self.settings.GEMINI_API_KEY:
-            gemini_text, _ = await gemini_provider.generate(
-                msgs, max_new_tokens=180 if concise else max(max_new_tokens, 512)
+        # 1. Unified Multi-Model Provider Registry (Gemini + NVIDIA + Groq + Cloudflare + Local, Auto or Manual)
+        if (
+            selected_model != "auto"
+            or provider_registry.gemini.is_configured
+            or provider_registry.nvidia.is_configured
+            or provider_registry.groq.is_configured
+            or provider_registry.cloudflare.is_configured
+        ):
+            resp = await provider_registry.generate_with_routing(
+                msgs,
+                category=category,
+                selected_model=selected_model,
+                max_tokens=effective_max,
             )
-            if gemini_text:
-                return gemini_text, f"google/{self.settings.GEMINI_MODEL}"
+            if resp.content and not resp.error:
+                prefix = "google/" if resp.provider == "gemini" else (f"{resp.provider}/" if resp.provider in ("nvidia", "groq", "cloudflare") else "")
+                return resp.content, f"{prefix}{resp.model_id}"
+            if selected_model != "auto":
+                # Manual selection failed -> do NOT silently switch providers
+                return (
+                    f"Selected model ({selected_model}) could not complete the request: {resp.error or 'Provider error'}.",
+                    selected_model,
+                )
 
         # 2. Optional OpenAI API if configured
         if self.settings.OPENAI_API_KEY:
@@ -160,18 +179,40 @@ class FoundationLLMProvider:
         concise: bool = False,
         history: Optional[List[Dict]] = None,
         max_new_tokens: int = 240,
+        category: str = "general_knowledge",
+        selected_model: str = "auto",
     ) -> AsyncGenerator[Tuple[str, str], None]:
         msgs = self._build_messages(query, context, concise, history)
-        if self.settings.GEMINI_API_KEY:
-            model_name = f"google/{self.settings.GEMINI_MODEL}"
+        effective_max = 180 if concise else max(max_new_tokens, 512)
+
+        if (
+            selected_model != "auto"
+            or provider_registry.gemini.is_configured
+            or provider_registry.nvidia.is_configured
+            or provider_registry.groq.is_configured
+            or provider_registry.cloudflare.is_configured
+        ):
+            stream_gen, prov_name, mid = await provider_registry.stream_with_routing(
+                msgs,
+                category=category,
+                selected_model=selected_model,
+                max_tokens=effective_max,
+            )
+            prefix = "google/" if prov_name == "gemini" else (f"{prov_name}/" if prov_name in ("nvidia", "groq", "cloudflare") else "")
+            model_label = f"{prefix}{mid}"
             yielded = False
-            async for chunk in gemini_provider.stream_generate(
-                msgs, max_new_tokens=180 if concise else max(max_new_tokens, 512)
-            ):
+            async for chunk in stream_gen:
                 yielded = True
-                yield chunk, model_name
+                yield chunk, model_label
             if yielded:
                 return
+            # Fallback to non-streaming generate (respecting manual vs auto)
+            text, used = await self.generate(
+                query, context, concise, history, max_new_tokens, category=category, selected_model=selected_model
+            )
+            for word in text.split(" "):
+                yield word + " ", used
+            return
 
         try:
             from transformers import TextIteratorStreamer

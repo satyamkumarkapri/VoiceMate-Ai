@@ -9,11 +9,12 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+from backend.app.providers import provider_registry
+from services.ai_engine.classifier import classify_question
 from services.ai_engine.firecrawl_service import firecrawl_service
 from services.ai_engine.gemini_provider import gemini_provider
 from services.ai_engine.llm_provider import llm_provider
 from services.ai_engine.router import (
-    classify_route,
     query_user_documents,
     run_intelligent_answer,
     validate_citations,
@@ -40,6 +41,7 @@ class ChatRequest(BaseModel):
     conversation_id: Optional[str] = None
     message: str = Field(..., min_length=1, max_length=4000)
     mode: str = Field(default="auto")  # auto | general | web | deep_research | documents
+    selected_model: str = Field(default="auto", max_length=120)
     concise: bool = False
     edit_message_id: Optional[str] = None
 
@@ -205,6 +207,7 @@ async def chat_endpoint(
         concise=payload.concise,
         history=messages,
         auth_header=auth_header,
+        selected_model=payload.selected_model,
     )
 
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -247,19 +250,22 @@ async def chat_stream_endpoint(
             messages = messages[:idx]
 
     auth_header = request.headers.get("Authorization")
-    route = classify_route(payload.message, payload.mode)
+    q_cls = classify_question(payload.message, payload.mode)
+    route = q_cls["route"] or "general"
+    q_category = q_cls["category"] or "general_knowledge"
 
     async def event_generator():
         yield f"data: {json.dumps({'type': 'meta', 'conversation_id': str(conv['_id']), 'route': route})}\n\n"
 
         # For math, web, deep_research, or document-only, use run_intelligent_answer for guaranteed grounding
-        if route in ("math", "web", "deep_research", "documents"):
+        if route in ("math", "web", "deep_research", "documents", "profile"):
             res = await run_intelligent_answer(
                 query=payload.message,
                 mode=payload.mode,
                 concise=payload.concise,
                 history=messages,
                 auth_header=auth_header,
+                selected_model=payload.selected_model,
             )
             full_text = res["answer"]
             for word in full_text.split(" "):
@@ -274,6 +280,8 @@ async def chat_stream_endpoint(
                 query=payload.message,
                 concise=payload.concise,
                 history=messages,
+                category=q_category,
+                selected_model=payload.selected_model,
             ):
                 full_parts.append(tok)
                 model_used = used
@@ -518,9 +526,17 @@ async def deep_research(
     }
 
 
+@router.get("/chat/models")
+async def list_chat_models(current_user: TokenUser = Depends(get_current_user)) -> dict:
+    """Return live model capability registry for the Chat Model Selector."""
+    return {
+        "models": [c.model_dump() for c in provider_registry.list_capabilities()],
+    }
+
+
 @router.get("/providers/health")
 async def providers_health(current_user: TokenUser = Depends(get_current_user)) -> dict:
-    """Return live health status for Firecrawl and Gemini providers without exposing credentials."""
+    """Return live health status for Firecrawl, Gemini, NVIDIA, and Local providers without exposing credentials."""
     fc_health = await firecrawl_service.check_health()
-    gm_health = await gemini_provider.check_health()
-    return {"firecrawl": fc_health, "gemini": gm_health}
+    llm_health = await provider_registry.health_all()
+    return {"firecrawl": fc_health, **llm_health}

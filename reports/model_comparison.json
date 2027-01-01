@@ -1,0 +1,549 @@
+{
+  "generated_at": "2027-01-01T13:06:35.486994+00:00",
+  "results": [
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "category": "general",
+      "latency_ms": 1129.0,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 47,
+        "total_tokens": 59
+      },
+      "error": null,
+      "output_preview": "The Earth's atmosphere scatters sunlight in all directions, and blue light is scattered more than other colors because it travels as shorter, smaller waves. Whe"
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "category": "reasoning",
+      "latency_ms": 750.4,
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 2,
+        "total_tokens": 33
+      },
+      "error": null,
+      "output_preview": "Yes."
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "category": "coding",
+      "latency_ms": 999.5,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 19,
+        "total_tokens": 33
+      },
+      "error": null,
+      "output_preview": "```python\ndef reverse_string(s):\n    return s[::-1]\n```"
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "category": "multilingual",
+      "latency_ms": 1129.6,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 38,
+        "total_tokens": 48
+      },
+      "error": null,
+      "output_preview": "'Education empowers everyone' can be translated into Hindi as:\n\n**\u0936\u093f\u0915\u094d\u0937\u093e \u0938\u092d\u0940 \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948\u0964** \n*(Shiksha sabhi ko sashakt banati hai.)*"
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-2.5-pro",
+      "category": "general",
+      "latency_ms": 269.8,
+      "usage": {},
+      "error": "Gemini API error (HTTP 404).",
+      "output_preview": ""
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-2.5-pro",
+      "category": "reasoning",
+      "latency_ms": 261.4,
+      "usage": {},
+      "error": "Gemini API error (HTTP 404).",
+      "output_preview": ""
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-2.5-pro",
+      "category": "coding",
+      "latency_ms": 264.5,
+      "usage": {},
+      "error": "Gemini API error (HTTP 404).",
+      "output_preview": ""
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-2.5-pro",
+      "category": "multilingual",
+      "latency_ms": 238.4,
+      "usage": {},
+      "error": "Gemini API error (HTTP 404).",
+      "output_preview": ""
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "category": "general",
+      "latency_ms": 4251.7,
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 444,
+        "total_tokens": 472,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 405
+        }
+      },
+      "error": null,
+      "output_preview": "Sunlight contains all colors, but air molecules scatter blue light much more efficiently than red light. This widespread scattering fills the sky with blue ligh"
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "category": "reasoning",
+      "latency_ms": 23506.9,
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 665,
+        "total_tokens": 711,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 628
+        }
+      },
+      "error": null,
+      "output_preview": "Yes, all bloops are definitely lazzies. (This follows the transitive property: if all B are R and all R are L, then all B are L.)"
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "category": "coding",
+      "latency_ms": 25101.0,
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 1024,
+        "total_tokens": 1052,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1024
+        }
+      },
+      "error": "NVIDIA returned empty content.",
+      "output_preview": ""
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "category": "multilingual",
+      "latency_ms": 43877.7,
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 656,
+        "total_tokens": 682,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 608
+        }
+      },
+      "error": null,
+      "output_preview": "**Hindi:** \u0936\u093f\u0915\u094d\u0937\u093e \u0938\u092d\u0940 \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948\u0964  \n**Transliteration:** Shiksha sabhi ko sashakt banati hai.  \n**Meaning:** Education empowers everyone."
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "category": "general",
+      "latency_ms": 2296.8,
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 193,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 151
+        }
+      },
+      "error": null,
+      "output_preview": "Sunlight is scattered by atmospheric molecules, which redirect short\u2011wavelength blue light more efficiently than other colors. Consequently, the sky is filled w"
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "category": "reasoning",
+      "latency_ms": 1169.2,
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 84,
+        "total_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        }
+      },
+      "error": null,
+      "output_preview": "Yes. All bloops are definitely lazzies."
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "category": "coding",
+      "latency_ms": 9389.0,
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 150,
+        "total_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 118
+        }
+      },
+      "error": null,
+      "output_preview": "```python\ndef reverse_string(s: str) -> str:\n    \"\"\"Return the reversed string.\"\"\"\n    return s[::-1]\n```"
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "category": "multilingual",
+      "latency_ms": 2176.2,
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 120,
+        "total_tokens": 146,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 105
+        }
+      },
+      "error": null,
+      "output_preview": "\u0936\u093f\u0915\u094d\u0937\u093e \u0938\u092d\u0940 \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948\u0964"
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "qwen/qwen4-35b-a3b",
+      "category": "general",
+      "latency_ms": 10556.8,
+      "usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 206,
+        "total_tokens": 240,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 107
+        }
+      },
+      "error": null,
+      "output_preview": "Sunlight is made of all colors, and as it hits molecules in the atmosphere, shorter wavelengths like blue scatter much more strongly than longer ones like red ("
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "qwen/qwen4-35b-a3b",
+      "category": "reasoning",
+      "latency_ms": 5602.1,
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 166,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 100
+        }
+      },
+      "error": null,
+      "output_preview": "Yes. This is a valid syllogism: since every bloop is a razzie, and every razzie is a lazzie, every bloop must be a lazzie. (The conclusion holds even if there h"
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "qwen/qwen4-35b-a3b",
+      "category": "coding",
+      "latency_ms": 6873.5,
+      "usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 282,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 173
+        }
+      },
+      "error": null,
+      "output_preview": "```python\ndef reverse_string(s):\n    \"\"\"Return the string s in reverse order.\"\"\"\n    return s[::-1]\n```\n\nThe slice `[::-1]` steps through the sequence backwards"
+    },
+    {
+      "provider": "nvidia",
+      "model_id": "qwen/qwen4-35b-a3b",
+      "category": "multilingual",
+      "latency_ms": 9246.7,
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 371,
+        "total_tokens": 403,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 235
+        }
+      },
+      "error": null,
+      "output_preview": "**\u0936\u093f\u0915\u094d\u0937\u093e \u0938\u092d\u0940 \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948\u0964**\n\nSome alternatives depending on tone:\n\n- **\u0936\u093f\u0915\u094d\u0937\u093e \u0939\u0930 \u0915\u093f\u0938\u0940 \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948\u0964** \u2014 slightly more colloquial (\"everyone\")\n- **\u0936\u093f\u0915"
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b",
+      "category": "general",
+      "latency_ms": 656.1,
+      "usage": {
+        "queue_time": 0.280118107,
+        "prompt_tokens": 82,
+        "prompt_time": 0.004044971,
+        "completion_tokens": 136,
+        "completion_time": 0.15633038,
+        "total_tokens": 218,
+        "total_time": 0.160375351,
+        "completion_tokens_details": {
+          "reasoning_tokens": 95
+        }
+      },
+      "error": null,
+      "output_preview": "Sunlight contains all colors, but blue light is scattered much more by air molecules. This scattering redirects blue light in every direction, making the sky ap"
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b",
+      "category": "reasoning",
+      "latency_ms": 774.4,
+      "usage": {
+        "queue_time": 0.388679855,
+        "prompt_tokens": 101,
+        "prompt_time": 0.008745169,
+        "completion_tokens": 93,
+        "completion_time": 0.097123172,
+        "total_tokens": 194,
+        "total_time": 0.105868341,
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        }
+      },
+      "error": null,
+      "output_preview": "Yes. If every bloop is a razzie and every razzie is a lazzie, then every bloop must be a lazzie."
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b",
+      "category": "coding",
+      "latency_ms": 875.6,
+      "usage": {
+        "queue_time": 0.28302551,
+        "prompt_tokens": 83,
+        "prompt_time": 0.030637869,
+        "completion_tokens": 342,
+        "completion_time": 0.371479646,
+        "total_tokens": 425,
+        "total_time": 0.402117515,
+        "completion_tokens_details": {
+          "reasoning_tokens": 313
+        }
+      },
+      "error": null,
+      "output_preview": "```python\ndef reverse_string(s):\n    rev = s[::-1]\n    return rev\n```"
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b",
+      "category": "multilingual",
+      "latency_ms": 315.1,
+      "usage": {
+        "queue_time": 0.045280231,
+        "prompt_tokens": 80,
+        "prompt_time": 0.003855458,
+        "completion_tokens": 113,
+        "completion_time": 0.120274584,
+        "total_tokens": 193,
+        "total_time": 0.124130042,
+        "completion_tokens_details": {
+          "reasoning_tokens": 92
+        }
+      },
+      "error": null,
+      "output_preview": "\u0936\u093f\u0915\u094d\u0937\u093e \u0938\u092d\u0940 \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948."
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "category": "general",
+      "latency_ms": 586.0,
+      "usage": {
+        "queue_time": 0.287344838,
+        "prompt_tokens": 82,
+        "prompt_time": 0.00164453,
+        "completion_tokens": 113,
+        "completion_time": 0.143712564,
+        "total_tokens": 195,
+        "total_time": 0.145357094,
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        }
+      },
+      "error": null,
+      "output_preview": "The sky looks blue because molecules in the atmosphere scatter shorter (blue) wavelengths of sunlight more efficiently than longer (red) wavelengths\u2014a process c"
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "category": "reasoning",
+      "latency_ms": 562.2,
+      "usage": {
+        "queue_time": 0.318625027,
+        "prompt_tokens": 101,
+        "prompt_time": 0.001994291,
+        "completion_tokens": 60,
+        "completion_time": 0.068414824,
+        "total_tokens": 161,
+        "total_time": 0.070409115,
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        }
+      },
+      "error": null,
+      "output_preview": "Yes. If every bloop is a razzie and every razzie is a lazzy, then every bloop must also be a lazzy."
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "category": "coding",
+      "latency_ms": 566.8,
+      "usage": {
+        "queue_time": 0.048539763,
+        "prompt_tokens": 83,
+        "prompt_time": 0.002025417,
+        "completion_tokens": 222,
+        "completion_time": 0.293813019,
+        "total_tokens": 305,
+        "total_time": 0.295838436,
+        "completion_tokens_details": {
+          "reasoning_tokens": 141
+        }
+      },
+      "error": null,
+      "output_preview": "Here\u2019s a compact three\u2011line function that returns the reversed version of any string you pass in:\n\n```python\ndef reverse_string(s):\n    \"\"\"Return the reversed s"
+    },
+    {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "category": "multilingual",
+      "latency_ms": 625.1,
+      "usage": {
+        "queue_time": 0.316676811,
+        "prompt_tokens": 80,
+        "prompt_time": 0.001453776,
+        "completion_tokens": 40,
+        "completion_time": 0.052445618,
+        "total_tokens": 120,
+        "total_time": 0.053899394,
+        "completion_tokens_details": {
+          "reasoning_tokens": 11
+        }
+      },
+      "error": null,
+      "output_preview": "**Education empowers everyone**  \n\u2192 **\u0936\u093f\u0915\u094d\u0937\u093e \u0938\u092d\u0940 \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948**"
+    },
+    {
+      "provider": "groq",
+      "model_id": "qwen/qwen3.8-27b",
+      "category": "general",
+      "latency_ms": 434.7,
+      "usage": {
+        "queue_time": 0.086079669,
+        "prompt_tokens": 24,
+        "prompt_time": 0.00158631,
+        "completion_tokens": 42,
+        "completion_time": 0.094505444,
+        "total_tokens": 66,
+        "total_time": 0.096091754
+      },
+      "error": null,
+      "output_preview": "Sunlight scatters off gas molecules in the atmosphere, with shorter blue wavelengths scattering much more effectively than longer red ones. This scattered blue "
+    },
+    {
+      "provider": "groq",
+      "model_id": "qwen/qwen3.8-27b",
+      "category": "reasoning",
+      "latency_ms": 258.2,
+      "usage": {
+        "queue_time": 0.047296332,
+        "prompt_tokens": 42,
+        "prompt_time": 0.002749809,
+        "completion_tokens": 3,
+        "completion_time": 0.005932766,
+        "total_tokens": 45,
+        "total_time": 0.008682575
+      },
+      "error": null,
+      "output_preview": "Yes."
+    },
+    {
+      "provider": "groq",
+      "model_id": "qwen/qwen3.8-27b",
+      "category": "coding",
+      "latency_ms": 228.7,
+      "usage": {
+        "queue_time": 0.049826821,
+        "prompt_tokens": 24,
+        "prompt_time": 0.00142009,
+        "completion_tokens": 18,
+        "completion_time": 0.034397796,
+        "total_tokens": 42,
+        "total_time": 0.035817886
+      },
+      "error": null,
+      "output_preview": "```python\ndef reverse_string(s):\n    return s[::-1]\n```"
+    },
+    {
+      "provider": "groq",
+      "model_id": "qwen/qwen3.8-27b",
+      "category": "multilingual",
+      "latency_ms": 220.9,
+      "usage": {
+        "queue_time": 0.049717939,
+        "prompt_tokens": 22,
+        "prompt_time": 0.001288841,
+        "completion_tokens": 14,
+        "completion_time": 0.026866532,
+        "total_tokens": 36,
+        "total_time": 0.028155373
+      },
+      "error": null,
+      "output_preview": "\u0936\u093f\u0915\u094d\u0937\u093e \u0939\u0930 \u0935\u094d\u092f\u0915\u094d\u0924\u093f \u0915\u094b \u0938\u0936\u0915\u094d\u0924 \u092c\u0928\u093e\u0924\u0940 \u0939\u0948\u0964"
+    }
+  ]
+}
