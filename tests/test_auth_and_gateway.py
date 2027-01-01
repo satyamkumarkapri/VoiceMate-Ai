@@ -1,7 +1,6 @@
-import pytest
 from fastapi.testclient import TestClient
 
-from services.auth_service.main import app as auth_app, seed_demo_users
+from services.auth_service.main import app as auth_app
 from services.api_gateway.main import app as gateway_app
 from services.shared.security import (
     create_access_token,

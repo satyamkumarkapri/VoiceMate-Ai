@@ -2,7 +2,6 @@
 from datetime import datetime, timezone
 import json
 import os
-from typing import Optional
 import uuid
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile

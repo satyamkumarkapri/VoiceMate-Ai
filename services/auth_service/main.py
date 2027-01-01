@@ -29,7 +29,6 @@ from services.shared.database import (
     check_mongodb_health,
     close_mongodb,
     ensure_database_ready,
-    get_database,
     init_mongodb,
 )
 from services.shared.logging_utils import configure_logging, register_exception_handlers

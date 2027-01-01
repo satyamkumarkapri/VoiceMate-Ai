@@ -15,7 +15,7 @@ import json
 import math
 import os
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import torch
 import torch.nn as nn
@@ -70,7 +70,6 @@ def estimate_training_memory(
 
     act_bytes = batch_size * seq_len * (params_billions ** 0.5) * 3.0 * (1024 ** 2) * (0.3 if method != "full" else 1.0)
     total_gb = (weight_bytes + grad_bytes + opt_bytes + act_bytes) / (1024 ** 3)
-    laptop_ram_gb = 16.0
     usable_ram_gb = 10.0  # headroom for OS/browser
 
     return {

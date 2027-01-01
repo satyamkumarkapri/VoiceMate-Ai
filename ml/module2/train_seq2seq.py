@@ -53,7 +53,7 @@ def train_seq2seq(
 
     train_loader = make_loader(train_rows, shuffle=True)
     val_loader = make_loader(val_rows)
-    test_loader = make_loader(test_rows)
+    _ = make_loader(test_rows)
 
     device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     model = EncoderDecoderSimplifier(

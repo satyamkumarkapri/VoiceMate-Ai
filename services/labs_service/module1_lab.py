@@ -558,9 +558,9 @@ def _train_unigram_model(corpus: List[str], max_vocab: int = 1200) -> Dict[str, 
             counts[tok] += 3
             for i in range(len(tok)):
                 counts[tok[i]] += 2
-                for l in (2, 3, 4):
-                    if i + l <= len(tok):
-                        counts[tok[i : i + l]] += 1
+                for sub_len in (2, 3, 4):
+                    if i + sub_len <= len(tok):
+                        counts[tok[i : i + sub_len]] += 1
     vocab: Dict[str, Tuple[int, float]] = {"<pad>": (0, -20.0), "<unk>": (1, -20.0), "<bos>": (2, -20.0), "<eos>": (3, -20.0)}
     top_items = counts.most_common(max_vocab - 4)
     total = sum(c for _, c in top_items) + 1.0
@@ -586,14 +586,14 @@ def _encode_unigram_viterbi(text: str, vocab: Dict[str, Tuple[int, float]]) -> T
             dp[i + 1] = dp[i] + unk_lp
             prev[i + 1] = i
             piece_at[i + 1] = meta[i]
-        for l in range(1, min(16, n - i + 1)):
-            sub = meta[i : i + l]
+        for sub_len in range(1, min(16, n - i + 1)):
+            sub = meta[i : i + sub_len]
             if sub in vocab:
                 score = dp[i] + vocab[sub][1]
-                if score > dp[i + l]:
-                    dp[i + l] = score
-                    prev[i + l] = i
-                    piece_at[i + l] = sub
+                if score > dp[i + sub_len]:
+                    dp[i + sub_len] = score
+                    prev[i + sub_len] = i
+                    piece_at[i + sub_len] = sub
     tokens: List[str] = []
     cur = n
     while cur > 0:

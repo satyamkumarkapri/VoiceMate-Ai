@@ -9,7 +9,6 @@ import xml.etree.ElementTree as ET
 import httpx
 
 from services.ai_engine.firecrawl_service import firecrawl_service
-from services.shared.config import get_settings
 
 logger = logging.getLogger("voicemate.search_engine")
 

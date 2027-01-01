@@ -1,5 +1,4 @@
 import io
-import os
 import wave
 import numpy as np
 import cv2

@@ -4,15 +4,13 @@ Runs 100% locally on CPU without external API keys, GPU, or Atlas network access
 """
 from __future__ import annotations
 
-import os
-import tempfile
 
 from fastapi.testclient import TestClient
 import pytest
 
 from services.labs_service import module1_lab, module2_lab, module4_lab, module5_lab
 from services.labs_service.module3_lab import LocalRAGPlatform, compute_cosine_pair, validate_citations_strict
-from services.platform_ops import mcp_server, observability, reliability
+from services.platform_ops import observability, reliability
 from services.shared import database as shared_db
 from services.shared.config import get_settings
 

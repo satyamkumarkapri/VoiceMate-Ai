@@ -37,7 +37,7 @@ jobs:
       - name: Build unified container image
         run: docker build -f docker/Dockerfile.unified -t voicemate-ai:ci .
       - name: Trivy vulnerability scan (CRITICAL,HIGH)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: voicemate-ai:ci
           severity: CRITICAL,HIGH
