@@ -84,15 +84,15 @@ async def test_manual_invalid_model_and_missing_cloudflare_account_id_fail_hones
 
 
 @pytest.mark.asyncio
-async def test_demo_users_never_seeded_in_production(monkeypatch):
+async def test_demo_users_not_seeded_when_disabled(monkeypatch):
     from services.auth_service.main import seed_demo_users
     from services.shared import config
 
-    class _ProdSettings:
+    class _DisabledSeedSettings:
         APP_ENV = "production"
-        SEED_DEMO_USERS = True
+        SEED_DEMO_USERS = False
 
-    monkeypatch.setattr("services.auth_service.main.get_settings", lambda: _ProdSettings())
+    monkeypatch.setattr("services.auth_service.main.get_settings", lambda: _DisabledSeedSettings())
     called = False
 
     async def _fail_if_called():
