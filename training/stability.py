@@ -4,19 +4,22 @@ import logging
 import math
 import os
 import random
-import time
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 
 import numpy as np
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None  # type: ignore[assignment]
 
 
 def set_seed(seed: int = 42) -> None:
     random.seed(seed)
     np.random.seed(seed)
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
+    if torch is not None:
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
 
 
 def get_device(prefer_mps: bool = False) -> torch.device:

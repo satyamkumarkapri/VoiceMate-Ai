@@ -4,7 +4,10 @@ from threading import Thread
 import time
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None  # type: ignore[assignment]
 
 from backend.app.providers.base import BaseLLMProvider, ModelCapabilities, ProviderResponse
 from services.shared.config import get_settings

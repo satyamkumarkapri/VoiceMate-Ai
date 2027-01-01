@@ -5,7 +5,10 @@ from threading import Thread
 from typing import AsyncGenerator, Dict, List, Optional, Tuple
 
 import httpx
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None  # type: ignore[assignment]
 
 from backend.app.providers import provider_registry
 from services.shared.config import get_settings

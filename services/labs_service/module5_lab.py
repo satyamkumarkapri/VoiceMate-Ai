@@ -17,9 +17,14 @@ import os
 import time
 from typing import Any, Dict, List
 
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
+try:
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
+except ImportError:
+    torch = None  # type: ignore[assignment]
+    nn = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
 
 ADAPTATION_MATRIX: List[Dict[str, Any]] = [
     {"method": "Prompting (ICL)", "params_updated": "0%", "data_needed": "0–10 examples", "memory": "Base inference only", "latency_impact": "Higher input token cost", "cpu_laptop_feasible": True, "best_for": "Fast iteration, formatting, tone"},
@@ -197,22 +202,6 @@ def compute_dpo_loss(
     }
 
 
-class _TinyLoRALinear(nn.Module):
-    """Minimal pure-PyTorch LoRA linear wrapper: y = W_frozen(x) + (alpha/r) * B(A(x))."""
-
-    def __init__(self, base: nn.Linear, r: int = 4, alpha: float = 8.0) -> None:
-        super().__init__()
-        self.base = base
-        for p in self.base.parameters():
-            p.requires_grad = False
-        self.scaling = alpha / r
-        self.lora_A = nn.Parameter(torch.randn(r, base.in_features) * 0.02)
-        self.lora_B = nn.Parameter(torch.zeros(base.out_features, r))
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.base(x) + (F.linear(F.linear(x, self.lora_A), self.lora_B)) * self.scaling
-
-
 def run_resumable_lora_smoke_experiment(
     checkpoint_dir: str = "data/experiments/tiny_lora_ckpt",
     steps: int = 8,
@@ -220,6 +209,24 @@ def run_resumable_lora_smoke_experiment(
     resume: bool = True,
 ) -> Dict[str, Any]:
     """Run a REAL tiny CPU-safe resumable LoRA training & checkpoint recovery proof on PyTorch."""
+    if torch is None or nn is None:
+        raise RuntimeError("PyTorch is not installed in this lean runtime environment.")
+
+    class _TinyLoRALinear(nn.Module):
+        """Minimal pure-PyTorch LoRA linear wrapper: y = W_frozen(x) + (alpha/r) * B(A(x))."""
+
+        def __init__(self, base: nn.Linear, r: int = 4, alpha: float = 8.0) -> None:
+            super().__init__()
+            self.base = base
+            for p in self.base.parameters():
+                p.requires_grad = False
+            self.scaling = alpha / r
+            self.lora_A = nn.Parameter(torch.randn(r, base.in_features) * 0.02)
+            self.lora_B = nn.Parameter(torch.zeros(base.out_features, r))
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            return self.base(x) + (F.linear(F.linear(x, self.lora_A), self.lora_B)) * self.scaling
+
     os.makedirs(checkpoint_dir, exist_ok=True)
     ckpt_path = os.path.join(checkpoint_dir, "tiny_lora_state.pt")
     torch.manual_seed(42)

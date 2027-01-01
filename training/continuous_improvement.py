@@ -8,7 +8,6 @@ import uuid
 
 from training.prepare_dataset import CLASSES_10, make_spoken_simple, normalize_text
 from training.stability import save_json
-from training.train_encoder import train_encoder_experiment
 
 FEEDBACK_PATH = "evaluation/feedback_queue.json"
 REGISTRY_PATH = "evaluation/model_registry.json"
@@ -92,6 +91,8 @@ def run_improvement_cycle(version_tag: str = "v2") -> Dict:
 
     prev_metrics = _load_list("experiments/encoder_optimized.json")
     prev_acc = prev_metrics.get("test_accuracy", 0.0) if isinstance(prev_metrics, dict) else 0.0
+
+    from training.train_encoder import train_encoder_experiment
 
     cand_ckpt = f"checkpoints/encoder_cand_{version_tag}.pt"
     cand_res = train_encoder_experiment(

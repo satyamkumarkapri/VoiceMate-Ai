@@ -17,10 +17,15 @@ import os
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-import torch
-import torch.nn.functional as F
-
-from ml.module2.models import DecoderLMTransformer, EncoderClassifierTransformer
+try:
+    import torch
+    import torch.nn.functional as F
+    from ml.module2.models import DecoderLMTransformer, EncoderClassifierTransformer
+except ImportError:
+    torch = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
+    DecoderLMTransformer = None  # type: ignore[assignment,misc]
+    EncoderClassifierTransformer = None  # type: ignore[assignment,misc]
 from ml.module2.tokenizer import EducationalTokenizer
 from services.shared.config import get_settings
 

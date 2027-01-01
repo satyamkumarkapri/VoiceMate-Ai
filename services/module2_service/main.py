@@ -7,14 +7,20 @@ from typing import Dict
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-import torch
-import torch.nn.functional as F
-
-from ml.module2.models import (
-    DecoderLMTransformer,
-    EncoderClassifierTransformer,
-    EncoderDecoderSimplifier,
-)
+try:
+    import torch
+    import torch.nn.functional as F
+    from ml.module2.models import (
+        DecoderLMTransformer,
+        EncoderClassifierTransformer,
+        EncoderDecoderSimplifier,
+    )
+except ImportError:
+    torch = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
+    DecoderLMTransformer = None  # type: ignore[assignment,misc]
+    EncoderClassifierTransformer = None  # type: ignore[assignment,misc]
+    EncoderDecoderSimplifier = None  # type: ignore[assignment,misc]
 from ml.module2.tokenizer import EducationalTokenizer
 from services.shared.config import get_settings
 from services.shared.database import get_database

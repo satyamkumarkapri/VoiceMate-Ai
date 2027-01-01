@@ -11,15 +11,24 @@ import math
 import os
 from typing import Any, Dict, List, Optional
 
-import torch
-import torch.nn.functional as F
+try:
+    import torch
+    import torch.nn.functional as F
+    from ml.module2.models import (
+        DecoderLMTransformer,
+        EncoderClassifierTransformer,
+        EncoderDecoderSimplifier,
+    )
+except ImportError:
+    torch = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
+    DecoderLMTransformer = None  # type: ignore[assignment,misc]
+    EncoderClassifierTransformer = None  # type: ignore[assignment,misc]
+    EncoderDecoderSimplifier = None  # type: ignore[assignment,misc]
 
-from ml.module2.models import (
-    DecoderLMTransformer,
-    EncoderClassifierTransformer,
-    EncoderDecoderSimplifier,
-)
 from ml.module2.tokenizer import EducationalTokenizer
+
+_no_grad = torch.no_grad if torch is not None else (lambda: (lambda fn: fn))
 
 _cache: Dict[str, Any] = {}
 
@@ -60,7 +69,7 @@ def _safe_float_matrix(tensor: torch.Tensor, max_rows: int = 16, max_cols: int =
     return out
 
 
-@torch.no_grad()
+@_no_grad()
 def inspect_next_token_prediction(
     prompt: str,
     steps: int = 5,
@@ -153,7 +162,7 @@ def inspect_next_token_prediction(
     }
 
 
-@torch.no_grad()
+@_no_grad()
 def visualize_attention(
     text: str,
     model_type: str = "encoder",
@@ -260,7 +269,7 @@ def visualize_attention(
     }
 
 
-@torch.no_grad()
+@_no_grad()
 def inspect_architecture_trace(text: str, model_type: str = "encoder") -> Dict[str, Any]:
     """Trace actual tensor shapes, layer stats (mean/std/norm), positional encoding & param counts."""
     models = _load_models()
@@ -357,7 +366,7 @@ def inspect_architecture_trace(text: str, model_type: str = "encoder") -> Dict[s
     }
 
 
-@torch.no_grad()
+@_no_grad()
 def compare_architectures(text: str) -> Dict[str, Any]:
     """Compare BERT-style (Encoder), GPT-style (Decoder), and T5-style (Encoder-Decoder) live."""
     models = _load_models()
@@ -425,7 +434,7 @@ def compare_architectures(text: str) -> Dict[str, Any]:
     return {"input_text": text, "architectures": comparison}
 
 
-@torch.no_grad()
+@_no_grad()
 def decoding_playground(
     prompt: str,
     max_new_tokens: int = 24,

@@ -7,7 +7,10 @@ from typing import List, Tuple
 
 import numpy as np
 from PIL import Image
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None  # type: ignore[assignment]
 
 from services.shared.config import get_settings
 from services.module1_service.schemas import StructuredForAudio
@@ -20,7 +23,11 @@ class MultimodalEngine:
 
     def __init__(self) -> None:
         self.settings = get_settings()
-        self.device = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = (
+            "mps"
+            if (torch is not None and torch.backends.mps.is_available())
+            else ("cuda" if (torch is not None and torch.cuda.is_available()) else "cpu")
+        )
         self._text_tokenizer = None
         self._text_model = None
         self._asr_pipe = None
