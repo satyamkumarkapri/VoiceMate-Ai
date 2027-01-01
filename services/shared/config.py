@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 120
-    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://localhost:80"
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000,http://localhost:80,http://127.0.0.1:80"
 
     # Seed accounts
     SEED_DEMO_USERS: bool = True
