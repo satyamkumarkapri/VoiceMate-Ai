@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAccessibility } from '../context/AccessibilityContext';
+import { ReadPageButton } from './accessibility/ReadPageButton';
 import { SpeechControls } from './SpeechControls';
 
 interface NavItem {
@@ -288,7 +289,10 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
               <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
               {subtitle && <p className="vm-muted text-sm text-[#4A5568] mt-0.5">{subtitle}</p>}
             </div>
-            <SpeechControls compact />
+            <div className="flex flex-wrap items-center gap-2">
+              <ReadPageButton />
+              <SpeechControls compact />
+            </div>
           </div>
           {children}
         </main>

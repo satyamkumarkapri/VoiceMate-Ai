@@ -1,4 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import {
+  chunkSpeechText,
+  detectTextLanguage,
+  selectVoiceForLanguage,
+} from '../services/speech/speechService';
 import { AccessibilityPreferences } from '../types/api';
 
 interface AccessibilityContextValue {
@@ -97,27 +102,37 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       }
       lastTextRef.current = text;
       setLastSpokenText(text);
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = prefs.speech_rate;
-      if (prefs.preferred_voice) {
-        const match = availableVoices.find((v) => v.name === prefs.preferred_voice);
-        if (match) utterance.voice = match;
-      }
-      utterance.onstart = () => {
-        setIsSpeaking(true);
-        setIsPaused(false);
+      const lang = detectTextLanguage(text);
+      const { voice, fallbackNotice } = selectVoiceForLanguage(availableVoices, lang, prefs.preferred_voice);
+      if (fallbackNotice) announce(fallbackNotice);
+
+      const chunks = chunkSpeechText(text, 220);
+      if (!chunks.length) return;
+
+      const speakChunk = (idx: number) => {
+        if (idx >= chunks.length) {
+          setIsSpeaking(false);
+          setIsPaused(false);
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+        utterance.rate = prefs.speech_rate;
+        utterance.lang = voice?.lang || (lang === 'hi' ? 'hi-IN' : lang === 'te' ? 'te-IN' : 'en-US');
+        if (voice) utterance.voice = voice;
+        utterance.onstart = () => {
+          setIsSpeaking(true);
+          setIsPaused(false);
+        };
+        utterance.onend = () => speakChunk(idx + 1);
+        utterance.onerror = () => {
+          setIsSpeaking(false);
+          setIsPaused(false);
+        };
+        window.speechSynthesis.speak(utterance);
       };
-      utterance.onend = () => {
-        setIsSpeaking(false);
-        setIsPaused(false);
-      };
-      utterance.onerror = () => {
-        setIsSpeaking(false);
-        setIsPaused(false);
-      };
-      window.speechSynthesis.speak(utterance);
+      speakChunk(0);
     },
-    [prefs.tts_enabled, prefs.speech_rate, prefs.preferred_voice, availableVoices]
+    [prefs.tts_enabled, prefs.speech_rate, prefs.preferred_voice, availableVoices, announce]
   );
 
   const pauseSpeech = useCallback(() => {

@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { BookOpen, FileText, Globe, Search, Volume2 } from 'lucide-react';
 import { AppLayout } from '../components/AppLayout';
+import { SpeakButton } from '../components/accessibility/SpeakButton';
 import { StatusBadge } from '../components/ui';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { apiRootFetch, ApiError } from '../services/apiClient';
@@ -101,6 +102,70 @@ export const SearchPage: React.FC = () => {
               Retry
             </button>
           </div>
+        )}
+
+        {!result && !loading && (
+          <section className="vm-card rounded-2xl border border-[#E2DDD2] bg-white p-6 shadow-sm space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold">Search Web, Academic Papers & Your Notes</h2>
+                <p className="vm-muted text-sm text-[#4A5568] mt-1">
+                  Combines live web sources, arXiv research papers, and your private RAG documents with clickable citations.
+                </p>
+              </div>
+              <SpeakButton
+                text="Universal AI Search. Enter any question or pick a suggested topic below to search live web sources, arXiv academic papers, and your uploaded documents."
+                label="Read search instructions aloud"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#4A5568] vm-muted">Suggested Queries</p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Explain KL University B.Tech CSE programme',
+                  'Latest Python 3.13 features',
+                  'Attention Is All You Need arXiv',
+                  'Complete DBMS syllabus units',
+                  'Photosynthesis light-dependent reactions',
+                  'India NEP 2020 higher education',
+                ].map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => {
+                      setQuery(s);
+                      runSearch(s);
+                    }}
+                    className="rounded-xl border border-[#E2DDD2] bg-[#FAF8F2] px-3 py-1.5 text-xs font-semibold hover:bg-[#F1ECE1] cursor-pointer"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {history.length > 0 && (
+              <div className="space-y-2 border-t border-[#E2DDD2] pt-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#4A5568] vm-muted">Recent Searches</p>
+                <div className="flex flex-wrap gap-2">
+                  {history.slice(0, 6).map((h) => (
+                    <button
+                      key={h.id}
+                      type="button"
+                      onClick={() => {
+                        setQuery(h.query);
+                        runSearch(h.query);
+                      }}
+                      className="rounded-lg border border-[#E2DDD2] px-2.5 py-1 text-xs hover:bg-[#F1ECE1] cursor-pointer"
+                    >
+                      {h.query}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
         )}
 
         {result && (
