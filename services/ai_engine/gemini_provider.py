@@ -148,20 +148,28 @@ class GeminiProvider:
         ]
         body = self._build_payload(msgs, max_new_tokens=max_new_tokens, temperature=0.1, json_schema=True)
         url = f"{self.BASE_URL}/models/{self.model_name}:generateContent"
-        try:
-            async with httpx.AsyncClient(timeout=30.0) as client:
-                resp = await client.post(url, headers=self._headers(), json=body)
-            if resp.status_code != 200:
-                return None, f"Gemini structured generation returned HTTP {resp.status_code}."
-            candidates = resp.json().get("candidates") or []
-            parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
-            raw_text = "".join(p.get("text", "") for p in parts).strip()
-            parsed = json.loads(raw_text)
-            validated = schema_cls.model_validate(parsed)
-            return validated, None
-        except Exception as exc:
-            logger.warning("Gemini structured generation failed: %s", type(exc).__name__)
-            return None, f"Structured validation failed: {type(exc).__name__}"
+        last_err: Optional[str] = None
+        for attempt in range(3):
+            try:
+                async with httpx.AsyncClient(timeout=30.0) as client:
+                    resp = await client.post(url, headers=self._headers(), json=body)
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+                    last_err = f"Gemini structured generation returned HTTP {resp.status_code}."
+                    await asyncio.sleep(1.5 * (attempt + 1))
+                    continue
+                if resp.status_code != 200:
+                    return None, f"Gemini structured generation returned HTTP {resp.status_code}."
+                candidates = resp.json().get("candidates") or []
+                parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
+                raw_text = "".join(p.get("text", "") for p in parts).strip()
+                parsed = json.loads(raw_text)
+                validated = schema_cls.model_validate(parsed)
+                return validated, None
+            except Exception as exc:
+                logger.warning("Gemini structured generation failed: %s", type(exc).__name__)
+                last_err = f"Structured validation failed: {type(exc).__name__}"
+                break
+        return None, last_err
 
     async def stream_generate(
         self,

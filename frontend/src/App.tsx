@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AccessibilityProvider } from './context/AccessibilityContext';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { CommandPalette } from './components/CommandPalette';
 
 const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
 const AIChatPage = lazy(() => import('./pages/AIChatPage').then((m) => ({ default: m.AIChatPage })));
@@ -39,10 +41,12 @@ const HelpSupportPage = lazy(() => import('./pages/HelpSupportPage').then((m) =>
 
 export function App() {
   return (
-    <AccessibilityProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-base font-semibold bg-[#FAF8F2] text-[#0F1E36]" role="status">Loading VoiceMate AI...</div>}>
+    <ErrorBoundary>
+      <AccessibilityProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <CommandPalette />
+            <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-base font-semibold bg-[#FAF8F2] text-[#0F1E36]" role="status">Loading VoiceMate AI...</div>}>
             <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
@@ -88,6 +92,7 @@ export function App() {
         </BrowserRouter>
       </AuthProvider>
     </AccessibilityProvider>
+    </ErrorBoundary>
   );
 }
 
