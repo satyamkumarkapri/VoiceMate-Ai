@@ -2,28 +2,20 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Accessibility,
-  Activity,
-  BarChart3,
   BookOpen,
-  Brain,
   Cpu,
-  Database,
   Eye,
-  FileText,
   FolderOpen,
-  HelpCircle,
-  History,
   Home,
-  Image,
   LogOut,
   Menu,
+  MessageSquare,
   Mic,
+  Search,
   Settings,
   Shield,
   Sparkles,
-  User,
   Users,
-  Video,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -39,42 +31,25 @@ interface NavItem {
 
 const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
-    title: 'Study Workspace',
+    title: 'VoiceMate AI',
     items: [
-      { to: '/dashboard', label: 'Student Dashboard', icon: Home },
+      { to: '/', label: 'Home', icon: Home },
+      { to: '/chat', label: 'AI Chat', icon: MessageSquare },
+      { to: '/search', label: 'Search', icon: Search },
+      { to: '/research', label: 'Deep Research', icon: Sparkles },
+      { to: '/documents', label: 'My Documents', icon: FolderOpen },
       { to: '/voice', label: 'Voice Assistant', icon: Mic },
-      { to: '/reader', label: 'Document Reader', icon: FileText },
-      { to: '/documents', label: 'Uploaded Documents', icon: FolderOpen },
-      { to: '/diagrams', label: 'Diagram Description', icon: Image },
-      { to: '/lectures', label: 'Lecture Summarizer', icon: Video },
+      { to: '/model-lab', label: 'Model Lab', icon: Cpu },
+      { to: '/settings', label: 'Settings', icon: Settings },
     ],
   },
   {
-    title: 'AI Modules',
+    title: 'Role Dashboards',
     items: [
-      { to: '/module1', label: 'Module 1: Multimodal', icon: Sparkles },
-      { to: '/module2', label: 'Module 2: Transformers', icon: Brain },
-      { to: '/module3', label: 'Module 3: RAG Hub', icon: Database },
-      { to: '/module4', label: 'Module 4: Offline AI', icon: Cpu },
-    ],
-  },
-  {
-    title: 'Training & Analytics',
-    items: [
-      { to: '/training', label: 'Model Training', icon: Activity },
-      { to: '/evaluation', label: 'Evaluation Metrics', icon: BarChart3 },
-      { to: '/history', label: 'Learning History', icon: History },
-    ],
-  },
-  {
-    title: 'Account & Roles',
-    items: [
-      { to: '/profile', label: 'Student Profile', icon: User },
+      { to: '/dashboard', label: 'Student Dashboard', icon: BookOpen },
+      { to: '/accessibility', label: 'Accessibility', icon: Accessibility },
       { to: '/mentor', label: 'Mentor Dashboard', icon: Users, roles: ['mentor', 'admin'] },
       { to: '/admin', label: 'Admin Dashboard', icon: Shield, roles: ['admin'] },
-      { to: '/accessibility', label: 'Accessibility', icon: Accessibility },
-      { to: '/settings', label: 'Settings', icon: Settings },
-      { to: '/help', label: 'Help & Support', icon: HelpCircle },
     ],
   },
 ];

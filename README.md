@@ -93,3 +93,20 @@ docker compose up -d --build
 - [Deployment](docs/DEPLOYMENT.md)
 - [User Guide](docs/USER_GUIDE.md)
 - [Project Report](docs/PROJECT_REPORT.md)
+- [Ultimate Transformation Audit](documentation/ULTIMATE_TRANSFORMATION_AUDIT.md)
+
+---
+
+## AI Assistant, Universal Search & Deep Research (`services/ai_engine`)
+
+- **AI Chat (`/chat`)**: SSE streaming (`POST /api/chat/stream`), standard chat (`POST /api/chat`), markdown rendering, copy/regenerate/edit/stop, conversation CRUD (`/api/conversations*`), voice input/output, and tool routing (`math`, `web`, `deep_research`, `documents`, `general`).
+- **Universal Search (`/search`)**: Live Wikipedia, DuckDuckGo, arXiv academic search, and user document search (`POST /api/search`) with AI overview and search history (`/api/search/history`).
+- **Deep Research (`/research`)**: Multi-subquestion decomposition and cited markdown report synthesis (`POST /api/research`) with Read Aloud and Markdown export.
+- **Model Lab (`/model-lab`)**: Consolidated hub for Modules 1–4, Training, Evaluation, Diagrams, Document Reader, Lecture Summarizer, and live `/api/v1/models/registry` status.
+- **Document Intelligence (`/documents`)**: Generate Study Notes (`POST /api/v1/module3/study-notes`) and Compare Two Documents (`POST /api/v1/module3/compare`).
+
+### Run Platform Tests & Frontend Build
+```bash
+.venv/bin/pytest tests/test_ultimate_platform.py -v
+cd frontend && npm run build
+```

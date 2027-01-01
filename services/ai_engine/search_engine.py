@@ -1,0 +1,167 @@
+"""Universal AI Search Engine: Live Web Search, Academic (arXiv), and Deep Research."""
+import logging
+import re
+from typing import Dict, List
+from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
+
+from bs4 import BeautifulSoup
+import httpx
+
+from services.ai_engine.firecrawl_service import firecrawl_service
+from services.shared.config import get_settings
+
+logger = logging.getLogger("voicemate.search_engine")
+
+HEADERS = {
+    "User-Agent": "VoiceMateAI-ResearchBot/1.0 (+https://github.com/satyamkumarkapri/VoiceMate-Ai)"
+}
+
+
+async def search_wikipedia(query: str, limit: int = 3) -> List[Dict]:
+    results: List[Dict] = []
+    try:
+        async with httpx.AsyncClient(timeout=8.0, headers=HEADERS) as client:
+            resp = await client.get(
+                "https://en.wikipedia.org/w/api.php",
+                params={
+                    "action": "query",
+                    "list": "search",
+                    "srsearch": query,
+                    "format": "json",
+                    "srlimit": limit,
+                },
+            )
+            if resp.status_code != 200:
+                return results
+            items = resp.json().get("query", {}).get("search", [])
+            for it in items:
+                title = it.get("title", "")
+                snippet = BeautifulSoup(it.get("snippet", ""), "html.parser").get_text(" ", strip=True)
+                url = f"https://en.wikipedia.org/wiki/{title.replace(' ', '_')}"
+                results.append(
+                    {
+                        "title": title,
+                        "url": url,
+                        "domain": "en.wikipedia.org",
+                        "snippet": snippet,
+                        "published_date": it.get("timestamp", "")[:10],
+                        "source_type": "web",
+                    }
+                )
+    except Exception as exc:
+        logger.warning("Wikipedia search failed: %s", exc)
+    return results
+
+
+async def search_duckduckgo(query: str, limit: int = 5) -> List[Dict]:
+    results: List[Dict] = []
+    try:
+        async with httpx.AsyncClient(timeout=8.0, headers=HEADERS, follow_redirects=True) as client:
+            resp = await client.post("https://html.duckduckgo.com/html/", data={"q": query})
+            if resp.status_code != 200:
+                return results
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for block in soup.select(".result")[: limit + 2]:
+                a = block.select_one(".result__a")
+                snip_el = block.select_one(".result__snippet")
+                if not a:
+                    continue
+                href = a.get("href", "")
+                if not href.startswith("http"):
+                    continue
+                domain = urlparse(href).netloc
+                results.append(
+                    {
+                        "title": a.get_text(" ", strip=True),
+                        "url": href,
+                        "domain": domain,
+                        "snippet": snip_el.get_text(" ", strip=True) if snip_el else "",
+                        "published_date": "",
+                        "source_type": "web",
+                    }
+                )
+                if len(results) >= limit:
+                    break
+    except Exception as exc:
+        logger.warning("DuckDuckGo search failed: %s", exc)
+    return results
+
+
+async def search_arxiv(query: str, limit: int = 4) -> List[Dict]:
+    results: List[Dict] = []
+    try:
+        async with httpx.AsyncClient(timeout=10.0, headers=HEADERS) as client:
+            resp = await client.get(
+                "https://export.arxiv.org/api/query",
+                params={"search_query": f"all:{query}", "start": 0, "max_results": limit},
+            )
+            if resp.status_code != 200:
+                return results
+            root = ET.fromstring(resp.text)
+            ns = {"atom": "http://www.w3.org/2005/Atom"}
+            for entry in root.findall("atom:entry", ns):
+                title = (entry.findtext("atom:title", "", ns) or "").replace("\n", " ").strip()
+                summary = (entry.findtext("atom:summary", "", ns) or "").replace("\n", " ").strip()
+                published = (entry.findtext("atom:published", "", ns) or "")[:10]
+                link = entry.findtext("atom:id", "", ns) or ""
+                authors = [a.findtext("atom:name", "", ns) for a in entry.findall("atom:author", ns)]
+                if title and link:
+                    results.append(
+                        {
+                            "title": title,
+                            "url": link,
+                            "domain": "arxiv.org",
+                            "snippet": summary[:320] + ("..." if len(summary) > 320 else ""),
+                            "published_date": published,
+                            "authors": authors[:3],
+                            "source_type": "academic",
+                        }
+                    )
+    except Exception as exc:
+        logger.warning("arXiv academic search failed: %s", exc)
+    return results
+
+
+async def search_firecrawl(query: str, limit: int = 5) -> List[Dict]:
+    """Delegate live web search + markdown extraction to FirecrawlService."""
+    return await firecrawl_service.search(query, limit=limit)
+
+
+async def scrape_url_firecrawl(url: str) -> Dict:
+    """Delegate single-URL markdown extraction to FirecrawlService."""
+    return await firecrawl_service.scrape(url)
+
+
+async def universal_web_search(query: str, include_academic: bool = True, limit: int = 6) -> Dict:
+    """Run Firecrawl + Wikipedia + DuckDuckGo + optional arXiv academic search with deduplication & ranking."""
+    fc_results = await search_firecrawl(query, limit=limit)
+    wiki = await search_wikipedia(query, limit=3) if len(fc_results) < limit else []
+    ddg = await search_duckduckgo(query, limit=limit) if len(fc_results) < 2 else []
+    academic = await search_arxiv(query, limit=4) if include_academic else []
+
+    seen_urls = set()
+    web_results = []
+    for item in fc_results + wiki + ddg:
+        u = item["url"].rstrip("/")
+        if u not in seen_urls:
+            seen_urls.add(u)
+            web_results.append(item)
+
+    ranked_web = firecrawl_service.rank_results(query, web_results)[:limit]
+    status = "ok" if (ranked_web or academic) else "unavailable"
+    return {
+        "status": status,
+        "web_results": ranked_web,
+        "academic_results": academic,
+    }
+
+
+def decompose_research_query(query: str) -> List[str]:
+    """Break a complex research question into focused subquestions."""
+    clean = query.strip().rstrip("?")
+    return [
+        f"{clean} definition and core concepts",
+        f"{clean} recent research evidence and applications",
+        f"{clean} advantages limitations and comparisons",
+    ]

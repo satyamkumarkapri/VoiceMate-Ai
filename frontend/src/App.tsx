@@ -5,6 +5,10 @@ import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
+const AIChatPage = lazy(() => import('./pages/AIChatPage').then((m) => ({ default: m.AIChatPage })));
+const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
+const DeepResearchPage = lazy(() => import('./pages/DeepResearchPage').then((m) => ({ default: m.DeepResearchPage })));
+const ModelLabPage = lazy(() => import('./pages/ModelLabPage').then((m) => ({ default: m.ModelLabPage })));
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage })));
@@ -41,6 +45,10 @@ export function App() {
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
               <Route path="/dashboard" element={<ProtectedRoute><StudentDashboard /></ProtectedRoute>} />
+              <Route path="/chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
+              <Route path="/search" element={<ProtectedRoute><SearchPage /></ProtectedRoute>} />
+              <Route path="/research" element={<ProtectedRoute><DeepResearchPage /></ProtectedRoute>} />
+              <Route path="/model-lab" element={<ProtectedRoute><ModelLabPage /></ProtectedRoute>} />
               <Route path="/voice" element={<ProtectedRoute><VoiceAssistantPage /></ProtectedRoute>} />
               <Route path="/reader" element={<ProtectedRoute><DocumentReaderPage /></ProtectedRoute>} />
               <Route path="/documents" element={<ProtectedRoute><UploadedDocumentsPage /></ProtectedRoute>} />

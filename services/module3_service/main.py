@@ -37,6 +37,16 @@ class RAGQueryRequest(BaseModel):
     question: str = Field(..., min_length=2, max_length=1000)
     top_k: int = Field(default=5, ge=1, le=15)
     similarity_threshold: float = Field(default=0.25, ge=0.0, le=1.0)
+    document_filter: str = ""
+
+
+class CompareDocsRequest(BaseModel):
+    doc1: str = Field(..., min_length=1)
+    doc2: str = Field(..., min_length=1)
+
+
+class StudyNotesRequest(BaseModel):
+    document: str = Field(..., min_length=1)
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -152,6 +162,42 @@ async def query_rag(
     except Exception:
         pass
     return res
+
+
+@app.post("/api/v1/module3/compare")
+async def compare_documents(
+    payload: CompareDocsRequest,
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    r1 = rag_engine.query("Main concepts and key facts", top_k=3, similarity_threshold=0.0, document_filter=payload.doc1)
+    r2 = rag_engine.query("Main concepts and key facts", top_k=3, similarity_threshold=0.0, document_filter=payload.doc2)
+    return {
+        "doc1": payload.doc1,
+        "doc2": payload.doc2,
+        "doc1_summary": r1["answer"],
+        "doc2_summary": r2["answer"],
+        "doc1_excerpts": r1["retrieved_chunks"],
+        "doc2_excerpts": r2["retrieved_chunks"],
+    }
+
+
+@app.post("/api/v1/module3/study-notes")
+async def generate_study_notes(
+    payload: StudyNotesRequest,
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    res = rag_engine.query(
+        "Summarize the key definitions, main concepts, and important takeaways",
+        top_k=5,
+        similarity_threshold=0.0,
+        document_filter=payload.document,
+    )
+    return {
+        "document": payload.document,
+        "study_notes": res["answer"],
+        "key_excerpts": res["retrieved_chunks"],
+        "sources": res["sources"],
+    }
 
 
 @app.get("/api/v1/module3/evaluation")
