@@ -1,31 +1,34 @@
-"""Intelligent Answer Engine & Tool Router."""
+"""Intelligent Answer Engine & Verified Tool Router."""
 import logging
-import re
 from typing import Dict, List, Optional
 
 import httpx
 
 from services.ai_engine.calculator import try_evaluate_math
+from services.ai_engine.classifier import classify_question
 from services.ai_engine.llm_provider import llm_provider
 from services.ai_engine.search_engine import decompose_research_query, universal_web_search
+from services.ai_engine.verifier import (
+    ABSTENTION_MESSAGE,
+    assess_evidence,
+    filter_sources_for_entity,
+    validate_citations_strict,
+)
 from services.shared.config import get_settings
 
 logger = logging.getLogger("voicemate.router")
 
 
 def classify_route(query: str, mode: str = "auto") -> str:
-    if mode in ("web", "deep_research", "documents", "general"):
-        return mode
-    q = query.lower()
-    if try_evaluate_math(query) is not None:
-        return "math"
-    if any(w in q for w in ("latest", "current", "today", "2025", "2026", "news", "recent", "who is", "price of")):
-        return "web"
-    if any(w in q for w in ("research paper", "arxiv", "deep research", "compare evidence", "literature review")):
-        return "deep_research"
-    if any(w in q for w in ("my document", "my notes", "uploaded pdf", "uploaded file", "in my notes")):
-        return "documents"
-    return "general"
+    """Backward-compatible route classifier returning the selected execution route."""
+    return classify_question(query, mode)["route"] or "general"
+
+
+def validate_citations(answer: str, num_citations: int) -> str:
+    """Backward-compatible citation marker validator."""
+    dummy = [{"index": i + 1, "source_type": "document", "url": ""} for i in range(num_citations)]
+    cleaned, _ = validate_citations_strict(answer, dummy)
+    return cleaned
 
 
 async def query_user_documents(query: str, auth_header: Optional[str]) -> List[Dict]:
@@ -37,7 +40,7 @@ async def query_user_documents(query: str, auth_header: Optional[str]) -> List[D
             resp = await client.post(
                 f"{settings.MODULE3_SERVICE_URL}/api/v1/module3/query",
                 headers={"Authorization": auth_header},
-                json={"question": query, "top_k": 5, "similarity_threshold": 0.2},
+                json={"question": query, "top_k": 5, "similarity_threshold": 0.25},
             )
             if resp.status_code == 200:
                 return resp.json().get("sources", [])
@@ -64,16 +67,21 @@ async def classify_intent_with_encoder(query: str, auth_header: Optional[str]) -
     return None
 
 
-def validate_citations(answer: str, num_citations: int) -> str:
-    """Remove out-of-range [n] citation markers so answers never reference non-existent sources."""
-    def _repl(match: re.Match) -> str:
-        idx = int(match.group(1))
-        if 1 <= idx <= num_citations:
-            return match.group(0)
-        return ""
-
-    cleaned = re.sub(r"\[(\d+)\]", _repl, answer)
-    return re.sub(r"\s{2,}", " ", cleaned).strip()
+async def _fetch_verified_profile(auth_header: Optional[str]) -> Optional[Dict]:
+    if not auth_header:
+        return None
+    settings = get_settings()
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            resp = await client.get(
+                f"{settings.AUTH_SERVICE_URL}/api/v1/auth/me",
+                headers={"Authorization": auth_header},
+            )
+            if resp.status_code == 200:
+                return resp.json()
+    except Exception:
+        return None
+    return None
 
 
 async def run_intelligent_answer(
@@ -83,8 +91,12 @@ async def run_intelligent_answer(
     history: Optional[List[Dict]] = None,
     auth_header: Optional[str] = None,
 ) -> Dict:
-    route = classify_route(query, mode)
+    cls = classify_question(query, mode)
+    route = cls["route"] or "general"
+    category = cls["category"] or "general_knowledge"
+    entity_name = cls.get("entity")
     intent = await classify_intent_with_encoder(query, auth_header)
+
     tools_used: List[str] = []
     citations: List[Dict] = []
 
@@ -93,22 +105,50 @@ async def run_intelligent_answer(
         val = try_evaluate_math(query)
         if val is not None:
             tools_used.append("calculator")
+            ev = assess_evidence("mathematical", None, [])
             return {
                 "answer": f"The exact calculated result is **{val}**.",
                 "route": "math",
+                "question_category": category,
                 "intent": intent or "Mathematical question",
                 "tools_used": tools_used,
                 "citations": [],
+                "evidence_assessment": ev,
+                "uncertainty_notice": None,
                 "model_used": "ast_calculator",
             }
 
-    # 2. Gather grounded context based on route
+    # 2. Private Authenticated Profile (never leaked to web search)
+    if route == "profile":
+        profile = await _fetch_verified_profile(auth_header)
+        tools_used.append("private_profile")
+        if profile:
+            ans = (
+                f"**Private Account Profile:** You are signed in as **{profile.get('full_name', 'User')}** "
+                f"(`{profile.get('email', '')}`, role: `{profile.get('role', 'student')}`)."
+            )
+        else:
+            ans = "Please sign in to view your private account profile."
+        ev = assess_evidence("personal_profile", None, [])
+        return {
+            "answer": ans,
+            "route": "profile",
+            "question_category": category,
+            "intent": intent,
+            "tools_used": tools_used,
+            "citations": [],
+            "evidence_assessment": ev,
+            "uncertainty_notice": "Private authenticated account information (not from public web sources).",
+            "model_used": "auth_profile_store",
+        }
+
+    # 3. Document RAG (user-scoped)
     context_parts: List[str] = []
     if route in ("documents", "auto"):
         doc_sources = await query_user_documents(query, auth_header)
         if doc_sources:
             tools_used.append("document_rag")
-            for idx, s in enumerate(doc_sources, start=1):
+            for s in doc_sources:
                 citations.append(
                     {
                         "index": len(citations) + 1,
@@ -122,69 +162,97 @@ async def run_intelligent_answer(
                 context_parts.append(f"[{len(citations)}] {s['document']} p.{s['page']}: {s['content']}")
 
     if route == "documents" and not context_parts:
+        ev = assess_evidence("uploaded_documents", None, [])
         return {
             "answer": "Your uploaded documents do not contain enough information to answer this question. Try uploading relevant study files or switching to Web Research mode.",
             "route": "documents",
+            "question_category": category,
             "intent": intent,
             "tools_used": ["document_rag"],
             "citations": [],
+            "evidence_assessment": ev,
+            "uncertainty_notice": ev["uncertainty_notice"],
             "model_used": "rag_grounding_guard",
         }
 
+    # 4. Verified Web Search & Entity Disambiguation
+    disambig_meta: Dict = {}
     if route in ("web", "deep_research"):
-        subqs = decompose_research_query(query) if route == "deep_research" else [query]
+        if route == "deep_research":
+            subqs = decompose_research_query(query)[:2]
+        elif entity_name:
+            subqs = [f'"{entity_name}"', entity_name]
+        else:
+            subqs = [query]
+
         tools_used.append("deep_research" if route == "deep_research" else "web_search")
+        raw_items: List[Dict] = []
         seen_urls = set()
-        for sq in subqs[:2]:
-            sr = await universal_web_search(sq, include_academic=(route == "deep_research"), limit=4)
+        for sq in subqs:
+            sr = await universal_web_search(sq, include_academic=(route == "deep_research"), limit=5)
             for item in sr["web_results"] + sr["academic_results"]:
                 u = (item.get("url") or "").rstrip("/")
                 if u and u in seen_urls:
                     continue
                 if u:
                     seen_urls.add(u)
-                if len(citations) >= 8:
-                    break
-                citations.append(
-                    {
-                        "index": len(citations) + 1,
-                        "title": item["title"],
-                        "url": item["url"],
-                        "domain": item["domain"],
-                        "published_date": item.get("published_date", ""),
-                        "snippet": item["snippet"],
-                        "source_type": item["source_type"],
-                    }
-                )
-                body_text = item.get("content") or item["snippet"]
-                context_parts.append(f"[{len(citations)}] {item['title']} ({item['domain']}): {body_text[:500]}")
+                raw_items.append(item)
 
-        if not context_parts:
+        # Enforce exact entity disambiguation for person queries
+        verified_items, disambig_meta = filter_sources_for_entity(entity_name, raw_items)
+        ev = assess_evidence(category, entity_name, verified_items)
+
+        if not ev["sufficient"]:
             return {
-                "answer": "Live web search is currently unavailable or returned no results (network/rate-limit restriction). Please check your connection or try General AI mode.",
+                "answer": ABSTENTION_MESSAGE,
                 "route": route,
+                "question_category": category,
                 "intent": intent,
                 "tools_used": tools_used,
                 "citations": [],
-                "model_used": "search_unavailable",
+                "evidence_assessment": {**ev, **disambig_meta},
+                "uncertainty_notice": ev["uncertainty_notice"],
+                "model_used": "evidence_abstention_guard",
             }
 
-    # 3. Generate grounded response with Foundation LLM
+        for item in verified_items[:6]:
+            citations.append(
+                {
+                    "index": len(citations) + 1,
+                    "title": item["title"],
+                    "url": item["url"],
+                    "domain": item["domain"],
+                    "published_date": item.get("published_date", ""),
+                    "reliability_tier": item.get("reliability_tier", "general_web"),
+                    "snippet": item["snippet"],
+                    "source_type": item["source_type"],
+                }
+            )
+            body_text = item.get("content") or item["snippet"]
+            context_parts.append(f"[{len(citations)}] {item['title']} ({item['domain']}): {body_text[:600]}")
+    else:
+        ev = assess_evidence(category, entity_name, citations)
+
+    # 5. Grounded Generation (do not pass stale history into factual entity/web queries)
     tools_used.append("foundation_llm")
     context_str = "\n".join(context_parts)
+    safe_history = None if route in ("web", "deep_research") else history
     answer, model_used = await llm_provider.generate(
         query=query,
         context=context_str,
         concise=concise,
-        history=history,
+        history=safe_history,
     )
-    answer = validate_citations(answer, len(citations))
+    answer, valid_citations = validate_citations_strict(answer, citations)
 
     return {
         "answer": answer,
         "route": route,
+        "question_category": category,
         "intent": intent,
         "tools_used": tools_used,
-        "citations": citations,
+        "citations": valid_citations,
+        "evidence_assessment": {**ev, **disambig_meta},
+        "uncertainty_notice": ev.get("uncertainty_notice"),
         "model_used": model_used,
     }

@@ -53,8 +53,13 @@ class FoundationLLMProvider:
             else "Provide a well-structured, clear explanation with headings, bullet points, or code blocks where helpful."
         )
         sys_msg = (
-            "You are VoiceMate AI, an intelligent, accessible study and research assistant. "
-            f"{style} If context sources are provided, cite them as [1], [2] and never invent facts not in evidence."
+            "You are VoiceMate AI, an intelligent, evidence-grounded study and research assistant. "
+            f"{style} "
+            "Strict factual reliability rules: "
+            "1) Never invent biographies, professions, education, awards, or URLs. "
+            "2) When context sources are provided, use ONLY facts supported by those sources, cite them as [1], [2], and explain any disagreement between sources. "
+            "3) If the context does not verify a specific person, organization, or claim, respond: "
+            "\"I couldn't verify that information from reliable sources.\""
         )
         msgs = [{"role": "system", "content": sys_msg}]
         if history:

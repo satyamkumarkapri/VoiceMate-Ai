@@ -5,7 +5,7 @@ import { AppLayout } from '../components/AppLayout';
 import { SpeechControls } from '../components/SpeechControls';
 import { StatusBadge } from '../components/ui';
 import { useAccessibility } from '../context/AccessibilityContext';
-import { apiFetch, ApiError } from '../services/apiClient';
+import { apiFetch, apiRootFetch, ApiError } from '../services/apiClient';
 import { Module1AudioResponse, Module1TextResponse, RAGQueryResponse } from '../types/api';
 
 interface Message {
@@ -104,13 +104,23 @@ export const VoiceAssistantPage: React.FC = () => {
       let details: string[] = [];
 
       if (mode === 'module1') {
-        const res = await apiFetch<Module1TextResponse>('/module1/text', {
+        const res = await apiRootFetch<{
+          message: {
+            content: string;
+            citations?: { title: string; domain: string; url: string }[];
+            uncertainty_notice?: string | null;
+          };
+        }>('/chat', {
           method: 'POST',
-          body: JSON.stringify({ question: q }),
+          body: JSON.stringify({ message: q, mode: 'auto', concise: true }),
         });
-        spoken = `${res.structured_for_audio.introduction} ${res.structured_for_audio.main_points.join('. ')}. ${res.structured_for_audio.conclusion}`;
-        details = res.structured_for_audio.main_points;
-        setMessages((prev) => [...prev, { role: 'assistant', text: res.answer, details }]);
+        const msgText = res.message.content;
+        spoken = msgText;
+        details = [
+          ...(res.message.uncertainty_notice ? [`Note: ${res.message.uncertainty_notice}`] : []),
+          ...(res.message.citations || []).map((c, idx) => `[${idx + 1}] ${c.title} (${c.domain})${c.url ? ` — ${c.url}` : ''}`),
+        ];
+        setMessages((prev) => [...prev, { role: 'assistant', text: msgText, details }]);
       } else if (mode === 'rag') {
         const res = await apiFetch<RAGQueryResponse>('/module3/query', {
           method: 'POST',

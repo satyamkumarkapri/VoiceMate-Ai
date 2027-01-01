@@ -216,6 +216,9 @@ async def chat_endpoint(
         "citations": result["citations"],
         "tools_used": result["tools_used"],
         "route": result["route"],
+        "question_category": result.get("question_category"),
+        "evidence_assessment": result.get("evidence_assessment"),
+        "uncertainty_notice": result.get("uncertainty_notice"),
         "model_used": result["model_used"],
         "created_at": now_iso,
     }
