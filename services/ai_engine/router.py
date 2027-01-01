@@ -96,10 +96,14 @@ async def run_intelligent_answer(
     auth_header: Optional[str] = None,
     selected_model: str = "auto",
 ) -> Dict:
-    cls = classify_question(query, mode)
+    cls = classify_question(query, mode, history=history, concise=concise)
     route = cls["route"] or "general"
     category = cls["category"] or "general_knowledge"
     entity_name = cls.get("entity")
+    response_format = cls.get("response_format") or "ordinary"
+    depth = cls.get("depth") or "balanced"
+    is_followup = cls.get("is_followup") == "true"
+    effective_query = cls.get("effective_query") or query
     intent = await classify_intent_with_encoder(query, auth_header)
 
     tools_used: List[str] = []
@@ -147,11 +151,11 @@ async def run_intelligent_answer(
             "model_used": "auth_profile_store",
         }
 
-    # 3. Document RAG (user-scoped, including uploaded syllabi)
+    # 3. Document RAG (user-scoped, including uploaded syllabi and auto-mode document relevance)
     context_parts: List[str] = []
-    edu_ctx = extract_education_context(query) if category in ("syllabus_curriculum", "educational_institution") else {}
-    if route in ("documents", "auto") or category in ("syllabus_curriculum", "educational_institution"):
-        doc_sources = await query_user_documents(query, auth_header)
+    edu_ctx = extract_education_context(effective_query) if category in ("syllabus_curriculum", "educational_institution") else {}
+    if route == "documents" or mode == "auto" or category in ("syllabus_curriculum", "educational_institution"):
+        doc_sources = await query_user_documents(effective_query, auth_header)
         if doc_sources:
             tools_used.append("document_rag")
             for s in doc_sources:
@@ -188,13 +192,13 @@ async def run_intelligent_answer(
     )
     if need_web:
         if route == "deep_research":
-            subqs = decompose_research_query(query)[:2]
+            subqs = decompose_research_query(effective_query)[:2]
         elif entity_name:
             subqs = [f'"{entity_name}"', entity_name]
         elif category in ("syllabus_curriculum", "educational_institution"):
-            subqs = build_education_search_queries(query, category, edu_ctx)
+            subqs = build_education_search_queries(effective_query, category, edu_ctx)
         else:
-            subqs = [query]
+            subqs = [effective_query]
 
         tools_used.append("deep_research" if route == "deep_research" else "web_search")
         raw_items: List[Dict] = []
@@ -287,10 +291,14 @@ async def run_intelligent_answer(
         else:
             ev = assess_evidence(category, entity_name, citations)
 
-    # 5. Grounded Generation (keep history for educational/syllabus follow-ups; isolate obscure web queries)
+    # 5. Grounded Generation (keep history for follow-ups & educational queries; isolate unrelated web queries)
     tools_used.append("foundation_llm")
     context_str = "\n".join(context_parts)
-    safe_history = None if (route in ("web", "deep_research") and category not in ("syllabus_curriculum", "educational_institution")) else history
+    safe_history = (
+        None
+        if (route in ("web", "deep_research") and not is_followup and category not in ("syllabus_curriculum", "educational_institution"))
+        else history
+    )
     answer, model_used = await llm_provider.generate(
         query=query,
         context=context_str,
@@ -298,6 +306,8 @@ async def run_intelligent_answer(
         history=safe_history,
         category=category,
         selected_model=selected_model,
+        response_format=response_format,
+        depth=depth,
     )
     answer, valid_citations = validate_citations_strict(answer, citations)
 
@@ -305,6 +315,9 @@ async def run_intelligent_answer(
         "answer": answer,
         "route": route,
         "question_category": category,
+        "response_format": response_format,
+        "depth": depth,
+        "is_followup": is_followup,
         "intent": intent,
         "tools_used": tools_used,
         "citations": valid_citations,

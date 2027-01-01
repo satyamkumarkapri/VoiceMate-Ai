@@ -92,7 +92,21 @@ def assess_evidence(
     sources: List[Dict],
 ) -> Dict:
     """Assess evidence sufficiency without fabricating arbitrary percentage scores."""
-    if category in ("mathematical", "personal_profile", "academic", "programming_technical", "general_knowledge"):
+    if category in (
+        "mathematical",
+        "personal_profile",
+        "academic",
+        "programming_technical",
+        "general_knowledge",
+        "location_geography",
+        "career_guidance",
+        "competitive_exams",
+        "health_medicine",
+        "law_government",
+        "business_economics",
+        "humanities_social",
+        "creative_professional",
+    ):
         return {
             "sufficient": True,
             "evidence_level": "tool_or_model_grounded" if category != "mathematical" else "exact_computation",

@@ -49,6 +49,47 @@ class FoundationLLMProvider:
             self._model.eval()
         return self._tok, self._model
 
+    def _build_structure_instruction(self, response_format: str, depth: str, concise: bool) -> str:
+        if concise or depth == "short":
+            return (
+                "Be concise (2-4 clear sentences) and natural for spoken audio. "
+                "Give the direct answer immediately without unnecessary preamble."
+            )
+
+        depth_map = {
+            "beginner": "Use simple, beginner-friendly language, expand technical abbreviations on first use, and include an intuitive everyday example.",
+            "advanced": "Provide a rigorous, advanced explanation with precise terminology, edge cases, and formal reasoning.",
+            "detailed": "Provide a thorough, step-by-step explanation with clear headings, concrete examples, and key takeaways.",
+            "balanced": "Use clear, natural language; expand technical abbreviations on first use; avoid long introductions; keep simple questions concise.",
+        }
+        format_map = {
+            "educational": (
+                "Adapt structure to: 1) Definition, 2) Clear Explanation, 3) Key Concepts, "
+                "4) Concrete Example, 5) Practical Application, 6) Short Summary."
+            ),
+            "technical": (
+                "Adapt structure to: 1) Problem, 2) Root Cause or Concept, 3) Solution, "
+                "4) Implementation or Code, 5) Explanation, 6) Verification."
+            ),
+            "comparison": (
+                "Use a concise Markdown comparison table for the main criteria, explain important differences, "
+                "and finish with a balanced conclusion."
+            ),
+            "location": (
+                "Identify the exact location, state/province, country, and key geographical context, "
+                "and explicitly disambiguate any places with similar names."
+            ),
+            "college_university": (
+                "Identify the institution accurately; cover courses, location, and facilities when verified; "
+                "clearly separate Official Verified Facts from General Academic Guidance; never invent fees, syllabuses, rankings, or affiliations."
+            ),
+            "ordinary": (
+                "Keep simple factual questions brief and direct. For broader questions, use: "
+                "Direct Answer -> Simple Explanation -> Key Details -> Example (if helpful) -> Short Conclusion."
+            ),
+        }
+        return f"{depth_map.get(depth, depth_map['balanced'])} {format_map.get(response_format, format_map['ordinary'])}"
+
     def _build_messages(
         self,
         query: str,
@@ -56,12 +97,10 @@ class FoundationLLMProvider:
         concise: bool = False,
         history: Optional[List[Dict]] = None,
         category: str = "general_knowledge",
+        response_format: str = "ordinary",
+        depth: str = "balanced",
     ):
-        style = (
-            "Be concise (2-4 sentences) and clear for spoken audio."
-            if concise
-            else "Provide a well-structured, clear explanation with headings, bullet points, or code blocks where helpful."
-        )
+        style = self._build_structure_instruction(response_format, depth, concise)
         if context and ("[Web Source]" in context or "[Uploaded Document]" in context):
             grounding_rules = (
                 "Strict factual reliability & educational clarity rules: "
@@ -125,9 +164,19 @@ class FoundationLLMProvider:
         max_new_tokens: int = 240,
         category: str = "general_knowledge",
         selected_model: str = "auto",
+        response_format: str = "ordinary",
+        depth: str = "balanced",
     ) -> tuple[str, str]:
-        msgs = self._build_messages(query, context, concise, history, category=category)
-        effective_max = 180 if concise else max(max_new_tokens, 512)
+        msgs = self._build_messages(
+            query,
+            context,
+            concise,
+            history,
+            category=category,
+            response_format=response_format,
+            depth=depth,
+        )
+        effective_max = 180 if (concise or depth == "short") else max(max_new_tokens, 640)
 
         # 1. Unified Multi-Model Provider Registry (Gemini + NVIDIA + Groq + Cloudflare + Local, Auto or Manual)
         if (
@@ -208,9 +257,19 @@ class FoundationLLMProvider:
         max_new_tokens: int = 240,
         category: str = "general_knowledge",
         selected_model: str = "auto",
+        response_format: str = "ordinary",
+        depth: str = "balanced",
     ) -> AsyncGenerator[Tuple[str, str], None]:
-        msgs = self._build_messages(query, context, concise, history, category=category)
-        effective_max = 180 if concise else max(max_new_tokens, 512)
+        msgs = self._build_messages(
+            query,
+            context,
+            concise,
+            history,
+            category=category,
+            response_format=response_format,
+            depth=depth,
+        )
+        effective_max = 180 if (concise or depth == "short") else max(max_new_tokens, 640)
 
         if (
             selected_model != "auto"

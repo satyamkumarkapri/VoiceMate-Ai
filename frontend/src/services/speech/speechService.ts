@@ -51,8 +51,34 @@ export function selectVoiceForLanguage(
   return { voice: enFallback, fallbackNotice: null };
 }
 
+export function formatTextForSpeech(rawText: string): string {
+  if (!rawText) return '';
+  let text = rawText;
+  // Replace fenced code blocks with a spoken notice rather than reading syntax aloud
+  text = text.replace(/```([a-zA-Z0-9_-]*)\n[\s\S]*?```/g, (_m, lang) =>
+    lang ? ` ${lang} code example shown on screen. ` : ' Code example shown on screen. '
+  );
+  // Strip inline code backticks while keeping the identifier
+  text = text.replace(/`([^`]+)`/g, '$1');
+  // Convert markdown links [label](url) -> label
+  text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1');
+  // Remove numeric citation brackets [1], [2] for smoother audio
+  text = text.replace(/\[\d+\]/g, '');
+  // Turn markdown headings into natural spoken pauses
+  text = text.replace(/^#{1,6}\s+(.+)$/gm, '$1.');
+  // Convert markdown table dividers and pipes into commas/spaces
+  text = text.replace(/^\|?[\s:-]+\|[\s|:-]*$/gm, '');
+  text = text.replace(/\|/g, ', ');
+  // Strip bold/italic/strikethrough/blockquote markers and list bullets
+  text = text.replace(/[*_~]+/g, '');
+  text = text.replace(/^\s*[-+•>]\s+/gm, '');
+  text = text.replace(/^\s*(\d+)\.\s+/gm, 'Step $1: ');
+  // Normalize whitespace
+  return text.replace(/\s+/g, ' ').trim();
+}
+
 export function chunkSpeechText(text: string, maxLen = 220): string[] {
-  const clean = text.replace(/\s+/g, ' ').trim();
+  const clean = formatTextForSpeech(text);
   if (!clean) return [];
   if (clean.length <= maxLen) return [clean];
 

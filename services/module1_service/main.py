@@ -6,14 +6,18 @@ import uuid
 from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from services.ai_engine.llm_provider import llm_provider
 from services.module1_service.pipeline import engine
 from services.module1_service.schemas import (
+    DiagramFollowupRequest,
+    DiagramFollowupResponse,
     Module1AudioResponse,
     Module1ImageResponse,
     Module1TextResponse,
     Module1VideoResponse,
     TextQuestionRequest,
 )
+from services.module1_service.vision_pipeline import analyze_diagram_multimodal
 from services.shared.config import get_settings
 from services.shared.database import get_database
 from services.shared.logging_utils import configure_logging, register_exception_handlers
@@ -175,26 +179,60 @@ async def process_image(
     file: UploadFile = File(...),
     current_user: TokenUser = Depends(get_current_user),
 ) -> Module1ImageResponse:
-    tmp_path = await _save_validated_upload(file, IMAGE_EXTS)
-    try:
-        res = engine.describe_image_file(tmp_path)
-        description, labels, reading_order, ocr_text, diagram_type, title, relationships = res
-        await _record_m1_interaction(
-            current_user.user_id,
-            "image_diagram",
-            file.filename or "diagram",
-            description,
-            {"labels_count": len(labels), "diagram_type": diagram_type},
+    ext = os.path.splitext(file.filename or "")[1].lower()
+    if ext and ext not in IMAGE_EXTS:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "code": "INVALID_FILE_TYPE",
+                "message": f"Unsupported file extension '{ext}'. Allowed: {sorted(IMAGE_EXTS)}",
+            },
         )
-        return Module1ImageResponse(
-            description=description,
-            labels=labels,
-            reading_order=reading_order,
-            ocr_text=ocr_text,
-            diagram_type=diagram_type,
-            title=title,
-            relationships=relationships,
-        )
-    finally:
-        if os.path.exists(tmp_path):
-            os.remove(tmp_path)
+    raw_bytes = await file.read()
+    res = await analyze_diagram_multimodal(
+        raw_bytes=raw_bytes,
+        filename=file.filename or "diagram.png",
+        content_type=file.content_type or "",
+        local_fallback_fn=engine.describe_pil_image,
+    )
+    await _record_m1_interaction(
+        current_user.user_id,
+        "image_diagram",
+        file.filename or "diagram",
+        res["description"],
+        {
+            "labels_count": len(res["labels"]),
+            "diagram_type": res["diagram_type"],
+            "provider_used": res.get("provider_used", ""),
+            "model_used": res.get("model_used", ""),
+        },
+    )
+    return Module1ImageResponse(**res)
+
+
+@app.post("/api/v1/module1/image/followup", response_model=DiagramFollowupResponse)
+async def diagram_followup(
+    payload: DiagramFollowupRequest,
+    current_user: TokenUser = Depends(get_current_user),
+) -> DiagramFollowupResponse:
+    ctx = payload.diagram_context or {}
+    context_str = (
+        f"Uploaded Image Title: {ctx.get('title', 'Diagram')}\n"
+        f"Image Type: {ctx.get('diagram_type', 'Educational Diagram')}\n"
+        f"Overall Explanation: {ctx.get('overall_explanation') or ctx.get('description', '')}\n"
+        f"Recognized Components/Labels: {', '.join(ctx.get('labels') or [])}\n"
+        f"Relationships: {', '.join(ctx.get('relationships') or [])}\n"
+        f"Reading Order / Steps: {' -> '.join(ctx.get('reading_order') or [])}\n"
+        f"Important Observations: {', '.join(ctx.get('important_observations') or [])}\n"
+        f"OCR Text: {ctx.get('ocr_text', '')}\n"
+        f"Uncertain OCR Notes: {ctx.get('ocr_uncertain_notes', '')}"
+    )
+    answer, model_used = await llm_provider.generate(
+        query=payload.question,
+        context=context_str,
+        concise=False,
+        history=payload.history,
+        category="academic",
+        response_format="educational",
+    )
+    return DiagramFollowupResponse(answer=answer, model_used=model_used)

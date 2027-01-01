@@ -31,6 +31,7 @@ export const VoiceAssistantPage: React.FC = () => {
 
   const [question, setQuestion] = useState('');
   const [mode, setMode] = useState<'module1' | 'rag' | 'offline'>('module1');
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [listening, setListening] = useState(false);
   const [recordingAudio, setRecordingAudio] = useState(false);
@@ -105,6 +106,7 @@ export const VoiceAssistantPage: React.FC = () => {
 
       if (mode === 'module1') {
         const res = await apiRootFetch<{
+          conversation_id?: string;
           message: {
             content: string;
             citations?: { title: string; domain: string; url: string }[];
@@ -112,8 +114,16 @@ export const VoiceAssistantPage: React.FC = () => {
           };
         }>('/chat', {
           method: 'POST',
-          body: JSON.stringify({ message: q, mode: 'auto', concise: true }),
+          body: JSON.stringify({
+            conversation_id: conversationId,
+            message: q,
+            mode: 'auto',
+            concise: true,
+          }),
         });
+        if (res.conversation_id) {
+          setConversationId(res.conversation_id);
+        }
         const msgText = res.message.content;
         spoken = msgText;
         details = [

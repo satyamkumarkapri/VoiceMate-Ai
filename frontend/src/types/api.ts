@@ -76,6 +76,14 @@ export interface Module1ImageResponse {
   diagram_type?: string;
   title?: string;
   relationships?: string[];
+  overall_explanation?: string;
+  important_observations?: string[];
+  easy_summary?: string;
+  ocr_uncertain_notes?: string;
+  provider_used?: string;
+  model_used?: string;
+  image_dimensions?: string;
+  latency_ms?: number | null;
 }
 
 export interface ModelRegistryItem {

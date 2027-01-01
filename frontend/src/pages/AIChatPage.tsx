@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import {
   Check,
   Copy,
@@ -567,8 +568,8 @@ export const AIChatPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="prose prose-sm max-w-none leading-relaxed">
-                  <ReactMarkdown>{m.content || '...'}</ReactMarkdown>
+                <div className="prose prose-sm max-w-none leading-relaxed overflow-x-auto">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content || '...'}</ReactMarkdown>
                 </div>
 
                 {m.citations && m.citations.length > 0 && (

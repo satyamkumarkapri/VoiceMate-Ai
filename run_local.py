@@ -58,6 +58,7 @@ from services.labs_service import module2_lab
 from services.labs_service.module3_lab import rag_platform
 from services.labs_service.router import router as labs_router
 from services.module1_service.main import (
+    diagram_followup as m1_diagram_followup,
     process_audio as m1_process_audio,
     process_image as m1_process_image,
     process_text as m1_process_text,
@@ -172,6 +173,7 @@ app.post("/api/v1/module1/text")(m1_process_text)
 app.post("/api/v1/module1/audio")(m1_process_audio)
 app.post("/api/v1/module1/video")(m1_process_video)
 app.post("/api/v1/module1/image")(m1_process_image)
+app.post("/api/v1/module1/image/followup")(m1_diagram_followup)
 
 # Module 2 Feedback routes
 app.get("/api/v1/module2/feedback")(m2_list_feedback)

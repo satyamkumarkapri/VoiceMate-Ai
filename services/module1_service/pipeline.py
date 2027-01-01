@@ -194,6 +194,9 @@ class MultimodalEngine:
 
     def describe_image_file(self, image_path: str) -> Tuple[str, List[str], List[str], str, str, str, List[str]]:
         img = Image.open(image_path).convert("RGB")
+        return self.describe_pil_image(img)
+
+    def describe_pil_image(self, img: Image.Image) -> Tuple[str, List[str], List[str], str, str, str, List[str]]:
         img_np = np.array(img)
 
         # 1. OCR with spatial coordinates -> logical reading order (top-to-bottom, left-to-right)

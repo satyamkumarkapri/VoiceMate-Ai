@@ -210,6 +210,90 @@ class GeminiUnifiedProvider(BaseLLMProvider):
         except Exception as exc:
             logger.warning("Gemini stream failed: %s", type(exc).__name__)
 
+    async def generate_vision(
+        self,
+        prompt: str,
+        image_bytes: bytes,
+        mime_type: str = "image/jpeg",
+        model_id: Optional[str] = None,
+        max_tokens: int = 1600,
+        temperature: float = 0.2,
+        json_mode: bool = True,
+        system_instruction: Optional[str] = None,
+    ) -> ProviderResponse:
+        """Analyze an image using Gemini's multimodal generateContent API."""
+        import base64
+
+        s = get_settings()
+        mid = (model_id or s.GEMINI_MULTIMODAL_MODEL or s.GEMINI_FAST_MODEL).strip()
+        if not self.is_configured:
+            return ProviderResponse(content="", provider="gemini", model_id=mid, error="GEMINI_API_KEY not configured.")
+        if not image_bytes:
+            return ProviderResponse(content="", provider="gemini", model_id=mid, error="Empty image payload.")
+
+        b64_data = base64.b64encode(image_bytes).decode("ascii")
+        gen_cfg: Dict[str, Any] = {"maxOutputTokens": max_tokens, "temperature": temperature}
+        if json_mode:
+            gen_cfg["responseMimeType"] = "application/json"
+
+        body: Dict[str, Any] = {
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"inline_data": {"mime_type": mime_type, "data": b64_data}},
+                        {"text": prompt},
+                    ],
+                }
+            ],
+            "generationConfig": gen_cfg,
+        }
+        if system_instruction:
+            body["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+
+        url = f"{self.BASE_URL}/models/{mid}:generateContent"
+        start = time.perf_counter()
+        last_err = "Unknown Gemini Vision error"
+
+        for attempt in range(3):
+            try:
+                async with httpx.AsyncClient(timeout=45.0) as client:
+                    resp = await client.post(url, headers=self._headers(), json=body)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    cands = data.get("candidates") or []
+                    parts = ((cands[0].get("content") or {}).get("parts") or []) if cands else []
+                    text = "".join(p.get("text", "") for p in parts).strip()
+                    if not text:
+                        finish = cands[0].get("finishReason") if cands else None
+                        return ProviderResponse(
+                            content="",
+                            provider="gemini",
+                            model_id=mid,
+                            finish_reason=finish,
+                            error=f"Gemini returned empty vision content (finishReason={finish}).",
+                        )
+                    return ProviderResponse(
+                        content=text,
+                        provider="gemini",
+                        model_id=mid,
+                        finish_reason=cands[0].get("finishReason") if cands else None,
+                        usage=data.get("usageMetadata") or {},
+                        latency_ms=round((time.perf_counter() - start) * 1000, 1),
+                    )
+                last_err = f"HTTP {resp.status_code}"
+                if resp.status_code in (429, 500, 503) and attempt < 2:
+                    await asyncio.sleep(0.8 * (attempt + 1))
+                    continue
+                break
+            except Exception as exc:
+                last_err = type(exc).__name__
+                if attempt < 2:
+                    await asyncio.sleep(0.6 * (attempt + 1))
+                    continue
+        logger.warning("Gemini vision %s failed: %s", mid, last_err)
+        return ProviderResponse(content="", provider="gemini", model_id=mid, error=last_err)
+
     async def list_models(self) -> List[str]:
         if not self.is_configured:
             return []

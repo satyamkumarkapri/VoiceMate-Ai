@@ -250,9 +250,11 @@ async def chat_stream_endpoint(
             messages = messages[:idx]
 
     auth_header = request.headers.get("Authorization")
-    q_cls = classify_question(payload.message, payload.mode)
+    q_cls = classify_question(payload.message, payload.mode, history=messages, concise=payload.concise)
     route = q_cls["route"] or "general"
     q_category = q_cls["category"] or "general_knowledge"
+    q_format = q_cls.get("response_format") or "ordinary"
+    q_depth = q_cls.get("depth") or "balanced"
 
     async def event_generator():
         yield f"data: {json.dumps({'type': 'meta', 'conversation_id': str(conv['_id']), 'route': route})}\n\n"
@@ -282,6 +284,8 @@ async def chat_stream_endpoint(
                 history=messages,
                 category=q_category,
                 selected_model=payload.selected_model,
+                response_format=q_format,
+                depth=q_depth,
             ):
                 full_parts.append(tok)
                 model_used = used

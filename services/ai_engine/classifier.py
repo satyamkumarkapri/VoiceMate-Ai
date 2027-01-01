@@ -1,6 +1,6 @@
-"""10-Category Intelligent Question Classifier for factual routing."""
+"""Universal Intelligent Question Classifier, Depth Detector & Follow-up Resolver."""
 import re
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 from services.ai_engine.calculator import try_evaluate_math
 
@@ -75,6 +75,32 @@ CREATIVE_PATTERNS = [
     re.compile(r"\b(?:write\s+(?:a|an|me)|draft\s+(?:a|an)|story|essay|email|cover\s+letter|brainstorm|presentation\s+outline|speech\s+script)\b", re.I),
 ]
 
+COMPARISON_PATTERNS = [
+    re.compile(r"\b(?:compare|comparison|versus|vs\.?|difference\s+between|pros\s+and\s+cons|better\s+than)\b", re.I),
+]
+
+LOCATION_PATTERNS = [
+    re.compile(r"\b(?:where\s+is|located\s+in|capital\s+of|which\s+state|which\s+country|geography\s+of|coordinates\s+of)\b", re.I),
+]
+
+TRAVEL_PATTERNS = [
+    re.compile(r"\b(?:how\s+to\s+reach|nearest\s+airport|railway\s+station|train\s+to|flight\s+to|distance\s+between|travel\s+to|route\s+from)\b", re.I),
+]
+
+CAREER_PATTERNS = [
+    re.compile(r"\b(?:career\s+in|roadmap\s+for|interview\s+prep|resume|skills\s+needed\s+for|job\s+roles?|salary\s+for)\b", re.I),
+]
+
+EXAM_PATTERNS = [
+    re.compile(r"\b(?:jee|neet|gate|upsc|cat|ielts|gre|ssc|competitive\s+exam|exam\s+preparation|mock\s+test)\b", re.I),
+]
+
+FOLLOWUP_REF_PATTERN = re.compile(
+    r"\b(?:it|its|that|this|they|their|them|those|these|second\s+point|first\s+point|third\s+point|"
+    r"previous|above|explain\s+more|more\s+details|what\s+about|how\s+about|elaborate)\b",
+    re.I,
+)
+
 
 def extract_education_context(query: str) -> Dict[str, Optional[str]]:
     """Extract institution, programme, branch, year/semester, regulation, and subject from a study query."""
@@ -111,68 +137,148 @@ def extract_person_entity(query: str) -> Optional[str]:
     return None
 
 
-def classify_question(query: str, mode: str = "auto") -> Dict[str, Optional[str]]:
-    """Classify query into one of 10 categories and extract optional entity."""
+def detect_response_preferences(query: str, category: str, concise: bool = False) -> Dict[str, str]:
+    """Detect requested depth/length and ideal structured response format."""
+    q = query.lower()
+    if concise or re.search(r"\b(?:in\s+short|briefly|short\s+answer|one\s+line|two\s+lines|tl;?dr|summarize\s+briefly)\b", q):
+        depth = "short"
+    elif re.search(r"\b(?:beginner|simple\s+terms|easy\s+language|like\s+i'?m\s+5|eli5|basics?)\b", q):
+        depth = "beginner"
+    elif re.search(r"\b(?:advanced|deep\s+dive|rigorous|graduate|research\s+level)\b", q):
+        depth = "advanced"
+    elif re.search(r"\b(?:detailed|in\s+detail|complete|10\s*marks?|step\s*by\s*step|comprehensive)\b", q):
+        depth = "detailed"
+    else:
+        depth = "balanced"
+
+    if any(p.search(query) for p in COMPARISON_PATTERNS):
+        fmt = "comparison"
+    elif category in ("educational_institution", "syllabus_curriculum"):
+        fmt = "college_university"
+    elif category in ("location_geography", "travel_transportation"):
+        fmt = "location"
+    elif category == "programming_technical":
+        fmt = "technical"
+    elif category in ("academic", "competitive_exams", "health_medicine", "law_government", "business_economics", "humanities_social"):
+        fmt = "educational"
+    else:
+        fmt = "ordinary"
+
+    return {"depth": depth, "response_format": fmt}
+
+
+def resolve_followup_query(query: str, history: Optional[List[Dict]] = None) -> Dict[str, Optional[str]]:
+    """Resolve follow-up references like 'it', 'that college', or 'explain the second point' using recent history."""
     q = query.strip()
-    entity = extract_person_entity(q)
+    if not history or not FOLLOWUP_REF_PATTERN.search(q):
+        return {"effective_query": q, "is_followup": False, "prior_subject": None}
+
+    prior_user_msgs = [
+        str(m.get("content", "")).strip()
+        for m in history[-6:]
+        if m.get("role") == "user" and str(m.get("content", "")).strip()
+    ]
+    if not prior_user_msgs:
+        return {"effective_query": q, "is_followup": False, "prior_subject": None}
+
+    prior_subject = prior_user_msgs[-1][:140]
+    effective_query = f"{prior_subject} — follow-up: {q}"
+    return {"effective_query": effective_query, "is_followup": True, "prior_subject": prior_subject}
+
+
+def classify_question(
+    query: str,
+    mode: str = "auto",
+    history: Optional[List[Dict]] = None,
+    concise: bool = False,
+) -> Dict[str, Optional[str]]:
+    """Classify query into intent, category, route, entity, and response format."""
+    followup = resolve_followup_query(query, history)
+    q = query.strip()
+    effective_q = followup["effective_query"] or q
+    entity = extract_person_entity(q) or (extract_person_entity(effective_q) if followup["is_followup"] else None)
+
+    def _finish(category: str, route: str, ent: Optional[str] = None) -> Dict[str, Optional[str]]:
+        prefs = detect_response_preferences(q, category, concise=concise)
+        return {
+            "category": category,
+            "route": route,
+            "entity": ent,
+            "response_format": prefs["response_format"],
+            "depth": prefs["depth"],
+            "is_followup": "true" if followup["is_followup"] else "false",
+            "effective_query": effective_q,
+        }
 
     if mode == "documents":
-        return {"category": "uploaded_documents", "route": "documents", "entity": entity}
+        return _finish("uploaded_documents", "documents", entity)
     if mode == "deep_research":
-        return {"category": "research", "route": "deep_research", "entity": entity}
+        return _finish("research", "deep_research", entity)
     if mode == "web":
         cat = "person_identity" if entity else "current_information"
-        return {"category": cat, "route": "web", "entity": entity}
+        return _finish(cat, "web", entity)
     if mode == "general":
-        return {"category": "general_knowledge", "route": "general", "entity": entity}
+        return _finish("general_knowledge", "general", entity)
 
-    # Auto mode classification
+    # Auto mode classification (check current query first, then resolved follow-up context)
     if try_evaluate_math(q) is not None:
-        return {"category": "mathematical", "route": "math", "entity": None}
+        return _finish("mathematical", "math", None)
 
     if any(p.search(q) for p in PROFILE_PATTERNS):
-        return {"category": "personal_profile", "route": "profile", "entity": None}
+        return _finish("personal_profile", "profile", None)
 
     if any(p.search(q) for p in DOC_PATTERNS):
-        return {"category": "uploaded_documents", "route": "documents", "entity": None}
+        return _finish("uploaded_documents", "documents", None)
 
     if entity:
-        return {"category": "person_identity", "route": "web", "entity": entity}
+        return _finish("person_identity", "web", entity)
 
     if any(p.search(q) for p in RESEARCH_PATTERNS):
-        return {"category": "research", "route": "deep_research", "entity": None}
+        return _finish("research", "deep_research", None)
 
     if any(p.search(q) for p in CURRENT_PATTERNS):
-        return {"category": "current_information", "route": "web", "entity": None}
+        return _finish("current_information", "web", None)
 
-    if any(p.search(q) for p in SYLLABUS_PATTERNS):
-        return {"category": "syllabus_curriculum", "route": "web", "entity": None}
+    if any(p.search(effective_q) for p in SYLLABUS_PATTERNS):
+        return _finish("syllabus_curriculum", "web", None)
 
-    if any(p.search(q) for p in INSTITUTION_PATTERNS):
-        return {"category": "educational_institution", "route": "web", "entity": None}
+    if any(p.search(effective_q) for p in INSTITUTION_PATTERNS):
+        return _finish("educational_institution", "web", None)
 
-    if any(p.search(q) for p in ORG_PATTERNS):
-        return {"category": "company_organization", "route": "web", "entity": None}
+    if any(p.search(q) for p in LOCATION_PATTERNS):
+        return _finish("location_geography", "general", None)
 
-    if any(p.search(q) for p in HEALTH_PATTERNS):
-        return {"category": "health_medicine", "route": "general", "entity": None}
+    if any(p.search(q) for p in TRAVEL_PATTERNS):
+        return _finish("travel_transportation", "web", None)
 
-    if any(p.search(q) for p in LAW_GOV_PATTERNS):
-        return {"category": "law_government", "route": "general", "entity": None}
+    if any(p.search(effective_q) for p in ORG_PATTERNS):
+        return _finish("company_organization", "web", None)
+
+    if any(p.search(effective_q) for p in EXAM_PATTERNS):
+        return _finish("competitive_exams", "general", None)
+
+    if any(p.search(effective_q) for p in CAREER_PATTERNS):
+        return _finish("career_guidance", "general", None)
+
+    if any(p.search(effective_q) for p in HEALTH_PATTERNS):
+        return _finish("health_medicine", "general", None)
+
+    if any(p.search(effective_q) for p in LAW_GOV_PATTERNS):
+        return _finish("law_government", "general", None)
 
     if any(p.search(q) for p in CREATIVE_PATTERNS):
-        return {"category": "creative_professional", "route": "general", "entity": None}
+        return _finish("creative_professional", "general", None)
 
-    if any(p.search(q) for p in BUSINESS_ECON_PATTERNS):
-        return {"category": "business_economics", "route": "general", "entity": None}
+    if any(p.search(effective_q) for p in BUSINESS_ECON_PATTERNS):
+        return _finish("business_economics", "general", None)
 
-    if any(p.search(q) for p in HUMANITIES_PATTERNS):
-        return {"category": "humanities_social", "route": "general", "entity": None}
+    if any(p.search(effective_q) for p in HUMANITIES_PATTERNS):
+        return _finish("humanities_social", "general", None)
 
-    if any(p.search(q) for p in PROGRAMMING_PATTERNS):
-        return {"category": "programming_technical", "route": "general", "entity": None}
+    if any(p.search(effective_q) for p in PROGRAMMING_PATTERNS):
+        return _finish("programming_technical", "general", None)
 
-    if any(p.search(q) for p in ACADEMIC_PATTERNS):
-        return {"category": "academic", "route": "general", "entity": None}
+    if any(p.search(effective_q) for p in ACADEMIC_PATTERNS):
+        return _finish("academic", "general", None)
 
-    return {"category": "general_knowledge", "route": "general", "entity": None}
+    return _finish("general_knowledge", "general", None)

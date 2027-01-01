@@ -40,3 +40,22 @@ class Module1ImageResponse(BaseModel):
     diagram_type: str = "Educational Diagram"
     title: str = "Untitled Diagram"
     relationships: List[str] = []
+    overall_explanation: str = ""
+    important_observations: List[str] = []
+    easy_summary: str = ""
+    ocr_uncertain_notes: str = ""
+    provider_used: str = ""
+    model_used: str = ""
+    image_dimensions: str = ""
+    latency_ms: Optional[float] = None
+
+
+class DiagramFollowupRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=1500)
+    diagram_context: dict
+    history: List[dict] = []
+
+
+class DiagramFollowupResponse(BaseModel):
+    answer: str
+    model_used: str
