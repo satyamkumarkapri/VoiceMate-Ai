@@ -138,7 +138,7 @@ def select_optimal_model(
 
         # Task affinity
         if task == "classification" and "encoder" in m["id"]:
-            score += 35.0
+            score += 75.0
             reasons.append("Encoder-only classifier ideal for intent classification.")
         elif task == "simplification" and ("seq2seq" in m["id"] or "flan-t5" in m["id"] or "qwen" in m["id"].lower()):
             score += 25.0
