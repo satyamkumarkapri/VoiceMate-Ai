@@ -70,6 +70,7 @@ from services.module2_service.main import (
 )
 from services.module4_service.main import (
     explain_offline as m4_explain_offline,
+    module4_status as m4_status,
     submit_rating as m4_submit_rating,
 )
 from services.platform_ops import observability
@@ -178,6 +179,7 @@ app.post("/api/v1/module2/feedback", status_code=201)(m2_create_feedback)
 app.post("/api/v1/module2/feedback/{feedback_id}/approve")(m2_approve_feedback)
 
 # Module 4 Offline AI routes
+app.get("/api/v1/module4/status")(m4_status)
 app.post("/api/v1/module4/explain")(m4_explain_offline)
 app.post("/api/v1/module4/ratings", status_code=201)(m4_submit_rating)
 

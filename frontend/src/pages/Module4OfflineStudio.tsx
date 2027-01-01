@@ -16,16 +16,42 @@ interface ComparisonItem {
   rating_count?: number;
 }
 
+interface Module4Status {
+  model_id: string;
+  model_available: boolean;
+  model_status: string;
+  model_size_mb: number;
+  adapter_available: boolean;
+  adapter_compatible: boolean;
+  adapter_status: string;
+  runtime_available: boolean;
+  cloud_host: boolean;
+  message: string;
+}
+
 export const Module4OfflineStudio: React.FC = () => {
   const { speak, announce } = useAccessibility();
   const [text, setText] = useState(
     'Electrochemical gradients across cellular membranes drive ATP synthase rotation during chemiosmosis.'
   );
   const [useFinetuned, setUseFinetuned] = useState(true);
+  const [statusInfo, setStatusInfo] = useState<Module4Status | null>(null);
   const [result, setResult] = useState<Module4ExplainResponse | null>(null);
   const [comparisons, setComparisons] = useState<ComparisonItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const loadStatus = async () => {
+    try {
+      const st = await apiFetch<Module4Status>('/module4/status');
+      setStatusInfo(st);
+      if (!st.adapter_available || !st.adapter_compatible) {
+        setUseFinetuned(false);
+      }
+    } catch {
+      // non-blocking status probe
+    }
+  };
 
   const loadComparisons = async () => {
     try {
@@ -37,6 +63,7 @@ export const Module4OfflineStudio: React.FC = () => {
   };
 
   useEffect(() => {
+    loadStatus();
     loadComparisons();
   }, []);
 
@@ -88,12 +115,32 @@ export const Module4OfflineStudio: React.FC = () => {
               <input
                 type="checkbox"
                 checked={useFinetuned}
+                disabled={Boolean(statusInfo && (!statusInfo.adapter_available || !statusInfo.adapter_compatible))}
                 onChange={(e) => setUseFinetuned(e.target.checked)}
                 className="h-4 w-4 accent-[#0D9488]"
               />
               Use Fine-Tuned LoRA Adapter
             </label>
           </div>
+
+          {statusInfo && (
+            <div
+              role="status"
+              className={`rounded-xl border p-3 text-xs font-medium ${
+                statusInfo.model_available && statusInfo.runtime_available
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                  : 'border-amber-200 bg-amber-50 text-amber-900'
+              }`}
+            >
+              <strong>Environment Status:</strong> {statusInfo.message} |{' '}
+              <span>
+                LoRA Adapter:{' '}
+                {statusInfo.adapter_available && statusInfo.adapter_compatible
+                  ? 'Validated & Compatible'
+                  : statusInfo.adapter_status}
+              </span>
+            </div>
+          )}
 
           {error && (
             <div role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800">
@@ -111,8 +158,8 @@ export const Module4OfflineStudio: React.FC = () => {
             />
             <button
               type="submit"
-              disabled={loading}
-              className="rounded-xl bg-[#0F1E36] px-5 py-2.5 font-bold text-white cursor-pointer"
+              disabled={loading || Boolean(statusInfo && (!statusInfo.model_available || !statusInfo.runtime_available))}
+              className="rounded-xl bg-[#0F1E36] px-5 py-2.5 font-bold text-white disabled:opacity-50 cursor-pointer"
             >
               {loading ? 'Running Local Model...' : 'Simplify Offline'}
             </button>

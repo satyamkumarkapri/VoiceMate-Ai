@@ -12,6 +12,12 @@ try:
 except ImportError:
     torch = None  # type: ignore[assignment]
 
+from ml.module4.download_model import (
+    get_module4_environment_status,
+    validate_lora_adapter,
+    validate_offline_model,
+)
+
 from services.shared.config import get_settings
 from services.shared.database import get_database
 from services.shared.logging_utils import configure_logging, register_exception_handlers
@@ -52,16 +58,19 @@ _model_cache: Dict[str, object] = {}
 def _load_offline_model(use_finetuned: bool):
     local_dir = settings.OFFLINE_MODEL_LOCAL_DIR
     adapter_dir = settings.OFFLINE_ADAPTER_DIR
-    if not os.path.exists(local_dir):
+    model_check = validate_offline_model(local_dir)
+    if not model_check["available"]:
         raise HTTPException(
             status_code=503,
             detail={
                 "code": "OFFLINE_MODEL_MISSING",
-                "message": "Offline model not downloaded locally. Run ml/module4/download_model.py first.",
+                "message": get_module4_environment_status()["message"],
             },
         )
 
-    cache_key = "finetuned" if (use_finetuned and os.path.exists(adapter_dir)) else "base"
+    adapter_check = validate_lora_adapter(adapter_dir, settings.OFFLINE_MODEL_ID)
+    use_adapter = bool(use_finetuned and adapter_check["available"] and adapter_check["compatible"])
+    cache_key = "finetuned" if use_adapter else "base"
     if cache_key not in _model_cache:
         try:
             from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -94,6 +103,11 @@ async def health() -> HealthResponse:
             "lora_adapter": "ready" if os.path.exists(settings.OFFLINE_ADAPTER_DIR) else "missing",
         },
     )
+
+
+@app.get("/api/v1/module4/status")
+async def module4_status(current_user: TokenUser = Depends(get_current_user)) -> dict:
+    return get_module4_environment_status()
 
 
 @app.post("/api/v1/module4/explain")
