@@ -26,6 +26,8 @@ interface Module4Status {
   adapter_status: string;
   runtime_available: boolean;
   cloud_host: boolean;
+  cloud_fallback_available?: boolean;
+  cloud_fallback_providers?: string[];
   message: string;
 }
 
@@ -67,6 +69,9 @@ export const Module4OfflineStudio: React.FC = () => {
     loadComparisons();
   }, []);
 
+  const localReady = Boolean(statusInfo?.model_available && statusInfo?.runtime_available);
+  const cloudFallbackReady = Boolean(!localReady && statusInfo?.cloud_fallback_available);
+
   const handleExplain = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -74,12 +79,16 @@ export const Module4OfflineStudio: React.FC = () => {
     try {
       const res = await apiFetch<Module4ExplainResponse>('/module4/explain', {
         method: 'POST',
-        body: JSON.stringify({ text, use_finetuned: useFinetuned }),
+        body: JSON.stringify({
+          text,
+          use_finetuned: localReady ? useFinetuned : false,
+          allow_cloud_fallback: !localReady,
+        }),
       });
       setResult(res);
       speak(res.simplified_explanation, true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Offline inference failed.');
+      setError(err instanceof ApiError ? err.message : 'Simplification request failed.');
     } finally {
       setLoading(false);
     }
@@ -153,23 +162,39 @@ export const Module4OfflineStudio: React.FC = () => {
               rows={3}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              aria-label="Complex text for offline simplification"
+              aria-label="Complex text for spoken simplification"
               className="w-full rounded-xl border border-slate-300 p-3"
             />
-            <button
-              type="submit"
-              disabled={loading || Boolean(statusInfo && (!statusInfo.model_available || !statusInfo.runtime_available))}
-              className="rounded-xl bg-[#0F1E36] px-5 py-2.5 font-bold text-white disabled:opacity-50 cursor-pointer"
-            >
-              {loading ? 'Running Local Model...' : 'Simplify Offline'}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                disabled={loading || (statusInfo !== null && !localReady && !cloudFallbackReady)}
+                className="rounded-xl bg-[#0F1E36] px-5 py-2.5 font-bold text-white disabled:opacity-50 cursor-pointer"
+              >
+                {loading
+                  ? localReady
+                    ? 'Running Local Model...'
+                    : 'Simplifying via Cloud...'
+                  : localReady
+                    ? 'Simplify Offline'
+                    : 'Simplify via Cloud Fallback'}
+              </button>
+              {!localReady && cloudFallbackReady && (
+                <span className="text-xs text-slate-600">
+                  Uses live cloud providers ({(statusInfo?.cloud_fallback_providers || []).join(' → ')}) with{' '}
+                  <code>offline_mode=false</code>.
+                </span>
+              )}
+            </div>
           </form>
 
           {result && (
             <div className="rounded-2xl bg-[#FAF8F2] border border-slate-200 p-4 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase text-[#0D9488]">
-                  Model: {result.model_used} | Offline: {String(result.offline_mode)} | LoRA: {String(result.adapter_loaded)}
+                  Provider: {result.provider_used ?? (result.offline_mode ? 'local' : 'cloud')} | Model: {result.model_used} |{' '}
+                  {result.offline_mode ? 'Offline (Local)' : 'Cloud Fallback'} | LoRA: {String(result.adapter_loaded)}
+                  {typeof result.latency_ms === 'number' ? ` | ${Math.round(result.latency_ms)} ms` : ''}
                 </span>
                 <button
                   type="button"

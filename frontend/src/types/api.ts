@@ -107,9 +107,11 @@ export interface Module4ExplainResponse {
   original_text: string;
   simplified_explanation: string;
   model_used: string;
+  provider_used?: string;
   offline_mode: boolean;
   adapter_loaded: boolean;
   tts_audio_ready: boolean;
+  latency_ms?: number | null;
 }
 
 export interface HealthResponse {

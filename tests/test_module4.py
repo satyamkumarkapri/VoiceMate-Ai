@@ -113,3 +113,86 @@ def test_module4_offline_explain_comparisons_and_ratings():
         examples = comp_res.json()["examples"]
         assert len(examples) == 20
         assert examples[0]["rating_count"] >= 1
+
+
+def test_module4_cloud_fallback_and_strict_offline_flag(monkeypatch):
+    from backend.app.providers.base import ProviderResponse
+    from services.module4_service import main as m4_main
+
+    monkeypatch.setattr(
+        m4_main,
+        "get_module4_environment_status",
+        lambda: {
+            "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "model_available": False,
+            "model_status": "missing_directory",
+            "missing_files": ["model.safetensors"],
+            "model_size_mb": 0.0,
+            "adapter_available": False,
+            "adapter_compatible": False,
+            "adapter_status": "missing_adapter",
+            "runtime_available": False,
+            "cloud_host": True,
+            "cloud_fallback_available": True,
+            "cloud_fallback_providers": ["groq", "gemini", "cloudflare"],
+            "message": "Cloud deployment mode",
+        },
+    )
+
+    class _FakeProvider:
+        def __init__(self, provider_name: str, model_id: str, fail: bool = False):
+            self.is_configured = True
+            self.provider_name = provider_name
+            self.model_id = model_id
+            self.fail = fail
+
+        async def generate(self, messages, model_id=None, max_tokens=320, temperature=0.25):
+            if self.fail:
+                return ProviderResponse(
+                    content="",
+                    provider=self.provider_name,
+                    model_id=model_id or self.model_id,
+                    error="quota exceeded",
+                )
+            return ProviderResponse(
+                content="Gaya is a historic city in Bihar, India, near Bodh Gaya.",
+                provider=self.provider_name,
+                model_id=model_id or self.model_id,
+                latency_ms=42.0,
+            )
+
+    with TestClient(m4_app) as client:
+        # Strict offline request must not silently use cloud fallback
+        strict_res = client.post(
+            "/api/v1/module4/explain",
+            headers=_headers(),
+            json={"text": "where is gaya", "use_finetuned": False, "allow_cloud_fallback": False},
+        )
+        assert strict_res.status_code == 503
+
+        # Explicit cloud fallback prefers Groq
+        monkeypatch.setattr(m4_main.provider_registry, "groq", _FakeProvider("groq", "llama-3.1-8b-instant"))
+        monkeypatch.setattr(m4_main.provider_registry, "gemini", _FakeProvider("gemini", "gemini-2.5-flash"))
+        res_groq = client.post(
+            "/api/v1/module4/explain",
+            headers=_headers(),
+            json={"text": "where is gaya", "use_finetuned": False, "allow_cloud_fallback": True},
+        )
+        assert res_groq.status_code == 200
+        body_groq = res_groq.json()
+        assert body_groq["offline_mode"] is False
+        assert body_groq["adapter_loaded"] is False
+        assert body_groq["provider_used"] == "groq"
+        assert body_groq["model_used"] == m4_main.settings.GROQ_DEFAULT_MODEL
+
+        # When Groq fails, falls back to Gemini
+        monkeypatch.setattr(m4_main.provider_registry, "groq", _FakeProvider("groq", "llama-3.1-8b-instant", fail=True))
+        res_gem = client.post(
+            "/api/v1/module4/explain",
+            headers=_headers(),
+            json={"text": "where is gaya", "use_finetuned": False, "allow_cloud_fallback": True},
+        )
+        assert res_gem.status_code == 200
+        body_gem = res_gem.json()
+        assert body_gem["offline_mode"] is False
+        assert body_gem["provider_used"] == "gemini"

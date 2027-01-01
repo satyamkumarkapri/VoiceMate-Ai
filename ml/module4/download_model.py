@@ -76,15 +76,38 @@ def get_module4_environment_status() -> Dict[str, Any]:
     )
     cloud_host = bool(os.getenv("RENDER"))
 
+    cloud_providers = []
+    if (getattr(settings, "GROQ_API_KEY", "") or "").strip():
+        cloud_providers.append("groq")
+    if (getattr(settings, "GEMINI_API_KEY", "") or "").strip():
+        cloud_providers.append("gemini")
+    if (getattr(settings, "CLOUDFLARE_API_KEY", "") or "").strip() and (
+        getattr(settings, "CLOUDFLARE_ACCOUNT_ID", "") or ""
+    ).strip():
+        cloud_providers.append("cloudflare")
+    cloud_fallback_available = len(cloud_providers) > 0
+
     if cloud_host and not model_check["available"]:
+        fallback_note = (
+            f"Cloud Fallback ready ({' -> '.join(p.capitalize() for p in cloud_providers)})."
+            if cloud_fallback_available
+            else "Configure GROQ_API_KEY, GEMINI_API_KEY, or CLOUDFLARE_API_KEY for Cloud Fallback."
+        )
         msg = (
             "Cloud deployment mode: local Qwen2.5-0.5B weights are not bundled on 512 MB ephemeral instances. "
-            "Use AI Chat for live cloud inference, or run locally after executing python ml/module4/download_model.py."
+            f"{fallback_note}"
         )
     elif not runtime_ok:
-        msg = "PyTorch or Transformers is not installed in this lean runtime environment."
+        msg = (
+            "PyTorch or Transformers is not installed in this lean runtime environment."
+            + (" Cloud Fallback is available." if cloud_fallback_available else "")
+        )
     elif not model_check["available"]:
-        msg = f"Offline model incomplete/missing ({model_check['status']}). Run: python ml/module4/download_model.py"
+        msg = (
+            f"Offline model incomplete/missing ({model_check['status']}). "
+            "Run: python ml/module4/download_model.py"
+            + (" or use Cloud Fallback." if cloud_fallback_available else "")
+        )
     else:
         msg = f"Offline model ready ({model_check['size_mb']} MB on disk)."
 
@@ -100,6 +123,8 @@ def get_module4_environment_status() -> Dict[str, Any]:
         "adapter_status": adapter_check["status"],
         "runtime_available": runtime_ok,
         "cloud_host": cloud_host,
+        "cloud_fallback_available": cloud_fallback_available,
+        "cloud_fallback_providers": cloud_providers,
         "message": msg,
     }
 

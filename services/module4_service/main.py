@@ -18,6 +18,7 @@ from ml.module4.download_model import (
     validate_offline_model,
 )
 
+from backend.app.providers import provider_registry
 from services.shared.config import get_settings
 from services.shared.database import get_database
 from services.shared.logging_utils import configure_logging, register_exception_handlers
@@ -44,6 +45,17 @@ METRICS_PATH = "data/results/module4_training_metrics.json"
 class ExplainRequest(BaseModel):
     text: str = Field(..., min_length=5, max_length=2000)
     use_finetuned: bool = True
+    allow_cloud_fallback: bool = False
+
+
+SPOKEN_SIMPLIFICATION_SYSTEM_PROMPT = (
+    "You are VoiceMate AI's Accessibility Spoken Simplifier for visually impaired learners. "
+    "Rewrite or explain the user's input in clear, natural, spoken-friendly language suited for screen readers and text-to-speech. "
+    "Rules: "
+    "1) Preserve the exact meaning, factual accuracy, and important technical terminology (briefly define complex terms in plain words instead of omitting them). "
+    "2) Use short, well-paced sentences with no markdown tables, emojis, ASCII diagrams, or raw formatting symbols. "
+    "3) If the input is a short question, answer it clearly in 2 to 4 spoken sentences; if it is a dense passage, turn it into an intuitive spoken explanation."
+)
 
 
 class RatingRequest(BaseModel):
@@ -110,25 +122,104 @@ async def module4_status(current_user: TokenUser = Depends(get_current_user)) ->
     return get_module4_environment_status()
 
 
-@app.post("/api/v1/module4/explain")
-async def explain_offline(
-    payload: ExplainRequest,
-    current_user: TokenUser = Depends(get_current_user),
-) -> dict:
-    tok, model, adapter_loaded = _load_offline_model(payload.use_finetuned)
-    prompt = f"Simplify for a visually impaired student to listen to:\n{payload.text}\nSimple spoken explanation: "
+def _simplify_locally(text: str, use_finetuned: bool) -> dict:
+    tok, model, adapter_loaded = _load_offline_model(use_finetuned)
+    prompt = f"Simplify for a visually impaired student to listen to:\n{text}\nSimple spoken explanation: "
     inputs = tok(prompt, return_tensors="pt", truncation=True, max_length=256)
     with torch.no_grad():
         out = model.generate(**inputs, max_new_tokens=96, do_sample=False, pad_token_id=tok.eos_token_id)
     simplified = tok.decode(out[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip()
     return {
-        "original_text": payload.text,
-        "simplified_explanation": simplified or payload.text,
+        "original_text": text,
+        "simplified_explanation": simplified or text,
         "model_used": settings.OFFLINE_MODEL_ID,
+        "provider_used": "local",
         "offline_mode": True,
         "adapter_loaded": adapter_loaded,
         "tts_audio_ready": True,
+        "latency_ms": None,
     }
+
+
+async def _simplify_via_cloud_fallback(text: str) -> dict:
+    """Run spoken simplification via configured cloud providers (Groq -> Gemini -> Cloudflare)."""
+    candidates = [
+        ("groq", provider_registry.groq, settings.GROQ_DEFAULT_MODEL),
+        ("gemini", provider_registry.gemini, settings.GEMINI_FAST_MODEL),
+        ("cloudflare", provider_registry.cloudflare, settings.CLOUDFLARE_DEFAULT_MODEL),
+    ]
+    messages = [
+        {"role": "system", "content": SPOKEN_SIMPLIFICATION_SYSTEM_PROMPT},
+        {"role": "user", "content": f"Simplify or explain this for spoken audio:\n\n{text}"},
+    ]
+    errors = []
+    for name, provider, model_id in candidates:
+        if not getattr(provider, "is_configured", False):
+            errors.append(f"{name}: not configured")
+            continue
+        try:
+            resp = await provider.generate(
+                messages=messages,
+                model_id=model_id,
+                max_tokens=320,
+                temperature=0.25,
+            )
+            cleaned = (resp.content or "").strip()
+            if resp.error or not cleaned:
+                err_reason = resp.error or "empty response"
+                logger.warning("Module 4 cloud fallback provider=%s failed: %s", name, err_reason)
+                errors.append(f"{name}: {err_reason}")
+                continue
+            return {
+                "original_text": text,
+                "simplified_explanation": cleaned,
+                "model_used": resp.model_id or model_id,
+                "provider_used": resp.provider or name,
+                "offline_mode": False,
+                "adapter_loaded": False,
+                "tts_audio_ready": True,
+                "latency_ms": resp.latency_ms,
+            }
+        except Exception as exc:
+            logger.warning("Module 4 cloud fallback provider=%s exception: %s", name, type(exc).__name__)
+            errors.append(f"{name}: {type(exc).__name__}")
+
+    raise HTTPException(
+        status_code=503,
+        detail={
+            "code": "CLOUD_FALLBACK_UNAVAILABLE",
+            "message": "No configured cloud fallback provider succeeded. Check provider API keys or quotas.",
+            "provider_errors": errors,
+        },
+    )
+
+
+async def _run_unified_simplification(text: str, use_finetuned: bool, allow_cloud_fallback: bool) -> dict:
+    env = get_module4_environment_status()
+    local_ready = bool(env["model_available"] and env["runtime_available"] and torch is not None)
+    if local_ready:
+        return _simplify_locally(text, use_finetuned)
+    if allow_cloud_fallback:
+        return await _simplify_via_cloud_fallback(text)
+    raise HTTPException(
+        status_code=503,
+        detail={
+            "code": "OFFLINE_MODEL_MISSING",
+            "message": env["message"],
+        },
+    )
+
+
+@app.post("/api/v1/module4/explain")
+async def explain_offline(
+    payload: ExplainRequest,
+    current_user: TokenUser = Depends(get_current_user),
+) -> dict:
+    return await _run_unified_simplification(
+        text=payload.text,
+        use_finetuned=payload.use_finetuned,
+        allow_cloud_fallback=payload.allow_cloud_fallback,
+    )
 
 
 @app.get("/api/v1/module4/comparisons")
