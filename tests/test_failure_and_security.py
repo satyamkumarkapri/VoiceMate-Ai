@@ -103,3 +103,29 @@ async def test_demo_users_not_seeded_when_disabled(monkeypatch):
     await seed_demo_users()
     assert called is False
     config.get_settings.cache_clear()
+
+
+def test_register_payload_role_escalation_blocked():
+    with TestClient(app) as client:
+        import uuid
+        email = f"esc_{uuid.uuid4().hex[:8]}@voicemate.ai"
+        res = client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "StrongPass@123!", "full_name": "Esc Test", "role": "admin"},
+        )
+        assert res.status_code == 201
+        assert res.json()["user"]["role"] == "student"
+
+
+def test_module4_comparisons_schema_safe():
+    app.dependency_overrides[get_current_user] = lambda: TokenUser(
+        user_id="m4-reg", email="m4@voicemate.ai", role="student", full_name="M4 Reg"
+    )
+    try:
+        with TestClient(app) as client:
+            r = client.get("/api/v1/module4/comparisons")
+            assert r.status_code == 200
+            examples = r.json().get("examples", [])
+            assert isinstance(examples, list)
+    finally:
+        app.dependency_overrides.clear()

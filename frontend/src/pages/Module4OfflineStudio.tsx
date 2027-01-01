@@ -4,15 +4,16 @@ import { AppLayout } from '../components/AppLayout';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { apiFetch, ApiError } from '../services/apiClient';
 import { Module4ExplainResponse } from '../types/api';
+import { isFiniteNumber, safeFixed } from '../utils/format';
 
 interface ComparisonItem {
   id: number;
   original_text: string;
   base_output: string;
   finetuned_output: string;
-  avg_base_clarity: number | null;
-  avg_finetuned_clarity: number | null;
-  rating_count: number;
+  avg_base_clarity?: number | null;
+  avg_finetuned_clarity?: number | null;
+  rating_count?: number;
 }
 
 export const Module4OfflineStudio: React.FC = () => {
@@ -155,8 +156,8 @@ export const Module4OfflineStudio: React.FC = () => {
                   <p><strong>Fine-Tuned Model:</strong> {ex.finetuned_output}</p>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
                     <span>
-                      Base Clarity: {ex.avg_base_clarity !== null ? `${ex.avg_base_clarity.toFixed(2)}/5` : 'Not yet rated'} |{' '}
-                      Fine-Tuned Clarity: {ex.avg_finetuned_clarity !== null ? `${ex.avg_finetuned_clarity.toFixed(2)}/5` : 'Not yet rated'} ({ex.rating_count} ratings)
+                      Base Clarity: {isFiniteNumber(ex.avg_base_clarity) ? `${safeFixed(ex.avg_base_clarity, 2)}/5` : 'Not yet rated'} |{' '}
+                      Fine-Tuned Clarity: {isFiniteNumber(ex.avg_finetuned_clarity) ? `${safeFixed(ex.avg_finetuned_clarity, 2)}/5` : 'Not yet rated'} ({ex.rating_count ?? 0} ratings)
                     </span>
                     <div className="flex items-center gap-2">
                       <button
