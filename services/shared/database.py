@@ -11,6 +11,7 @@ from typing import Any, Dict, Optional
 
 from backend.app.database.mongodb import (
     REQUIRED_COLLECTIONS,
+    close_mongodb as close_mongodb,
     get_async_client,
     get_mongodb_database,
     init_mongodb as _init_mongo_primary,
