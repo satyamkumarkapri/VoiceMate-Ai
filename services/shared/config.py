@@ -52,6 +52,8 @@ class Settings(BaseSettings):
     CHROMA_PERSIST_DIR: str = "./data/chroma_db"
     ATLAS_VECTOR_SEARCH_ENABLED: bool = False
     ATLAS_VECTOR_INDEX_NAME: str = "voicemate_vector_index"
+    SUPABASE_URL: str = ""
+    SUPABASE_SERVICE_ROLE_KEY: str = ""
     SUPABASE_DB_URL: str = ""
     SUPABASE_VECTOR_TABLE: str = "voicemate_embeddings"
 

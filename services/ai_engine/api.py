@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from backend.app.providers import provider_registry
+from backend.app.ai import provider_health_service, unified_model_registry
 from services.ai_engine.classifier import classify_question
 from services.ai_engine.firecrawl_service import firecrawl_service
 from services.ai_engine.gemini_provider import gemini_provider
@@ -530,13 +530,13 @@ async def deep_research(
 async def list_chat_models(current_user: TokenUser = Depends(get_current_user)) -> dict:
     """Return live model capability registry for the Chat Model Selector."""
     return {
-        "models": [c.model_dump() for c in provider_registry.list_capabilities()],
+        "models": unified_model_registry.list_selectable_models(),
     }
 
 
 @router.get("/providers/health")
 async def providers_health(current_user: TokenUser = Depends(get_current_user)) -> dict:
-    """Return live health status for Firecrawl, Gemini, NVIDIA, and Local providers without exposing credentials."""
+    """Return live health status for Firecrawl, Gemini, NVIDIA, Groq, Cloudflare, and Local providers without exposing credentials."""
     fc_health = await firecrawl_service.check_health()
-    llm_health = await provider_registry.health_all()
+    llm_health = await provider_health_service.check_all()
     return {"firecrawl": fc_health, **llm_health}
