@@ -1,0 +1,47 @@
+name: VoiceMate AI CI
+
+on:
+  push:
+    branches: [main, feat/*]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r docker/requirements-lean.txt pytest pytest-asyncio ruff
+      - name: Lint (ruff)
+        run: ruff check services ml run_local.py tests --select E,F,W --ignore E501
+      - name: Run Unit & Integration Tests
+        env:
+          APP_ENV: development
+          DEV_LOCAL_STORE_FALLBACK: "true"
+          DEV_RETURN_RESET_TOKEN: "true"
+        run: pytest tests/test_six_modules.py -v
+
+  frontend-typecheck-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: TypeScript typecheck & Vite build
+        run: npm run build

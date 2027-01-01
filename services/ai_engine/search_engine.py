@@ -1,11 +1,11 @@
 """Universal AI Search Engine: Live Web Search, Academic (arXiv), and Deep Research."""
+import html
 import logging
 import re
 from typing import Dict, List
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
-from bs4 import BeautifulSoup
 import httpx
 
 from services.ai_engine.firecrawl_service import firecrawl_service
@@ -37,7 +37,12 @@ async def search_wikipedia(query: str, limit: int = 3) -> List[Dict]:
             items = resp.json().get("query", {}).get("search", [])
             for it in items:
                 title = it.get("title", "")
-                snippet = BeautifulSoup(it.get("snippet", ""), "html.parser").get_text(" ", strip=True)
+                raw_snip = it.get("snippet", "")
+                try:
+                    from bs4 import BeautifulSoup
+                    snippet = BeautifulSoup(raw_snip, "html.parser").get_text(" ", strip=True)
+                except ImportError:
+                    snippet = html.unescape(re.sub(r"<[^>]+>", " ", raw_snip)).strip()
                 url = f"https://en.wikipedia.org/wiki/{title.replace(' ', '_')}"
                 results.append(
                     {
@@ -60,6 +65,11 @@ async def search_duckduckgo(query: str, limit: int = 5) -> List[Dict]:
         async with httpx.AsyncClient(timeout=8.0, headers=HEADERS, follow_redirects=True) as client:
             resp = await client.post("https://html.duckduckgo.com/html/", data={"q": query})
             if resp.status_code != 200:
+                return results
+            try:
+                from bs4 import BeautifulSoup
+            except ImportError:
+                logger.warning("beautifulsoup4 not installed; skipping DuckDuckGo HTML scraping.")
                 return results
             soup = BeautifulSoup(resp.text, "html.parser")
             for block in soup.select(".result")[: limit + 2]:

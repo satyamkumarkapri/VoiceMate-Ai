@@ -9,6 +9,11 @@ const AIChatPage = lazy(() => import('./pages/AIChatPage').then((m) => ({ defaul
 const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const DeepResearchPage = lazy(() => import('./pages/DeepResearchPage').then((m) => ({ default: m.DeepResearchPage })));
 const ModelLabPage = lazy(() => import('./pages/ModelLabPage').then((m) => ({ default: m.ModelLabPage })));
+const Module1GenAILabPage = lazy(() => import('./pages/Module1GenAILabPage').then((m) => ({ default: m.Module1GenAILabPage })));
+const Module2TransformerLabPage = lazy(() => import('./pages/Module2TransformerLabPage').then((m) => ({ default: m.Module2TransformerLabPage })));
+const PromptStudioPage = lazy(() => import('./pages/PromptStudioPage').then((m) => ({ default: m.PromptStudioPage })));
+const FineTuningLabPage = lazy(() => import('./pages/FineTuningLabPage').then((m) => ({ default: m.FineTuningLabPage })));
+const PlatformOpsPage = lazy(() => import('./pages/PlatformOpsPage').then((m) => ({ default: m.PlatformOpsPage })));
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage })));
@@ -37,26 +42,36 @@ export function App() {
     <AccessibilityProvider>
       <AuthProvider>
         <BrowserRouter>
-          <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-lg font-semibold" role="status">Loading VoiceMate AI...</div>}>
+          <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-base font-semibold bg-[#FAF8F2] text-[#0F1E36]" role="status">Loading VoiceMate AI...</div>}>
             <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
+              {/* Core Product */}
               <Route path="/dashboard" element={<ProtectedRoute><StudentDashboard /></ProtectedRoute>} />
               <Route path="/chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
               <Route path="/search" element={<ProtectedRoute><SearchPage /></ProtectedRoute>} />
               <Route path="/research" element={<ProtectedRoute><DeepResearchPage /></ProtectedRoute>} />
-              <Route path="/model-lab" element={<ProtectedRoute><ModelLabPage /></ProtectedRoute>} />
               <Route path="/voice" element={<ProtectedRoute><VoiceAssistantPage /></ProtectedRoute>} />
               <Route path="/reader" element={<ProtectedRoute><DocumentReaderPage /></ProtectedRoute>} />
               <Route path="/documents" element={<ProtectedRoute><UploadedDocumentsPage /></ProtectedRoute>} />
               <Route path="/diagrams" element={<ProtectedRoute><DiagramDescriptionPage /></ProtectedRoute>} />
               <Route path="/lectures" element={<ProtectedRoute><LectureSummarizerPage /></ProtectedRoute>} />
+
+              {/* Six-Module Syllabus Labs */}
+              <Route path="/labs/module1" element={<ProtectedRoute><Module1GenAILabPage /></ProtectedRoute>} />
+              <Route path="/labs/module2" element={<ProtectedRoute><Module2TransformerLabPage /></ProtectedRoute>} />
+              <Route path="/module3" element={<ProtectedRoute><Module3RAGHub /></ProtectedRoute>} />
+              <Route path="/labs/module4" element={<ProtectedRoute><PromptStudioPage /></ProtectedRoute>} />
+              <Route path="/labs/module5" element={<ProtectedRoute><FineTuningLabPage /></ProtectedRoute>} />
+              <Route path="/labs/module6" element={<ProtectedRoute><PlatformOpsPage /></ProtectedRoute>} />
+
+              {/* Existing Legacy Dashboards preserved */}
+              <Route path="/model-lab" element={<ProtectedRoute><ModelLabPage /></ProtectedRoute>} />
               <Route path="/module1" element={<ProtectedRoute><Module1Dashboard /></ProtectedRoute>} />
               <Route path="/module2" element={<ProtectedRoute><Module2Dashboard /></ProtectedRoute>} />
-              <Route path="/module3" element={<ProtectedRoute><Module3RAGHub /></ProtectedRoute>} />
               <Route path="/module4" element={<ProtectedRoute><Module4OfflineStudio /></ProtectedRoute>} />
               <Route path="/training" element={<ProtectedRoute><ModelTrainingDashboard /></ProtectedRoute>} />
               <Route path="/evaluation" element={<ProtectedRoute><EvaluationDashboard /></ProtectedRoute>} />

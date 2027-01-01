@@ -1,0 +1,33 @@
+# VoiceMate AI — Local CPU Configuration (AMD Ryzen 7 5825U / 16 GB RAM / No CUDA)
+environment:
+  profile: local_cpu_ryzen
+  device: cpu
+  require_cuda: false
+  max_process_ram_gb: 10.0
+  min_free_disk_gb: 15.0
+
+dataset:
+  manifest: datasets/manifests/openfrontier_manifest.json
+  sft_path: datasets/processed/openfrontier_sft.jsonl
+  fallback_local_pairs: data/datasets/module4/train_pairs.json
+
+model:
+  base_model_id: Qwen/Qwen2.5-0.5B-Instruct
+  local_dir: data/models/qwen2.5-0.5b-instruct
+  output_dir: checkpoints/openfrontier_local_cpu
+
+training:
+  method: lora
+  quantization: none  # bitsandbytes 4-bit QLoRA requires CUDA
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  max_seq_len: 192
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 1.5e-4
+  pilot_train_samples: 24
+  pilot_val_samples: 8
+  epochs: 1
+  save_steps: 10
+  resume: auto

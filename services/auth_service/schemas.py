@@ -1,6 +1,6 @@
 """Pydantic schemas for Auth Service."""
-from datetime import datetime
-from typing import Any, Dict, List, Optional
+from datetime import datetime, timezone
+from typing import Any, Dict, Optional
 from pydantic import BaseModel, Field
 
 from services.shared.schemas import UserRole
@@ -25,6 +25,8 @@ class RefreshRequest(BaseModel):
 class AccessibilityPreferences(BaseModel):
     font_size: str = Field(default="large", pattern="^(normal|large|xlarge)$")
     high_contrast: bool = False
+    theme: str = Field(default="light", pattern="^(light|dark)$")
+    reduced_motion: bool = False
     tts_enabled: bool = True
     speech_rate: float = Field(default=1.0, ge=0.5, le=2.0)
     preferred_voice: str = ""
@@ -58,7 +60,7 @@ class LearningHistoryItem(BaseModel):
     input_summary: str
     output_summary: str
     metadata: Dict[str, Any] = Field(default_factory=dict)
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 class ProfileUpdateRequest(BaseModel):

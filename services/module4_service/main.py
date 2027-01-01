@@ -6,10 +6,8 @@ from typing import Dict, Optional
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from peft import PeftModel
 from pydantic import BaseModel, Field
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from services.shared.config import get_settings
 from services.shared.database import get_database
@@ -62,11 +60,19 @@ def _load_offline_model(use_finetuned: bool):
 
     cache_key = "finetuned" if (use_finetuned and os.path.exists(adapter_dir)) else "base"
     if cache_key not in _model_cache:
+        try:
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+        except ImportError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail={"code": "DEPENDENCY_MISSING", "message": "transformers is not installed in this environment."},
+            ) from exc
         tok = AutoTokenizer.from_pretrained(local_dir, local_files_only=True)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
         base = AutoModelForCausalLM.from_pretrained(local_dir, local_files_only=True)
         if cache_key == "finetuned":
+            from peft import PeftModel
             model = PeftModel.from_pretrained(base, adapter_dir, local_files_only=True)
         else:
             model = base

@@ -1,112 +1,78 @@
-# VoiceMate AI
+# VoiceMate AI — Six-Module Generative AI & AI Platform Engineering Project
 
-**Voice-First Study Companion for Visually Impaired Learners: Describing Diagrams and Reading Notes Aloud**
+**Ask clearly. Explore deeply. Engineer real AI.**
 
-VoiceMate AI:  is a full-stack, microservices-based, accessibility-first educational AI platform built with React, TypeScript, Tailwind CSS, FastAPI, PyTorch, Hugging Face Transformers, ChromaDB, MongoDB, and Docker.
-
----
-
-## Core Modules
-
-1. **Module 1 – Multimodal AI Service (`services/module1_service`)**
-   - **Text**: `POST /api/v1/module1/text` — Generates audio-structured educational answers (`introduction`, `main_points`, `conclusion`) using `google/flan-t5-base`.
-   - **Audio**: `POST /api/v1/module1/audio` — Transcribes spoken questions via `openai/whisper-tiny` and answers them.
-   - **Video**: `POST /api/v1/module1/video` — Extracts audio + representative frames from lecture videos, transcribes, and summarizes key points.
-   - **Image**: `POST /api/v1/module1/image` — Runs `RapidOCR` + `Salesforce/blip-image-captioning-base` to extract labels, establish top-to-bottom/left-to-right reading order, and describe diagrams.
-2. **Module 2 – Custom PyTorch Transformers (`ml/module2`, `services/module2_service`)**
-   - **Encoder-Only Classifier**: Classifies student queries into 7 educational intents (`Definition`, `Explanation`, `Diagram`, `Example`, `Summary`, `Comparison`, `Procedure`).
-   - **Decoder-Only LM**: Autoregressive explanation generator with causal masking and temperature / top-k / top-p sampling.
-   - **Encoder-Decoder Simplifier**: Cross-attention seq2seq transformer converting complex text into spoken-friendly explanations.
-3. **Module 3 – Grounded RAG Knowledge Hub (`services/module3_service`)**
-   - Supports **PDF, DOCX, TXT, CSV, JSON** with configurable chunking, `all-MiniLM-L6-v2` embeddings, ChromaDB vector search, and strict citation-grounded answers (`confidence: null`).
-4. **Module 4 – Offline AI & LoRA Fine-Tuning (`ml/module4`, `services/module4_service`)**
-   - Runs **`Qwen/Qwen2.5-0.5B-Instruct`** (Apache-2.0) 100% offline (`local_files_only=True`) with PEFT **LoRA** fine-tuning and real listener clarity rating collection.
+VoiceMate AI is an accessibility-first, voice-enabled study companion and full six-module Generative AI workbench built with **React 19, Vite, TypeScript, Tailwind CSS v4, FastAPI, PyTorch, Hugging Face `tokenizers`, `rank-bm25`, scikit-learn, MongoDB (with explicit local dev fallback), ChromaDB, Docker, GitHub Actions, optional AWS Terraform IaC, and MCP**.
 
 ---
 
-## Quick Start (Local Development)
+## Six-Module Syllabus Coverage
 
-### 1. Environment Setup
-```bash
-cp .env.example .env
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+| Module | Lab Route | Real Implementation |
+|---|---|---|
+| **I · GenAI & Tokenization** | `/labs/module1` | AI concepts explorer, live discriminative vs generative PyTorch demo, verified model catalog (zero invented pricing), real multilingual **BPE, WordPiece, SentencePiece Unigram**, and project word tokenizers (**English, Telugu, Hindi**), token economics calculator. |
+| **II · Transformer Foundations** | `/labs/module2` | Real `Q, K, V`, dot-product, scaled/masked scores, and softmax attention maps from trained `.pt` checkpoints; next-token logits & entropy; BERT/GPT/T5 live comparison; greedy/temp/top-k/top-p decoding playground; disk training curves. |
+| **III · Embeddings & RAG** | `/module3` | Vector store abstraction (`LocalNumpy`, `ChromaDB`, gated `Atlas Vector Search`, gated `Supabase pgvector`), PDF/DOCX/TXT/CSV/JSON ingestion, collections & user-owned delete, `BM25` vs `TF-IDF` vs `Dense`, HNSW/IVF benchmark, strict citation verification, **Hit Rate@K, MRR, NDCG@K**. |
+| **IV · Prompt Engineering** | `/labs/module4` | Prompt builder (zero-shot, few-shot, role, dynamic example selection, context isolation, step-summary CoT awareness), version control with unified diffs & restore, regression tests, Pydantic structured outputs with retry/fallback, allow-listed safe tools, human eval + **Cohen's Kappa**, 14-vector injection red-team suite. |
+| **V · Fine-Tuning & Adaptation** | `/labs/module5` | Adaptation comparison matrix, RAM/VRAM feasibility estimator (16 GB CPU vs Colab GPU), live dataset & **OpenFrontier-10K** audit, separate local CPU vs Colab QLoRA configs, conceptual alignment + **interactive DPO loss math**, resumable PyTorch LoRA checkpoint smoke proof, base-vs-fine-tuned disk metrics. |
+| **VI · AI Platform Engineering** | `/labs/module6` | Policy-based model selector, privacy-first observability (SHA-256 prompt hashing + PII redaction + optional Langfuse/LangSmith hooks), retry/backoff, circuit breakers, Admin kill switch, HITL queue, **MCP JSON-RPC 2.0** server (HTTP + stdio), non-root Dockerfiles, GitHub Actions CI/Security, optional least-privilege AWS Terraform IaC (`enable_ec2=false`). |
 
-### 2. Start Databases
-Start MongoDB locally (or via Docker):
-```bash
-mongod --dbpath ./data/mongodb_local --port 27017
-```
+---
 
-### 3. Prepare Datasets, Train Module 2 & Download Offline Model
-```bash
-python -m ml.module2.prepare_dataset
-python -m ml.module2.train_encoder
-python -m ml.module2.train_decoder
-python -m ml.module2.train_seq2seq
-python -m services.module3_service.evaluate_rag
-python -m ml.module4.download_model
-python -m ml.module4.finetune_lora
-```
+## Quick Start (Local CPU-Only Laptop)
 
-### 4. Start Microservices & Frontend
-Run each service in separate terminals (or use Docker Compose below):
-```bash
-uvicorn services.auth_service.main:app --port 8001
-uvicorn services.module1_service.main:app --port 8002
-uvicorn services.module2_service.main:app --port 8003
-uvicorn services.module3_service.main:app --port 8004
-uvicorn services.module4_service.main:app --port 8005
-uvicorn services.api_gateway.main:app --port 8000
+### Backend (Unified Single-Process Server)
+```powershell
+python -m venv --system-site-packages .venv
+.venv\Scripts\python.exe -m pip install pytest pytest-asyncio pydantic-settings argon2-cffi PyJWT pypdf pymongo motor tiktoken tokenizers rank-bm25
+.venv\Scripts\python.exe run_local.py
 ```
-Frontend:
-```bash
-cd frontend && npm install && npm run dev
+- API Docs: `http://127.0.0.1:8000/docs`
+- Health Probe: `http://127.0.0.1:8000/api/v1/health/database` (honestly reports `mongodb` vs `local_sqlite_dev_fallback`)
+
+### Frontend
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+- Open `http://localhost:5173`
+
+### Demo Accounts (Development Only)
+- **Student:** `student@voicemate.ai` / `Student@123!`
+- **Mentor:** `mentor@voicemate.ai` / `Mentor@123!`
+- **Admin:** `admin@voicemate.ai` / `Admin@123!`
+
+*(Disable demo seeding in production via `SEED_DEMO_USERS=false` in `.env.production`.)*
+
+---
+
+## Testing
+```powershell
+.venv\Scripts\python.exe -m pytest tests/test_six_modules.py -v
+cd frontend && npm run build
 ```
 
 ---
 
-## Quick Start (Docker Compose)
+## Docker (Non-Root, Healthchecked)
 ```bash
-cp .env.example .env
-docker compose up -d --build
+docker compose -f docker/docker-compose.dev.yml up --build
 ```
-- **Public Frontend URL**: `http://localhost` (served via Nginx on port 80)
-- **API Gateway**: `http://localhost:8000/docs`
+Production template: `docker/docker-compose.prod.yml` + `.env.production.example`.
 
-### Demo Logins (configured via `.env`)
-- **Student**: `student@voicemate.ai` / `Student@123!`
-- **Mentor**: `mentor@voicemate.ai` / `Mentor@123!`
-- **Admin**: `admin@voicemate.ai` / `Admin@123!`
+## Optional Cloud GPU Training & AWS Terraform
+- **Colab GPU QLoRA Config:** `training/configs/openfrontier_colab_gpu.yaml` (gated behind `require_cuda: true`).
+- **AWS Terraform IaC:** `terraform/` (see `terraform/README_COST_WARNING.md` — **do not apply without reviewing AWS cost estimates**).
 
 ---
 
 ## Documentation Index
-- [Architecture](docs/ARCHITECTURE.md)
-- [API Documentation](docs/API_DOCUMENTATION.md)
-- [Dataset Documentation](docs/DATASET_DOCUMENTATION.md)
-- [Model Training](docs/MODEL_TRAINING.md)
-- [RAG Evaluation](docs/RAG_EVALUATION.md)
-- [Security](docs/SECURITY.md)
-- [Deployment](docs/DEPLOYMENT.md)
-- [User Guide](docs/USER_GUIDE.md)
-- [Project Report](docs/PROJECT_REPORT.md)
-- [Ultimate Transformation Audit](documentation/ULTIMATE_TRANSFORMATION_AUDIT.md)
-
----
-
-## AI Assistant, Universal Search & Deep Research (`services/ai_engine`)
-
-- **AI Chat (`/chat`)**: SSE streaming (`POST /api/chat/stream`), standard chat (`POST /api/chat`), markdown rendering, copy/regenerate/edit/stop, conversation CRUD (`/api/conversations*`), voice input/output, and tool routing (`math`, `web`, `deep_research`, `documents`, `general`).
-- **Universal Search (`/search`)**: Live Wikipedia, DuckDuckGo, arXiv academic search, and user document search (`POST /api/search`) with AI overview and search history (`/api/search/history`).
-- **Deep Research (`/research`)**: Multi-subquestion decomposition and cited markdown report synthesis (`POST /api/research`) with Read Aloud and Markdown export.
-- **Model Lab (`/model-lab`)**: Consolidated hub for Modules 1–4, Training, Evaluation, Diagrams, Document Reader, Lecture Summarizer, and live `/api/v1/models/registry` status.
-- **Document Intelligence (`/documents`)**: Generate Study Notes (`POST /api/v1/module3/study-notes`) and Compare Two Documents (`POST /api/v1/module3/compare`).
-
-### Run Platform Tests & Frontend Build
-```bash
-.venv/bin/pytest tests/test_ultimate_platform.py -v
-cd frontend && npm run build
-```
+- [Project Audit](docs/PROJECT_AUDIT.md)
+- [Syllabus Coverage Matrix](docs/SYLLABUS_COVERAGE_MATRIX.md)
+- [Missing Features & Bug Log](docs/MISSING_FEATURES.md)
+- [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Project Architecture](docs/PROJECT_ARCHITECTURE.md)
+- [Viva Preparation & Demo Script](docs/VIVA_PREPARATION.md)
+- [Rubric Evidence Matrix](docs/RUBRIC_EVIDENCE_MATRIX.md)
+- [Module I](docs/MODULE_I_EXPLANATION.md) · [Module II](docs/MODULE_II_EXPLANATION.md) · [Module III](docs/MODULE_III_EXPLANATION.md) · [Module IV](docs/MODULE_IV_EXPLANATION.md) · [Module V](docs/MODULE_V_EXPLANATION.md) · [Module VI](docs/MODULE_VI_EXPLANATION.md)

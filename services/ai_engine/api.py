@@ -1,6 +1,7 @@
 """Unified API Router for AI Chat, Conversations, Streaming, Universal Search, and Deep Research."""
 from datetime import datetime, timezone
 import json
+import re
 from typing import Dict, List, Optional
 import uuid
 
@@ -62,7 +63,7 @@ async def list_conversations(
     db = get_database()
     filt: Dict = {"user_id": current_user.user_id}
     if q.strip():
-        filt["title"] = {"$regex": q.strip(), "$options": "i"}
+        filt["title"] = {"$regex": re.escape(q.strip()), "$options": "i"}
     cursor = db["conversations"].find(filt).sort([("pinned", -1), ("updated_at", -1)]).limit(50)
     items = []
     async for doc in cursor:
@@ -265,17 +266,18 @@ async def chat_stream_endpoint(
             model_used = res["model_used"]
         else:
             full_parts = []
-            async for tok in llm_provider.stream_generate(
+            model_used = "provider_unconfigured"
+            async for tok, used in llm_provider.stream_generate_with_meta(
                 query=payload.message,
                 concise=payload.concise,
                 history=messages,
             ):
                 full_parts.append(tok)
+                model_used = used
                 yield f"data: {json.dumps({'type': 'token', 'text': tok})}\n\n"
             full_text = "".join(full_parts).strip()
             citations = []
             tools_used = ["foundation_llm"]
-            model_used = "Qwen/Qwen2.5-0.5B-Instruct"
 
         now_iso = datetime.now(timezone.utc).isoformat()
         u_msg = {"id": str(uuid.uuid4())[:8], "role": "user", "content": payload.message, "created_at": now_iso}

@@ -142,6 +142,7 @@ async def query_rag(
         question=payload.question,
         top_k=payload.top_k,
         similarity_threshold=payload.similarity_threshold,
+        document_filter=payload.document_filter,
     )
     try:
         db = get_database()

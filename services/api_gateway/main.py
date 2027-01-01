@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 import httpx
 
 from services.ai_engine.api import router as ai_platform_router
+from services.labs_service.router import router as labs_router
 from services.shared.config import get_settings
 from services.shared.database import check_mongodb_health
 from services.shared.logging_utils import configure_logging, register_exception_handlers
@@ -32,6 +33,7 @@ app.add_middleware(
 )
 register_exception_handlers(app)
 app.include_router(ai_platform_router)
+app.include_router(labs_router)
 
 # Simple sliding-window rate limiter per client IP
 _rate_buckets: Dict[str, deque] = defaultdict(deque)

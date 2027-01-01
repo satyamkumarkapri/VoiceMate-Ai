@@ -51,7 +51,8 @@ class MultiHeadAttention(nn.Module):
         value: torch.Tensor,
         attn_mask: Optional[torch.Tensor] = None,
         key_padding_mask: Optional[torch.Tensor] = None,
-    ) -> torch.Tensor:
+        return_details: bool = False,
+    ):
         B, T_q, _ = query.shape
         T_k = key.size(1)
 
@@ -59,7 +60,8 @@ class MultiHeadAttention(nn.Module):
         k = self.k_proj(key).view(B, T_k, self.n_heads, self.head_dim).transpose(1, 2)
         v = self.v_proj(value).view(B, T_k, self.n_heads, self.head_dim).transpose(1, 2)
 
-        scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(self.head_dim)
+        raw_scores = torch.matmul(q, k.transpose(-2, -1))
+        scores = raw_scores / math.sqrt(self.head_dim)
 
         if attn_mask is not None:
             scores = scores.masked_fill(attn_mask[:T_q, :T_k].unsqueeze(0).unsqueeze(0), float("-inf"))
@@ -67,9 +69,19 @@ class MultiHeadAttention(nn.Module):
             scores = scores.masked_fill(key_padding_mask.unsqueeze(1).unsqueeze(2), float("-inf"))
 
         weights = F.softmax(scores, dim=-1)
-        weights = self.dropout(weights)
-        ctx = torch.matmul(weights, v).transpose(1, 2).contiguous().view(B, T_q, self.d_model)
-        return self.out_proj(ctx)
+        weights_drop = self.dropout(weights)
+        ctx = torch.matmul(weights_drop, v).transpose(1, 2).contiguous().view(B, T_q, self.d_model)
+        out = self.out_proj(ctx)
+        if return_details:
+            return out, {
+                "q": q.detach(),
+                "k": k.detach(),
+                "v": v.detach(),
+                "raw_scores": raw_scores.detach(),
+                "scaled_scores": scores.detach(),
+                "weights": weights.detach(),
+            }
+        return out
 
 
 class FeedForward(nn.Module):
@@ -197,29 +209,34 @@ class DecoderLMTransformer(nn.Module):
         top_k: int = 20,
         top_p: float = 0.9,
         eos_id: int = 3,
+        greedy: bool = False,
     ) -> torch.Tensor:
         self.eval()
         generated = input_ids.clone()
         for _ in range(max_new_tokens):
             ctx = generated[:, -self.max_len :]
-            logits = self(ctx)[:, -1, :] / max(temperature, 1e-5)
+            raw_logits = self(ctx)[:, -1, :]
+            if greedy or temperature <= 1e-4:
+                next_tok = raw_logits.argmax(dim=-1, keepdim=True)
+            else:
+                logits = raw_logits / max(temperature, 1e-5)
 
-            if top_k > 0:
-                k = min(top_k, logits.size(-1))
-                topk_vals, _ = torch.topk(logits, k)
-                logits[logits < topk_vals[:, [-1]]] = float("-inf")
+                if top_k > 0:
+                    k = min(top_k, logits.size(-1))
+                    topk_vals, _ = torch.topk(logits, k)
+                    logits[logits < topk_vals[:, [-1]]] = float("-inf")
 
-            if 0.0 < top_p < 1.0:
-                sorted_logits, sorted_idx = torch.sort(logits, descending=True)
-                cum_probs = torch.cumsum(F.softmax(sorted_logits, dim=-1), dim=-1)
-                remove_mask = cum_probs > top_p
-                remove_mask[:, 1:] = remove_mask[:, :-1].clone()
-                remove_mask[:, 0] = False
-                sorted_logits[remove_mask] = float("-inf")
-                logits = torch.zeros_like(logits).scatter(1, sorted_idx, sorted_logits)
+                if 0.0 < top_p < 1.0:
+                    sorted_logits, sorted_idx = torch.sort(logits, descending=True)
+                    cum_probs = torch.cumsum(F.softmax(sorted_logits, dim=-1), dim=-1)
+                    remove_mask = cum_probs > top_p
+                    remove_mask[:, 1:] = remove_mask[:, :-1].clone()
+                    remove_mask[:, 0] = False
+                    sorted_logits[remove_mask] = float("-inf")
+                    logits = torch.zeros_like(logits).scatter(1, sorted_idx, sorted_logits)
 
-            probs = F.softmax(logits, dim=-1)
-            next_tok = torch.multinomial(probs, num_samples=1)
+                probs = F.softmax(logits, dim=-1)
+                next_tok = torch.multinomial(probs, num_samples=1)
             generated = torch.cat([generated, next_tok], dim=1)
             if (next_tok == eos_id).all():
                 break

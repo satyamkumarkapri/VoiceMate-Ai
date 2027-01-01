@@ -1,4 +1,4 @@
-"""Shared configuration loaded from environment variables."""
+"""Shared configuration loaded from environment variables (12-Factor App)."""
 from functools import lru_cache
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -20,9 +20,16 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 120
-    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000,http://localhost:80,http://127.0.0.1:80"
+    CORS_ORIGINS: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:3000,http://127.0.0.1:3000,"
+        "http://localhost:80,http://127.0.0.1:80"
+    )
+    ALLOW_SELF_ROLE_REGISTRATION: bool = False
+    DEV_RETURN_RESET_TOKEN: bool = False
+    PASSWORD_RESET_EXPIRE_MINUTES: int = 20
 
-    # Seed accounts
+    # Seed accounts (only active when SEED_DEMO_USERS=true)
     SEED_DEMO_USERS: bool = True
     DEMO_STUDENT_EMAIL: str = "student@voicemate.ai"
     DEMO_STUDENT_PASSWORD: str = "Student@123!"
@@ -31,13 +38,22 @@ class Settings(BaseSettings):
     DEMO_ADMIN_EMAIL: str = "admin@voicemate.ai"
     DEMO_ADMIN_PASSWORD: str = "Admin@123!"
 
-    # Databases
+    # Primary System of Record (MongoDB) & Explicit Dev-Only Local SQLite Fallback
     MONGODB_URI: str = "mongodb://localhost:27017"
     MONGODB_DATABASE: str = "voicemate_ai"
     MONGODB_DB_NAME: str = "voicemate_ai"
+    DEV_LOCAL_STORE_FALLBACK: bool = True
+    DEV_LOCAL_STORE_PATH: str = "./data/local_dev_store.sqlite3"
+
+    # Vector Stores (explicit abstraction — never pretend backends are interchangeable)
+    VECTOR_STORE_BACKEND: str = "auto"  # auto | chromadb | local_numpy | atlas | pgvector
     CHROMA_HOST: str = "localhost"
     CHROMA_PORT: int = 8009
     CHROMA_PERSIST_DIR: str = "./data/chroma_db"
+    ATLAS_VECTOR_SEARCH_ENABLED: bool = False
+    ATLAS_VECTOR_INDEX_NAME: str = "voicemate_vector_index"
+    SUPABASE_DB_URL: str = ""
+    SUPABASE_VECTOR_TABLE: str = "voicemate_embeddings"
 
     # Service URLs
     AUTH_SERVICE_URL: str = "http://localhost:8001"
@@ -46,17 +62,17 @@ class Settings(BaseSettings):
     MODULE3_SERVICE_URL: str = "http://localhost:8004"
     MODULE4_SERVICE_URL: str = "http://localhost:8005"
 
-    # Module 1 & Search
+    # Module 1 & External Model/Search Providers
     OPENAI_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_MODEL: str = "gemini-2.5-flash-lite"
     HF_TOKEN: str = ""
     FIRECRAWL_API_KEY: str = ""
     MODULE1_TEXT_MODEL: str = "google/flan-t5-base"
     MODULE1_ASR_MODEL: str = "openai/whisper-tiny"
     MODULE1_VISION_MODEL: str = "Salesforce/blip-image-captioning-base"
 
-    # Module 3
+    # Module 3 RAG Configuration
     RAG_EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     RAG_GENERATION_MODEL: str = "google/flan-t5-base"
     RAG_CHUNK_SIZE: int = 500
@@ -64,14 +80,29 @@ class Settings(BaseSettings):
     RAG_TOP_K: int = 5
     RAG_SIMILARITY_THRESHOLD: float = 0.25
 
-    # Module 4
+    # Module 4 / V Offline & Fine-Tuned Models
     OFFLINE_MODEL_ID: str = "Qwen/Qwen2.5-0.5B-Instruct"
     OFFLINE_MODEL_LOCAL_DIR: str = "./data/models/qwen2.5-0.5b-instruct"
     OFFLINE_ADAPTER_DIR: str = "./data/models/qwen2.5-0.5b-voicemate-lora"
     OPENFRONTIER_ADAPTER_DIR: str = "./checkpoints/openfrontier/best_adapter"
 
+    # Module VI Observability, Reliability & MCP
+    LANGFUSE_PUBLIC_KEY: str = ""
+    LANGFUSE_SECRET_KEY: str = ""
+    LANGFUSE_HOST: str = "https://cloud.langfuse.com"
+    LANGSMITH_API_KEY: str = ""
+    LANGSMITH_PROJECT: str = "voicemate-ai"
+    STORE_PROMPT_CONTENT_IN_LOGS: bool = False  # Privacy-first default
+    KILL_SWITCH_ENABLED: bool = False
+    PROVIDER_TIMEOUT_SECONDS: float = 20.0
+    PROVIDER_MAX_RETRIES: int = 2
+    MCP_TIMEOUT_SECONDS: float = 10.0
+
     # Uploads
     MAX_UPLOAD_SIZE_MB: int = 50
+
+    # Verified Pricing Overrides (JSON string optional; never invent prices)
+    VERIFIED_PRICING_JSON: str = ""
 
     @property
     def cors_origins_list(self) -> List[str]:
@@ -80,6 +111,10 @@ class Settings(BaseSettings):
     @property
     def max_upload_bytes(self) -> int:
         return self.MAX_UPLOAD_SIZE_MB * 1024 * 1024
+
+    @property
+    def is_production(self) -> bool:
+        return self.APP_ENV.lower() == "production"
 
 
 @lru_cache

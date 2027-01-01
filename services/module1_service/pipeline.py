@@ -5,19 +5,9 @@ import subprocess
 import tempfile
 from typing import List, Tuple
 
-import cv2
-import imageio_ffmpeg
 import numpy as np
 from PIL import Image
-from rapidocr_onnxruntime import RapidOCR
 import torch
-from transformers import (
-    AutoModelForSeq2SeqLM,
-    AutoTokenizer,
-    BlipForConditionalGeneration,
-    BlipProcessor,
-    pipeline,
-)
 
 from services.shared.config import get_settings
 from services.module1_service.schemas import StructuredForAudio
@@ -38,13 +28,15 @@ class MultimodalEngine:
         self._blip_model = None
         self._ocr = None
 
-    def _get_ocr(self) -> RapidOCR:
+    def _get_ocr(self):
         if self._ocr is None:
+            from rapidocr_onnxruntime import RapidOCR
             self._ocr = RapidOCR()
         return self._ocr
 
     def _get_text_model(self):
         if self._text_model is None:
+            from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
             model_id = self.settings.MODULE1_TEXT_MODEL
             logger.info("Loading text model %s", model_id)
             self._text_tokenizer = AutoTokenizer.from_pretrained(model_id)
@@ -53,6 +45,7 @@ class MultimodalEngine:
 
     def _get_asr_pipeline(self):
         if self._asr_pipe is None:
+            from transformers import pipeline
             model_id = self.settings.MODULE1_ASR_MODEL
             logger.info("Loading Whisper ASR model %s", model_id)
             self._asr_pipe = pipeline(
@@ -64,6 +57,7 @@ class MultimodalEngine:
 
     def _get_blip_model(self):
         if self._blip_model is None:
+            from transformers import BlipForConditionalGeneration, BlipProcessor
             model_id = self.settings.MODULE1_VISION_MODEL
             logger.info("Loading BLIP vision model %s", model_id)
             self._blip_processor = BlipProcessor.from_pretrained(model_id)
@@ -105,6 +99,7 @@ class MultimodalEngine:
         return raw_answer, structured, self.settings.MODULE1_TEXT_MODEL
 
     def _convert_audio_to_wav16k(self, src_path: str, dst_path: str) -> None:
+        import imageio_ffmpeg
         ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
         cmd = [
             ffmpeg_exe,
@@ -146,6 +141,7 @@ class MultimodalEngine:
             logger.warning("Video audio extraction/ASR failed: %s", exc)
 
         # 2. Extract up to 4 representative frames for visual context
+        import cv2
         frame_captions: List[str] = []
         cap = cv2.VideoCapture(video_path)
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
@@ -189,7 +185,7 @@ class MultimodalEngine:
 
         return summary, key_points[:6], transcript, len(sample_indices)
 
-    def describe_image_file(self, image_path: str) -> Tuple[str, List[str], List[str], str]:
+    def describe_image_file(self, image_path: str) -> Tuple[str, List[str], List[str], str, str, str, List[str]]:
         img = Image.open(image_path).convert("RGB")
         img_np = np.array(img)
 

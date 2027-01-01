@@ -2,15 +2,43 @@
 
 :root {
   --bg-cream: #FAF8F2;
+  --bg-beige: #F1ECE1;
   --bg-card: #FFFFFF;
   --navy-900: #0F1E36;
   --navy-700: #1B365D;
-  --teal-600: #0D9488;
+  --teal-600: #0F766E;
   --teal-500: #14B8A6;
-  --olive-600: #4D7C0F;
-  --olive-100: #ECFCCB;
-  --text-muted: #475569;
-  --border-soft: #E2E8F0;
+  --olive-700: #3F5E36;
+  --olive-600: #4A6B41;
+  --olive-100: #E9EFE6;
+  --text-muted: #4A5568;
+  --border-soft: #E2DDD2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--navy-900);
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--navy-900);
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }
 
 /* Optional Dark Theme */
@@ -30,6 +58,10 @@ html.dark-theme .vm-sidebar {
   background-color: #101A30 !important;
   border-color: #293856 !important;
 }
+html.dark-theme .vm-surface {
+  background-color: #172544 !important;
+  border-color: #293856 !important;
+}
 html.dark-theme input,
 html.dark-theme select,
 html.dark-theme textarea {
@@ -38,7 +70,7 @@ html.dark-theme textarea {
   border-color: #334155 !important;
 }
 
-/* Reduced Motion */
+/* Explicit Reduced Motion Toggle */
 html.reduced-motion *,
 html.reduced-motion *::before,
 html.reduced-motion *::after {
@@ -47,39 +79,23 @@ html.reduced-motion *::after {
   transition-duration: 0.01ms !important;
 }
 
-html {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  scroll-behavior: smooth;
-}
-
-h1, h2, h3, h4 {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-}
-
 /* Font size accessibility modes */
-html.font-normal {
-  font-size: 16px;
-}
-html.font-large {
-  font-size: 18px;
-}
-html.font-xlarge {
-  font-size: 21px;
-}
+html.font-normal { font-size: 16px; }
+html.font-large { font-size: 17px; }
+html.font-xlarge { font-size: 19.5px; }
 
 /* High contrast mode */
 html.high-contrast body {
   background-color: #000000 !important;
   color: #FFFFFF !important;
 }
-html.high-contrast .vm-card {
+html.high-contrast .vm-card,
+html.high-contrast .vm-surface {
   background-color: #0B1220 !important;
   color: #FFFFFF !important;
   border-color: #38BDF8 !important;
 }
-html.high-contrast .vm-muted {
-  color: #E2E8F0 !important;
-}
+html.high-contrast .vm-muted { color: #E2E8F0 !important; }
 html.high-contrast .vm-sidebar {
   background-color: #050A14 !important;
   border-color: #38BDF8 !important;
@@ -87,7 +103,7 @@ html.high-contrast .vm-sidebar {
 
 /* Accessible focus rings */
 *:focus-visible {
-  outline: 3px solid #0D9488;
+  outline: 3px solid #0F766E;
   outline-offset: 2px;
 }
 html.high-contrast *:focus-visible {

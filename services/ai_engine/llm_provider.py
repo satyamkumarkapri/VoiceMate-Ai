@@ -2,11 +2,10 @@
 import logging
 import os
 from threading import Thread
-from typing import AsyncGenerator, Dict, List, Optional
+from typing import AsyncGenerator, Dict, List, Optional, Tuple
 
 import httpx
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStreamer
 
 from services.ai_engine.gemini_provider import gemini_provider
 from services.shared.config import get_settings
@@ -24,6 +23,10 @@ class FoundationLLMProvider:
 
     def _load_local_qwen(self):
         if self._model is None:
+            try:
+                from transformers import AutoModelForCausalLM, AutoTokenizer
+            except ImportError as exc:
+                raise RuntimeError("transformers is not installed in this environment.") from exc
             local_dir = self.settings.OFFLINE_MODEL_LOCAL_DIR
             if not os.path.exists(local_dir):
                 raise RuntimeError(f"Local model directory missing: {local_dir}")
@@ -96,40 +99,65 @@ class FoundationLLMProvider:
                 logger.warning("External OpenAI call failed, falling back to local model: %s", type(exc).__name__)
 
         # 3. Local Qwen2.5-0.5B-Instruct fallback
-        tok, model = self._load_local_qwen()
-        prompt_text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-        inputs = tok(prompt_text, return_tensors="pt", truncation=True, max_length=1024)
-        with torch.no_grad():
-            out = model.generate(
-                **inputs,
-                max_new_tokens=140 if concise else max_new_tokens,
-                do_sample=False,
-                repetition_penalty=1.1,
-                pad_token_id=tok.eos_token_id,
+        try:
+            tok, model = self._load_local_qwen()
+            prompt_text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            inputs = tok(prompt_text, return_tensors="pt", truncation=True, max_length=1024)
+            with torch.no_grad():
+                out = model.generate(
+                    **inputs,
+                    max_new_tokens=140 if concise else max_new_tokens,
+                    do_sample=False,
+                    repetition_penalty=1.1,
+                    pad_token_id=tok.eos_token_id,
+                )
+            answer = tok.decode(out[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip()
+            return answer or "I could not generate a response for that query.", self.settings.OFFLINE_MODEL_ID
+        except RuntimeError as exc:
+            logger.warning("No live foundation LLM available locally: %s", exc)
+            if context:
+                return (
+                    f"No external LLM API key or local Qwen weights are available in this environment. "
+                    f"Based on retrieved evidence:\n\n{context[:900]}",
+                    "extractive_context_fallback",
+                )
+            return (
+                "No external LLM API key (GEMINI_API_KEY / OPENAI_API_KEY) or local model weights "
+                f"({self.settings.OFFLINE_MODEL_LOCAL_DIR}) are currently configured. "
+                "You can still use math evaluation, document RAG, tokenization, Transformer labs, "
+                "and Prompt Studio tools locally.",
+                "provider_unconfigured",
             )
-        answer = tok.decode(out[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip()
-        return answer or "I could not generate a response for that query.", self.settings.OFFLINE_MODEL_ID
 
-    async def stream_generate(
+    async def stream_generate_with_meta(
         self,
         query: str,
         context: str = "",
         concise: bool = False,
         history: Optional[List[Dict]] = None,
         max_new_tokens: int = 240,
-    ) -> AsyncGenerator[str, None]:
+    ) -> AsyncGenerator[Tuple[str, str], None]:
         msgs = self._build_messages(query, context, concise, history)
         if self.settings.GEMINI_API_KEY:
+            model_name = f"google/{self.settings.GEMINI_MODEL}"
             yielded = False
             async for chunk in gemini_provider.stream_generate(
                 msgs, max_new_tokens=180 if concise else max(max_new_tokens, 512)
             ):
                 yielded = True
-                yield chunk
+                yield chunk, model_name
             if yielded:
                 return
 
-        tok, model = self._load_local_qwen()
+        try:
+            from transformers import TextIteratorStreamer
+            tok, model = self._load_local_qwen()
+        except Exception:
+            fallback_text, model_used = await self.generate(query, context, concise, history, max_new_tokens)
+            for word in fallback_text.split(" "):
+                yield word + " ", model_used
+            return
+
         prompt_text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
         inputs = tok(prompt_text, return_tensors="pt", truncation=True, max_length=1024)
         streamer = TextIteratorStreamer(tok, skip_prompt=True, skip_special_tokens=True)
@@ -145,8 +173,19 @@ class FoundationLLMProvider:
         thread.start()
         for chunk in streamer:
             if chunk:
-                yield chunk
+                yield chunk, self.settings.OFFLINE_MODEL_ID
         thread.join()
+
+    async def stream_generate(
+        self,
+        query: str,
+        context: str = "",
+        concise: bool = False,
+        history: Optional[List[Dict]] = None,
+        max_new_tokens: int = 240,
+    ) -> AsyncGenerator[str, None]:
+        async for chunk, _ in self.stream_generate_with_meta(query, context, concise, history, max_new_tokens):
+            yield chunk
 
 
 llm_provider = FoundationLLMProvider()

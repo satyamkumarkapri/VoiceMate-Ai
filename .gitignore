@@ -11,6 +11,10 @@ data/uploads/*
 data/models/*
 data/chroma_db/*
 data/mongodb_local/
+data/local_dev_store.sqlite3*
+data/vector_store_local/
+data/observability/
+data/prompts/
 checkpoints/archive/
 checkpoints/*.pt
 checkpoints/openfrontier/

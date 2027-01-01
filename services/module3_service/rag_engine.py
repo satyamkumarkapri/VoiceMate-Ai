@@ -10,9 +10,7 @@ import uuid
 
 from docx import Document as DocxDocument
 from pypdf import PdfReader
-from sentence_transformers import SentenceTransformer
 import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 from services.shared.config import get_settings
 from services.shared.database import get_chroma_client
@@ -28,14 +26,16 @@ class RAGEngine:
         self._gen_model = None
         self._collection = None
 
-    def _get_embedder(self) -> SentenceTransformer:
+    def _get_embedder(self):
         if self._embedder is None:
+            from sentence_transformers import SentenceTransformer
             logger.info("Loading embedding model %s", self.settings.RAG_EMBEDDING_MODEL)
             self._embedder = SentenceTransformer(self.settings.RAG_EMBEDDING_MODEL)
         return self._embedder
 
     def _get_generator(self):
         if self._gen_model is None:
+            from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
             model_id = self.settings.RAG_GENERATION_MODEL
             logger.info("Loading RAG generator %s", model_id)
             self._gen_tokenizer = AutoTokenizer.from_pretrained(model_id)

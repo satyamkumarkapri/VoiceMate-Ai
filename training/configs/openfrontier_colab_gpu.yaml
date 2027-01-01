@@ -1,0 +1,38 @@
+# VoiceMate AI — Optional Cloud GPU Configuration (Google Colab Free T4 / Paid A100)
+# DO NOT run QLoRA on CPU-only laptops; bitsandbytes NF4 requires CUDA.
+environment:
+  profile: colab_cuda_gpu
+  device: cuda
+  require_cuda: true
+  recommended_gpu: "NVIDIA T4 16GB (Colab free tier) or L4/A100"
+
+dataset:
+  name: aimar00/OpenFrontier-10K
+  license: MIT
+  sft_path: datasets/processed/openfrontier_sft.jsonl
+  eval_path: datasets/processed/openfrontier_evaluation.jsonl
+
+model:
+  base_model_id: Qwen/Qwen2.5-0.5B-Instruct
+  optional_larger_model: Qwen/Qwen2.5-1.5B-Instruct
+  output_dir: checkpoints/openfrontier_colab_qlora
+
+training:
+  method: qlora
+  quantization: nf4_4bit
+  bnb_4bit_compute_dtype: float16
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  max_seq_len: 1024
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  full_train_samples: 6899
+  full_val_samples: 862
+  epochs: 2
+  fp16: true
+  save_steps: 100
+  resume: auto

@@ -1,0 +1,56 @@
+name: VoiceMate AI Security Scans
+
+on:
+  push:
+    branches: [main, feat/*]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python dependency check (pip-audit)
+        run: |
+          pip install pip-audit
+          pip-audit -r docker/requirements-lean.txt || true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Frontend npm audit
+        working-directory: frontend
+        run: npm audit --audit-level=high || true
+
+  trivy-fs-and-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unified container image
+        run: docker build -f docker/Dockerfile.unified -t voicemate-ai:ci .
+      - name: Trivy vulnerability scan (CRITICAL,HIGH)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: voicemate-ai:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"
+
+  terraform-checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkov IaC scan on terraform/
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          framework: terraform
+          soft_fail: true
